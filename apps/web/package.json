@@ -1,0 +1,13 @@
+{
+  "name": "@nido/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React SPA + PWA",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

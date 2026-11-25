@@ -1,0 +1,78 @@
+# Nido — work tracker
+
+Living status of the backlog. Update it when a story starts, finishes or gets blocked.
+Status: `todo` · `doing` · `done` · `blocked` · `deferred`. Source of truth for scope: `docs/backlog-phase-0.md`, `docs/backlog-phase-1.md` (imported in N0-02).
+
+## Inputs
+
+Planning docs were uploaded to `~/.claude/uploads/0edf2691-05cc-48cb-bac7-9c62860bcc13/` (prd, architecture, adrs, decision-log, data-model, qa-plan, backlogs, `001_schema.sql`, `test_schema.sql`, `perf_baseline.sql`, `nido-strings-round1.csv`, `check-strings.mjs`). N0-02 copies them into `docs/`.
+
+Design (claude.ai artifacts):
+
+- Design System: https://claude.ai/artifact/VbZ3cr3EZQXUsk87whp8MP (`project/tokens.json`, fonts, Brand icons, component READMEs)
+- Round 1 screens canvas: https://claude.ai/artifact/DS5QnyL8WWrDLPPqzVeDmz (S1–S11, 116 artboards)
+
+## Decisions taken while working
+
+| Date       | Decision                                                                                                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-25 | Repo lives at `~/code/personal/nido` (N0-01 acceptance said `~/code/nido`).                                                                                                        |
+| 2026-11-25 | Node 24.22.3 from the official tarball in `~/.local/opt/node24`, linked into `~/.local/bin`; pnpm via corepack.                                                                    |
+| 2026-11-25 | F6 proposed: keep only SP-1 in Phase 0; SP-4 before Phase 2, SP-2 before Phase 3, SP-3 before Phase 5. **Awaiting Nicolás.**                                                       |
+| 2026-11-25 | Toolchain pins (all ≥ 14 days old via pnpm `minimumReleaseAge`): pnpm 12.23.0, TypeScript 7.0.2 (native compiler), Biome 2.6.6, Vitest 5.1.0, lefthook 2.2.2, @types/node 24.19.2. |
+| 2026-11-25 | `e2e/` workspace package is created in N0-16, not N0-01. gitleaks is a system binary (8.30.1), not an npm dependency.                                                              |
+| 2026-11-25 | Biome also formats Markdown (tables get padded). Revisit in N0-02 when the docs are imported.                                                                                      |
+| 2026-11-25 | `.claude/` is un-ignored in the repo `.gitignore` (the global gitignore ignores it); `settings.local.json` stays local. This tracker is committed.                                 |
+| 2026-11-25 | Work happens on the `dev` branch until the MVP; `main` stays at the initial commit until then.                                                                                     |
+
+## Phase 0
+
+| Story | Title                                | Status | Notes                                       |
+| ----- | ------------------------------------ | ------ | ------------------------------------------- |
+| N0-01 | Repository and toolchain             | done   | 2026-11-25; committed on `dev`              |
+| N0-02 | CLAUDE.md and docs scaffold          | doing  |                                             |
+| N0-03 | Dev stack (Docker Compose)           | todo   |                                             |
+| N0-04 | Unit test harness + ordering (TDD)   | todo   |                                             |
+| N0-05 | Integration harness (Testcontainers) | todo   |                                             |
+| N0-06 | Migration 0001: the data model       | todo   |                                             |
+| N0-07 | Roles and connection model           | todo   |                                             |
+| N0-08 | Partition maintenance jobs           | todo   |                                             |
+| N0-09 | Server skeleton and config           | todo   |                                             |
+| N0-10 | Wide-event middleware and sink       | todo   |                                             |
+| N0-11 | Worker entrypoint (pg-boss)          | todo   |                                             |
+| N0-12 | BlobStore port + Garage adapter      | todo   |                                             |
+| N0-13 | Web skeleton                         | todo   | needs strings CSV (have it) + Design System |
+| N0-14 | Authentication with Pocket ID        | todo   | needs P-2 for prod; mock OIDC locally       |
+| N0-15 | Container image                      | todo   |                                             |
+| N0-16 | CI pipeline                          | todo   |                                             |
+| N0-17 | Smoke suite                          | todo   |                                             |
+| N0-18 | Homelab manifests                    | todo   | homelab repo; needs P-2, P-4                |
+| N0-19 | deploy-nido.sh                       | todo   |                                             |
+| N0-20 | Backups + weekly restore test        | todo   |                                             |
+| SP-1  | BlockNote adapter spike              | todo   | must finish before Phase 1                  |
+| SP-2  | Tiles spike                          | todo   | deferred if F6 accepted                     |
+| SP-3  | Calendars spike                      | todo   | deferred if F6 accepted; needs P-5, P-6     |
+| SP-4  | iOS Web Push spike                   | todo   | deferred if F6 accepted                     |
+
+## Prerequisites (Nicolás)
+
+| #   | Task                              | Status                                        |
+| --- | --------------------------------- | --------------------------------------------- |
+| P-1 | Private repo `nido` + GHCR        | repo exists (`nperezcaro/nido`); GHCR pending |
+| P-2 | Pocket ID OIDC client             | todo                                          |
+| P-3 | Camila's Pocket ID user + passkey | todo                                          |
+| P-4 | GHCR pull PAT for the cluster     | todo                                          |
+| P-5 | iCloud app-specific password      | todo (SP-3)                                   |
+| P-6 | Google Cloud OAuth client         | todo (SP-3)                                   |
+
+## Open follow-ups
+
+- F2 Pocket ID `end_session_endpoint` / group restriction → N0-14
+- F3 upload limits confirmation
+- F5 small screen fixes (optional)
+- F6 slimmer Phase 0 (see decisions)
+
+## Log
+
+- 2026-11-25 — Read all planning docs and both design artifacts; installed Node 24 + pnpm. Started N0-01.
+- 2026-11-25 — N0-01 done: monorepo skeleton (apps/web, apps/server, 7 packages), Node pinned in `.nvmrc` + `engines` + `packageManager`, strict TS base, Biome, lefthook (biome, typecheck, gitleaks), Renovate, `.editorconfig`, exact versions. Verified: fresh copy `pnpm install && pnpm check` exits 0; a commit with a Biome error is blocked; a staged fake AWS key is blocked by gitleaks; no `^`/`~` in any package.json.

@@ -1,0 +1,13 @@
+{
+  "name": "@nido/app",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Use cases (commands and queries): the only entry point for routes, jobs and MCP tools",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

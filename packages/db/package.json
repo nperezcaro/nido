@@ -1,0 +1,13 @@
+{
+  "name": "@nido/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SQL migrations (dbmate), Kysely types and repositories",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

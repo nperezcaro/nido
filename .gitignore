@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+blob-report/
+.DS_Store
+# Claude Code: the repo shares .claude/ (tracker, settings) even though the global gitignore ignores it;
+# personal settings stay local
+!.claude/
+.claude/settings.local.json

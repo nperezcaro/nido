@@ -1,0 +1,13 @@
+{
+  "name": "@nido/server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Hono HTTP API + SSE, worker and migrate entrypoints",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}
