@@ -1,11 +1,11 @@
 # Nido — work tracker
 
 Living status of the backlog. Update it when a story starts, finishes or gets blocked.
-Status: `todo` · `doing` · `done` · `blocked` · `deferred`. Source of truth for scope: `docs/backlog-phase-0.md`, `docs/backlog-phase-1.md` (imported in N0-02).
+Status: `todo` · `doing` · `done` · `blocked` · `deferred`. Source of truth for scope: `docs/backlog-phase-0.md`, `docs/backlog-phase-1.md`.
 
 ## Inputs
 
-Planning docs were uploaded to `~/.claude/uploads/0edf2691-05cc-48cb-bac7-9c62860bcc13/` (prd, architecture, adrs, decision-log, data-model, qa-plan, backlogs, `001_schema.sql`, `test_schema.sql`, `perf_baseline.sql`, `nido-strings-round1.csv`, `check-strings.mjs`). N0-02 copies them into `docs/`.
+Planning docs were uploaded to `~/.claude/uploads/0edf2691-05cc-48cb-bac7-9c62860bcc13/` (prd, architecture, adrs, decision-log, data-model, qa-plan, backlogs, `001_schema.sql`, `test_schema.sql`, `perf_baseline.sql`, `nido-strings-round1.csv`, `check-strings.mjs`). N0-02 copied them into `docs/` (SQL in `docs/data-model/`, strings + checker in `docs/design/`).
 
 Design (claude.ai artifacts):
 
@@ -14,24 +14,29 @@ Design (claude.ai artifacts):
 
 ## Decisions taken while working
 
-| Date       | Decision                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-11-25 | Repo lives at `~/code/personal/nido` (N0-01 acceptance said `~/code/nido`).                                                                                                        |
-| 2026-11-25 | Node 24.22.3 from the official tarball in `~/.local/opt/node24`, linked into `~/.local/bin`; pnpm via corepack.                                                                    |
-| 2026-11-25 | F6 proposed: keep only SP-1 in Phase 0; SP-4 before Phase 2, SP-2 before Phase 3, SP-3 before Phase 5. **Awaiting Nicolás.**                                                       |
-| 2026-11-25 | Toolchain pins (all ≥ 14 days old via pnpm `minimumReleaseAge`): pnpm 12.23.0, TypeScript 7.0.2 (native compiler), Biome 2.6.6, Vitest 5.1.0, lefthook 2.2.2, @types/node 24.19.2. |
-| 2026-11-25 | `e2e/` workspace package is created in N0-16, not N0-01. gitleaks is a system binary (8.30.1), not an npm dependency.                                                              |
-| 2026-11-25 | Biome also formats Markdown (tables get padded). Revisit in N0-02 when the docs are imported.                                                                                      |
-| 2026-11-25 | `.claude/` is un-ignored in the repo `.gitignore` (the global gitignore ignores it); `settings.local.json` stays local. This tracker is committed.                                 |
-| 2026-11-25 | Work happens on the `dev` branch until the MVP; `main` stays at the initial commit until then.                                                                                     |
+| Date       | Decision                                                                                                                                                                                                                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-25 | Repo lives at `~/code/personal/nido` (N0-01 acceptance said `~/code/nido`).                                                                                                                                                                                                                                           |
+| 2026-11-25 | Node 24.22.3 from the official tarball in `~/.local/opt/node24`, linked into `~/.local/bin`; pnpm via corepack.                                                                                                                                                                                                       |
+| 2026-11-25 | F6 proposed: keep only SP-1 in Phase 0; SP-4 before Phase 2, SP-2 before Phase 3, SP-3 before Phase 5. **Awaiting Nicolás.**                                                                                                                                                                                          |
+| 2026-11-25 | Toolchain pins (all ≥ 14 days old via pnpm `minimumReleaseAge`): pnpm 12.23.0, TypeScript 7.0.2 (native compiler), Biome 2.6.6, Vitest 5.1.0, lefthook 2.2.2, @types/node 24.19.2.                                                                                                                                    |
+| 2026-11-25 | `e2e/` workspace package is created in N0-16, not N0-01. gitleaks is a system binary (8.30.1), not an npm dependency.                                                                                                                                                                                                 |
+| 2026-11-25 | Biome formats Markdown outside `docs/` (tables get padded); `docs/` is excluded (see below).                                                                                                                                                                                                                          |
+| 2026-11-25 | `.claude/` is un-ignored in the repo `.gitignore` (the global gitignore ignores it); `settings.local.json` stays local. This tracker is committed.                                                                                                                                                                    |
+| 2026-11-25 | Work happens on the `dev` branch until the MVP; `main` stays at the initial commit until then.                                                                                                                                                                                                                        |
+| 2026-11-25 | `docs/` is imported verbatim and excluded from Biome. Only edits: `claude/data-model/` → `data-model/` (data-model.md) and `claude/i18n/` → `design/` (decision-log.md). Backlogs stay at `docs/` root because their prompt template references `docs/backlog-phase-0.md`; `docs/plans/` is for implementation plans. |
+| 2026-11-25 | ADRs split into `docs/adr/0001…0018` + an index `README.md`; blank lines added between Context/Decision/Consequences.                                                                                                                                                                                                 |
+| 2026-11-25 | `CLAUDE.md` is also in the global gitignore; the repo un-ignores it. `.claude/settings.json` allows the pnpm check/test commands and denies `--no-verify` and force-push.                                                                                                                                             |
+| 2026-11-25 | Relative imports use `.ts` extensions (`allowImportingTsExtensions`), ready for Node 24 type stripping.                                                                                                                                                                                                               |
+| 2026-11-25 | First test: `packages/testkit/src/layering.test.ts` enforces the import rules of architecture.md §4 (domain pure, contracts standalone, app without HTTP/UI, nobody imports apps).                                                                                                                                    |
 
 ## Phase 0
 
 | Story | Title                                | Status | Notes                                       |
 | ----- | ------------------------------------ | ------ | ------------------------------------------- |
 | N0-01 | Repository and toolchain             | done   | 2026-11-25; committed on `dev`              |
-| N0-02 | CLAUDE.md and docs scaffold          | doing  |                                             |
-| N0-03 | Dev stack (Docker Compose)           | todo   |                                             |
+| N0-02 | CLAUDE.md and docs scaffold          | done   | 2026-11-25; not committed yet               |
+| N0-03 | Dev stack (Docker Compose)           | next   |                                             |
 | N0-04 | Unit test harness + ordering (TDD)   | todo   |                                             |
 | N0-05 | Integration harness (Testcontainers) | todo   |                                             |
 | N0-06 | Migration 0001: the data model       | todo   |                                             |
@@ -76,3 +81,4 @@ Design (claude.ai artifacts):
 
 - 2026-11-25 — Read all planning docs and both design artifacts; installed Node 24 + pnpm. Started N0-01.
 - 2026-11-25 — N0-01 done: monorepo skeleton (apps/web, apps/server, 7 packages), Node pinned in `.nvmrc` + `engines` + `packageManager`, strict TS base, Biome, lefthook (biome, typecheck, gitleaks), Renovate, `.editorconfig`, exact versions. Verified: fresh copy `pnpm install && pnpm check` exits 0; a commit with a Biome error is blocked; a staged fake AWS key is blocked by gitleaks; no `^`/`~` in any package.json.
+- 2026-11-25 — N0-01 committed on `dev` (8b7be5e). N0-02 done: docs imported, ADRs split, CLAUDE.md, `.claude/settings.json`, layering test (red seen, then green). `pnpm check` exits 0; the single-test command from CLAUDE.md runs one test. Not committed yet. N0-01's commit message predates the Conventional Commits rule.

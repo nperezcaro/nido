@@ -10,7 +10,8 @@ playwright-report/
 test-results/
 blob-report/
 .DS_Store
-# Claude Code: the repo shares .claude/ (tracker, settings) even though the global gitignore ignores it;
+# Claude Code: the repo shares CLAUDE.md and .claude/ (tracker, settings) even though the global gitignore ignores it;
 # personal settings stay local
 !.claude/
+!CLAUDE.md
 .claude/settings.local.json

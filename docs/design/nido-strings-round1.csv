@@ -1,0 +1,365 @@
+key,es,en,note
+common.appName,Nido,Nido,All · Product name; never translated
+common.action.cancel,Cancelar,Cancel,All · Button
+common.action.close,Cerrar,Close,"All · Button, and aria-label of every × button"
+common.action.save,Guardar,Save,All · Button
+common.action.copy,Copiar,Copy,All · Button
+common.action.undo,Deshacer,Undo,All · Toast action and toolbar label
+common.action.restore,Restaurar,Restore,All · Button
+common.action.retry,Reintentar,Try again,All · Button
+common.action.open,Abrir,Open,All · Button
+common.action.remove,Quitar,Remove,All · Button
+common.action.delete,Eliminar,Delete,All · Button and group label
+common.action.duplicate,Duplicar,Duplicate,All · Menu item
+common.action.download,Descargar,Download,All · Button
+common.action.expand,Expandir,Expand,All · aria-label
+common.action.collapse,Contraer,Collapse,All · aria-label
+common.action.backTo,Volver a {title},Back to {title},All · aria-label of the BackButton; the visible text is the parent page title only
+common.workspace.home,Hogar,Home,All · Shared workspace
+common.workspace.personal,Personal,Personal,All · Private workspace
+common.workspace.topLevel,{workspace} · nivel superior,{workspace} · top level,All · Destination row in move pickers
+common.you,Tú,You,"All · Stands in for your own name in bylines and lists (""Tú · ayer"")"
+common.untitled,Sin título,Untitled,All · Title of a page without a name; also the title placeholder
+common.privatePage,Página privada,Private page,All · Shown in Hogar instead of the title of a Personal page (M3)
+common.pathSeparator,{parent} › {child},{parent} › {child},All · Page paths such as «Hogar › Recetas»
+common.status.saved,Guardado,Saved,All · Top-bar save status
+common.status.saving,Guardando…,Saving…,All · Top-bar save status
+common.status.unsaved,Sin guardar,Not saved,All · Top-bar save status while offline (M9)
+common.status.loading,Cargando…,Loading…,All · Top-bar status while a page loads
+common.time.justNow,ahora,just now,All · Relative time
+common.time.minutesAgo,hace {count} min,{count} min ago,"All · Relative time, under 1 h"
+common.time.hoursAgo,hace {count} h,{count} h ago,"All · Relative time, under 24 h"
+common.time.yesterday,ayer,yesterday,All · Relative time
+common.time.daysAgo,"hace {count, plural, one {# día} other {# días}}","{count, plural, one {# day} other {# days}} ago","All · Relative time, under 7 days"
+common.time.weeksAgo,"hace {count, plural, one {# semana} other {# semanas}}","{count, plural, one {# week} other {# weeks}} ago","All · Relative time, after 7 days"
+common.time.todayAt,"Hoy, {time}","Today, {time}",All · History list; {time} formatted by Intl
+common.time.yesterdayAt,"Ayer, {time}","Yesterday, {time}",All · History list
+common.time.dateAt,"{date}, {time}","{date}, {time}","All · History list; {date} as «5 nov» / ""Nov 5"" via Intl"
+common.count.subpages,"{count, plural, one {# subpágina} other {# subpáginas}}","{count, plural, one {# subpage} other {# subpages}}",All · Count
+common.count.blocks,"{count, plural, one {# bloque} other {# bloques}}","{count, plural, one {# block} other {# blocks}}",All · Count
+common.count.pages,"{count, plural, one {# página} other {# páginas}}","{count, plural, one {# page} other {# pages}}",All · Count
+common.count.files,"{count, plural, one {# archivo} other {# archivos}}","{count, plural, one {# file} other {# files}}",All · Count
+common.color.default,Predeterminado,Default,All · BlockNote colour
+common.color.gray,Gris,Gray,All · BlockNote colour
+common.color.brown,Marrón,Brown,All · BlockNote colour
+common.color.red,Rojo,Red,All · BlockNote colour
+common.color.orange,Naranja,Orange,All · BlockNote colour
+common.color.yellow,Amarillo,Yellow,All · BlockNote colour
+common.color.green,Verde,Green,All · BlockNote colour
+common.color.blue,Azul,Blue,All · BlockNote colour
+common.color.purple,Morado,Purple,All · BlockNote colour
+common.color.pink,Rosa,Pink,All · BlockNote colour
+signIn.tagline,Un hogar compartido para lo de casa.,One shared place for everything at home.,S1 · Heading next to the icon
+signIn.description,"Notas, tareas y el plan de comidas de la semana, para los dos.","Notes, chores and the week’s meal plan, for the two of you.",S1 · Desktop
+signIn.descriptionMobile,"Notas, tareas y el plan de comidas de la casa, para los dos.","Notes, chores and the house’s meal plan, for the two of you.",S1 · iPhone wording; could merge with description
+signIn.switchLanguage,English,Español,"S1 · Language switch: shows the other language, written in that language"
+signIn.title,Entra a Nido,Sign in to Nido,S1 · Card title
+signIn.passkeyHint,Usa la llave de acceso de tu dispositivo. Nido no guarda contraseñas.,Use your device’s passkey. Nido doesn’t store passwords.,S1 · Desktop
+signIn.passkeyHintFaceId,Entrarás con Face ID usando tu llave de acceso. Nido no guarda contraseñas.,You’ll sign in with Face ID using your passkey. Nido doesn’t store passwords.,S1 · iPhone
+signIn.continue,Continuar con Pocket ID,Continue with Pocket ID,S1 · Primary button
+signIn.firstTime,¿Primera vez en este dispositivo? Pocket ID te pedirá crear una llave de acceso o escanear un código con tu iPhone.,First time on this device? Pocket ID will ask you to create a passkey or scan a code with your iPhone.,S1 · Info note
+signIn.error.title,No se pudo iniciar sesión,Couldn’t sign in,S1 · Generic passkey error
+signIn.error.body,Se canceló la llave de acceso o tardó demasiado. Vuelve a intentarlo.,The passkey was cancelled or took too long. Try again.,S1 · Generic passkey error
+signIn.noAccess.title,Esta cuenta no tiene acceso a Nido,This account doesn’t have access to Nido,S1 · No-access state (M20)
+signIn.noAccess.body,Entraste a Pocket ID como {email}. Nido es solo para {owner} y {partner}: cambia a tu propia cuenta.,You’re signed in to Pocket ID as {email}. Nido is only for {owner} and {partner}: switch to your own account.,S1 · {email} shown in bold
+signIn.noAccess.switchAccount,Cambiar de cuenta,Switch account,S1 · Only when Pocket ID publishes end_session_endpoint (M20)
+signIn.noAccess.signOut,Cerrar sesión en Nido,Sign out of Nido,S1 · Replaces switchAccount when there is no end_session_endpoint (M20)
+signIn.noAccess.help,¿Es tu cuenta y debería entrar? Pide a {owner} que te agregue al grupo de Nido en Pocket ID.,Is this your account and should it get in? Ask {owner} to add you to the Nido group in Pocket ID.,S1 · Help line
+appShell.sidebar.label,Barra lateral,Sidebar,S2 · aria-label
+appShell.sidebar.newPage,Nueva página,New page,S2 · Icon button next to the app name
+appShell.sidebar.workspaceSwitch,Espacio,Workspace,S2 · aria-label of the Hogar / Personal toggle
+appShell.sidebar.sharedWith,Compartido con {name},Shared with {name},"S2 · Under the toggle, Hogar"
+appShell.sidebar.membersLabel,Miembros de {workspace},{workspace} members,S2 · aria-label of the avatar stack
+appShell.sidebar.personalOnlyYou,Solo tú ves estas páginas,Only you can see these pages,"S2 · Under the toggle, Personal"
+appShell.sidebar.shortcuts,Accesos,Shortcuts,S2 · aria-label of the Search row group
+appShell.sidebar.search,Buscar,Search,S2 · Row with the Ctrl K hint
+appShell.sidebar.pages,Páginas,Pages,S2 · Section label (shown uppercase by CSS)
+appShell.sidebar.newPageIn,Nueva página en {workspace},New page in {workspace},S2 · Icon button on the Páginas section
+appShell.sidebar.treeHome,Páginas de Hogar,Home pages,S2 · aria-label of the tree
+appShell.sidebar.treePersonal,Páginas personales,Personal pages,S2 · aria-label of the tree
+appShell.sidebar.more,Más,More,S2 · aria-label of the Trash / Settings group
+appShell.sidebar.trash,Papelera,Trash,S2 · Row
+appShell.sidebar.settings,Configuración,Settings,S2 · Row
+appShell.sidebar.account,Tu cuenta y configuración,Your account and settings,S2 · aria-label of the account row
+appShell.sidebar.expandPage,Expandir «{title}»,Expand “{title}”,S2 · aria-label of a tree chevron
+appShell.sidebar.collapsePage,Contraer «{title}»,Collapse “{title}”,S2 · aria-label of a tree chevron
+appShell.sidebar.pageActions,Acciones de «{title}»,Actions for “{title}”,S2 · aria-label of the row ⋯ button
+appShell.sidebar.addSubpage,Agregar subpágina a «{title}»,Add a subpage to “{title}”,S2 · aria-label of the row + button
+appShell.tabs.label,Secciones,Sections,S2 · iPhone tab bar aria-label
+appShell.tabs.pages,Páginas,Pages,S2 · iPhone tab
+appShell.tabs.search,Buscar,Search,S2 · iPhone tab
+appShell.tabs.new,Nueva,New,S2 · iPhone tab; creates a page in the current workspace
+appShell.page.menu,Menú de página,Page menu,S2 · aria-label and tooltip of the top-bar ⋯
+appShell.page.icon,Icono de la página,Page icon,S2 · aria-label
+appShell.page.private,Privada,Private,S2 · Badge next to the byline on Personal pages
+appShell.page.createdBy,Creada por {name},Created by {name},S2 · Byline
+appShell.page.createdByYou,Creada por ti,Created by you,S2 · Byline
+appShell.page.createdByAgo,Creada por {name} · {time},Created by {name} · {time},S2 · Byline; {time} from common.time
+appShell.page.createdByYouAgo,Creada por ti · {time},Created by you · {time},S2 · Byline
+appShell.page.createdByOn,Creada por {name} el {date},Created by {name} on {date},S2 · Page menu footer
+appShell.page.createdEdited,Creada por {name} · editada {time},Created by {name} · edited {time},S2 · Byline
+appShell.page.editedBy,Editada por {name} {time},Edited by {name} {time},S2 · Byline
+appShell.page.editedByYou,Editada por ti {time},Edited by you {time},S2 · Byline
+editor.placeholder,Escribe algo o pulsa /,Type something or press /,S3 · Empty block placeholder
+editor.blockActions,Acciones del bloque,Block actions,S3 · aria-label
+editor.addBlockBelow,Insertar bloque debajo,Add a block below,S3 · Hover handle +
+editor.dragHandle,Arrastrar o abrir el menú del bloque,"Drag, or open the block menu",S3 · Hover handle ⋮⋮
+editor.toggle.expand,Expandir «{title}»,Expand “{title}”,S3 · Toggle heading / list
+editor.toggle.collapse,Contraer «{title}»,Collapse “{title}”,S3 · Toggle heading / list
+editor.code.language,Lenguaje,Language,S3 · Code block picker label
+editor.code.languageCurrent,Lenguaje: {language},Language: {language},S3 · aria-label of the picker
+editor.code.plainText,Texto plano,Plain text,"S3 · Picker option; Python, SQL, Go, Bash and Rust stay as they are"
+editor.code.copy,Copiar,Copy,S3 · Code block button
+editor.table.scrollHint,Desliza la tabla para ver más columnas.,Swipe the table to see more columns.,"S3 · iPhone, wide tables"
+editor.file.download,Descargar «{fileName}»,Download “{fileName}”,S3 · aria-label
+editor.file.meta,{type} · {size},{type} · {size},"S3 · e.g. PDF · 2,4 MB; size formatted by Intl"
+slashMenu.label,Insertar bloque,Insert block,S4 · Menu aria-label; iPhone sheet title
+slashMenu.results,"Insertar bloque: {count, plural, one {# resultado} other {# resultados}} para «{query}»","Insert block: {count, plural, one {# result} other {# results}} for “{query}”",S4 · aria-label while filtering
+slashMenu.noResults,Sin resultados,No results,S4 · Empty state title
+slashMenu.noResultsLabel,Insertar bloque: sin resultados,Insert block: no results,S4 · aria-label
+slashMenu.noResultsHint,"Prueba con «lista», «título» o «código». Esc para cerrar.","Try “list”, “heading” or “code”. Esc to close.",S4 · Empty state hint
+slashMenu.suggestions,Sugerencias de bloques para «{query}»,Block suggestions for “{query}”,S4 · iPhone inline suggestions aria-label
+slashMenu.search,Buscar bloques…,Search blocks…,S4 · iPhone sheet placeholder
+slashMenu.searchLabel,Buscar bloques,Search blocks,S4 · aria-label
+slashMenu.group.basic,Bloques básicos,Basic blocks,S4 · Group label
+slashMenu.group.lists,Listas,Lists,S4 · Group label
+slashMenu.group.media,Multimedia,Media,S4 · Group label
+slashMenu.block.paragraph.name,Texto,Text,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.paragraph.description,Un párrafo normal,A plain paragraph,S4 · Row description
+slashMenu.block.heading1.name,Título 1,Heading 1,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.heading1.description,Encabezado grande de sección,Large section heading,S4 · Row description
+slashMenu.block.heading2.name,Título 2,Heading 2,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.heading2.description,Encabezado mediano,Medium heading,S4 · Row description
+slashMenu.block.heading3.name,Título 3,Heading 3,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.heading3.description,Encabezado pequeño,Small heading,S4 · Row description
+slashMenu.block.toggleHeading.name,Título desplegable,Toggle heading,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.toggleHeading.description,Encabezado que oculta su contenido,A heading that hides its content,S4 · Row description
+slashMenu.block.quote.name,Cita,Quote,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.quote.description,Texto destacado de otra fuente,Highlighted text from another source,S4 · Row description
+slashMenu.block.divider.name,Divisor,Divider,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.divider.description,Línea para separar secciones,A line between sections,S4 · Row description
+slashMenu.block.bulletList.name,Lista con viñetas,Bulleted list,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.bulletList.description,Una lista simple,A simple list,S4 · Row description
+slashMenu.block.numberedList.name,Lista numerada,Numbered list,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.numberedList.description,Pasos en orden,Steps in order,S4 · Row description
+slashMenu.block.todoList.name,Lista de tareas,To-do list,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.todoList.description,Casillas para marcar,Boxes to tick,S4 · Row description
+slashMenu.block.toggleList.name,Lista desplegable,Toggle list,S4 · Block name; Spanish and English keywords match in both languages (N3)
+slashMenu.block.toggleList.description,Oculta y muestra contenido,Hides and shows content,S4 · Row description
+slashMenu.block.code.name,Código,Code,S4 · Block name; row description not drawn in Round 1
+slashMenu.block.table.name,Tabla,Table,S4 · Block name; row description not drawn in Round 1
+slashMenu.block.image.name,Imagen,Image,S4 · Block name; row description not drawn in Round 1
+slashMenu.block.file.name,Archivo,File,S4 · Block name; row description not drawn in Round 1
+formatting.toolbar,Formato del texto,Text formatting,S5 · Toolbar aria-label
+formatting.toolbarSelected,Formato del texto seleccionado,Formatting for the selected text,S5 · iPhone toolbar in format mode
+formatting.blockType,Tipo de bloque: {type},Block type: {type},S5 · Block-type button
+formatting.bold,Negrita,Bold,S5 · Toggle; Ctrl B
+formatting.italic,Cursiva,Italic,S5 · Toggle; Ctrl I
+formatting.underline,Subrayado,Underline,S5 · Toggle; Ctrl U
+formatting.strike,Tachado,Strikethrough,S5 · Toggle; Ctrl Shift S
+formatting.code,Código,Code,S5 · Toggle; Ctrl E
+formatting.linkToggle,Enlace,Link,S5 · Toggle; Ctrl K with text selected (M1)
+formatting.color,Color,Color,S5 · Button
+formatting.colorMenu,Color del texto y del fondo,Text and background color,S5 · aria-label
+formatting.textColor,Color del texto,Text color,S5 · Group label
+formatting.highlight,Resaltado,Highlight,S5 · Group label
+formatting.noHighlight,Sin resaltado,No highlight,S5 · Option
+formatting.colorState,Texto {color} · {highlight},{color} text · {highlight},"S5 · aria-label, e.g. «Texto naranja · sin resaltado»; colour names in lowercase"
+formatting.link.panel,Enlace,Link,S5 · Panel / sheet title
+formatting.link.url,Dirección del enlace,Link address,S5 · Field
+formatting.link.urlShort,Dirección,Address,S5 · iPhone field label
+formatting.link.text,Texto del enlace,Link text,S5 · Field
+formatting.link.open,Abrir enlace,Open link,S5 · Button
+formatting.link.edit,Editar texto,Edit text,S5 · Button
+formatting.link.copy,Copiar enlace,Copy link,S5 · Button
+formatting.link.remove,Quitar enlace,Remove link,S5 · Button
+formatting.link.actions,Acciones del enlace,Link actions,S5 · aria-label
+formatting.link.escHint,volver al texto,back to the text,S5 · Shown after the Esc key
+mentions.picker.results,"Enlazar a una página: {count, plural, one {# resultado} other {# resultados}} para «{query}»","Link to a page: {count, plural, one {# result} other {# results}} for “{query}”",S6 · aria-label
+mentions.picker.privatePath,{path} · {name} no la verá,{path} · {name} won’t see it,S6 · Personal results in the picker
+mentions.picker.create,Crear página «{title}»,Create page “{title}”,S6 · Last row
+mentions.picker.createIn,Subpágina de «{title}»,Subpage of “{title}”,S6 · Last row description
+mentions.backlinks.title,Enlazada desde,Linked from,S6 · Section at the end of the page
+search.label,Buscar páginas y texto,Search pages and text,S7 · aria-label
+search.placeholder,Busca páginas o texto en Hogar y Personal…,Search pages or text in Home and Personal…,S7 · Desktop field
+search.placeholderShort,"Páginas o texto, en Hogar y Personal","Pages or text, in Home and Personal",S7 · iPhone field
+search.recentAndActions,Recientes y acciones,Recent and actions,S7 · aria-label of the empty-query list (M8)
+search.recent,Recientes,Recent,S7 · Group label
+search.actions,Acciones,Actions,S7 · Group label
+search.action.newPage,Nueva página,New page,S7 · Quick action
+search.action.settings,Ir a Configuración,Go to Settings,S7 · Quick action
+search.resultsFor,Resultados para «{query}»,Results for “{query}”,S7 · aria-label
+search.inContent,En el contenido,In page content,S7 · Group label
+search.resultCount,"{count, plural, one {# resultado} other {# resultados}} en Hogar y Personal","{count, plural, one {# result} other {# results}} in Home and Personal",S7 · Footer (M7)
+search.noResults,Sin resultados para «{query}»,No results for “{query}”,S7 · Empty state title
+search.noResultsHint,Revisa la ortografía o busca una palabra más corta.,Check the spelling or try a shorter word.,S7 · Empty state hint
+search.createPage,Crear página «{title}»,Create page “{title}”,S7 · Empty state button
+mobileToolbar.label,Herramientas de edición,Editing tools,S8 · aria-label
+mobileToolbar.outdent,Reducir sangría,Decrease indent,S8 · Button
+mobileToolbar.indent,Aumentar sangría,Increase indent,S8 · Button
+mobileToolbar.insertBlock,Insertar bloque,Insert block,S8 · Button; opens the slash sheet
+mobileToolbar.todo,Convertir en lista de tareas,Turn into a to-do list,S8 · Toggle; aria-pressed when the block is a to-do
+mobileToolbar.blockActions,Acciones del bloque,Block actions,S8 · Button ⋮⋮; opens the Bloque sheet
+mobileToolbar.undo,Deshacer,Undo,S8 · Button
+mobileToolbar.hideKeyboard,Ocultar teclado,Hide keyboard,S8 · Button
+mobileToolbar.blockSheet.title,Bloque,Block,S8 · Sheet title
+mobileToolbar.blockSheet.subtitle,{type} · «{excerpt}»,{type} · “{excerpt}”,S8 · Sheet subtitle
+mobileToolbar.blockSheet.change,Cambiar,Change,S8 · Group label
+mobileToolbar.blockSheet.convert,Convertir en…,Turn into…,S8 · Row
+mobileToolbar.blockSheet.color,Color,Color,S8 · Row
+mobileToolbar.blockSheet.move,Mover,Move,S8 · Group label
+mobileToolbar.blockSheet.moveUp,Mover arriba,Move up,S8 · Row
+mobileToolbar.blockSheet.moveDown,Mover abajo,Move down,S8 · Row
+mobileToolbar.blockSheet.moveToPage,Mover a otra página…,Move to another page…,S8 · Row
+mobileToolbar.blockSheet.duplicate,Duplicar,Duplicate,S8 · Row
+mobileToolbar.blockSheet.copyLink,Copiar enlace al bloque,Copy link to block,S8 · Row
+mobileToolbar.blockSheet.delete,Eliminar bloque,Delete block,S8 · Destructive row
+pageMenu.copyLink,Copiar enlace,Copy link,S9 · Menu item
+pageMenu.duplicate,Duplicar,Duplicate,S9 · Menu item; copies subpages too (M22)
+pageMenu.moveTo,Mover a…,Move to…,S9 · Menu item
+pageMenu.exportItem,Exportar como Markdown…,Export as Markdown…,S9 · Menu item
+pageMenu.history,Historial de la página,Page history,S9 · Menu item; opens screen 10
+pageMenu.moveToTrash,Mover a la papelera,Move to trash,"S9 · Destructive menu item; no confirmation, toast with Deshacer"
+pageMenu.lastEdit,"Última edición: {name}, {time}","Last edited by {name}, {time}",S9 · Menu footer
+pageMenu.sheetTitle,Página,Page,S9 · iPhone sheet title
+pageMenu.group.organize,Organizar,Organize,S9 · iPhone sheet group aria-label
+pageMenu.group.more,Más,More,S9 · iPhone sheet group aria-label
+pageMenu.group.delete,Eliminar,Delete,S9 · iPhone sheet group aria-label
+pageMenu.trashedToast,«{title}» está en la papelera,“{title}” is in the trash,S9 · Toast with Deshacer
+pageMenu.move.title,Mover «{title}» a…,Move “{title}” to…,S9 · Dialog title
+pageMenu.move.description,"Elige dónde va a quedar.{count, plural, =0 {} one { Su subpágina se mueve con ella.} other { Sus # subpáginas se mueven con ella.}}","Choose where it goes.{count, plural, =0 {} one { Its subpage moves with it.} other { Its # subpages move with it.}}",S9 · Dialog description
+pageMenu.move.search,Buscar una página,Search for a page,S9 · Field
+pageMenu.move.destinations,Destinos,Destinations,S9 · Listbox aria-label
+pageMenu.move.currentLocation,Ubicación actual,Current location,"S9 · Disabled row end, desktop"
+pageMenu.move.currentLocationShort,Aquí está,It’s here,"S9 · Disabled row end, iPhone"
+pageMenu.move.personalHint,"Si la mueves a Personal, {name} dejará de verla. Te lo preguntaremos antes.","If you move it to Personal, {name} won’t see it anymore. We’ll ask you first.",S9 · Hint under the list
+pageMenu.move.submit,Mover a «{title}»,Move to “{title}”,S9 · Primary button; names the chosen destination
+pageMenu.move.submitHere,Mover aquí,Move here,S9 · iPhone primary button
+pageMenu.move.sheetLabel,Mover página,Move page,S9 · iPhone sheet aria-label
+pageMenu.move.sheetSubtitle,"«{title}»{count, plural, =0 {} one { y su subpágina} other { y sus # subpáginas}}","“{title}”{count, plural, =0 {} one { and its subpage} other { and its # subpages}}",S9 · iPhone sheet subtitle
+pageMenu.confirmToPersonal.title,¿Mover «{title}» a Personal?,Move “{title}” to Personal?,S9 · Confirmation (M13)
+pageMenu.confirmToPersonal.body,"{name} dejará de verla{count, plural, =0 {} one {, junto con su subpágina} other {, junto con sus # subpáginas}}. Donde esté enlazada en Hogar, verá «Página privada».","{name} won’t see it anymore{count, plural, =0 {} one {, along with its subpage} other {, along with its # subpages}}. Where it’s linked in Home, {name} will see “Private page”.",S9 · Confirmation (M13)
+pageMenu.confirmToPersonal.submit,Mover a Personal,Move to Personal,S9 · Primary button
+pageMenu.confirmToHome.title,¿Compartir «{title}» con {name}?,Share “{title}” with {name}?,S9 · Confirmation (M21)
+pageMenu.confirmToHome.body,"Podrá verla y editarla{count, plural, =0 {} one {, junto con su subpágina} other {, junto con sus # subpáginas}}. Si la enlazaste desde Hogar, {name} verá el título en lugar de «Página privada».","{name} will be able to see and edit it{count, plural, =0 {} one {, along with its subpage} other {, along with its # subpages}}. Where you linked it from Home, {name} will see the title instead of “Private page”.",S9 · Confirmation (M21)
+pageMenu.confirmToHome.submit,Mover a Hogar,Move to Home,S9 · Primary button
+pageMenu.export.title,Exportar como Markdown,Export as Markdown,S9 · Dialog title
+pageMenu.export.description,«{title}» en archivos que abre cualquier editor de texto.,“{title}” as files any text editor can open.,S9 · Dialog description
+pageMenu.export.includeSubpages,Incluir subpáginas ({count}),Include subpages ({count}),S9 · Checkbox
+pageMenu.export.includeSubpagesHint,"Cada subpágina va en su propia carpeta, con sus imágenes y archivos.","Each subpage gets its own folder, with its images and files.",S9 · Checkbox description
+pageMenu.export.summary,"{pages, plural, one {# página} other {# páginas}} · {files, plural, one {# archivo} other {# archivos}} · unos {size}","{pages, plural, one {# page} other {# pages}} · {files, plural, one {# file} other {# files}} · about {size}",S9 · File card; {size} formatted by Intl
+pageMenu.export.contentsLabel,Contenido del archivo,Archive contents,S9 · aria-label of the folder preview
+pageMenu.export.filesFolder,archivos,files,S9 · Folder name for attachments inside the .zip
+pageMenu.export.noteMentions,Las menciones a otras páginas quedan como [[Título]].,Links to other pages become [[Title]].,S9 · Note (M15)
+pageMenu.export.noteIds,"Cada archivo guarda su id de Nido al inicio, para poder importarlo después.","Each file keeps its Nido id at the top, so it can be imported later.",S9 · Note (M15)
+pageMenu.export.noteSingle,"Si no hay subpáginas ni archivos, descargas un solo .md.","With no subpages or files, you get a single .md file.",S9 · Note
+pageMenu.export.submitZip,Exportar .zip,Export .zip,S9 · Primary button with subpages or files
+pageMenu.export.submitMd,Exportar .md,Export .md,S9 · Primary button otherwise; not drawn
+pageMenu.export.doneTitle,Página exportada,Page exported,S9 · Success toast
+pageMenu.export.doneBody,{fileName} está en tus descargas.,{fileName} is in your downloads.,S9 · Success toast; on iPhone the iOS share sheet opens instead
+trash.title,Papelera,Trash,S9 · Page title
+trash.description,Las páginas se borran para siempre 30 días después de llegar aquí. Cualquiera de los dos puede restaurar las de Hogar; las de Personal solo las ves tú.,Pages are deleted for good 30 days after they arrive here. Either of you can restore Home pages; only you can see your Personal ones.,S9 · Desktop subtitle (M14)
+trash.descriptionShort,Se borran para siempre 30 días después de llegar aquí.,They’re deleted for good 30 days after they arrive here.,S9 · iPhone subtitle
+trash.search,Buscar en la papelera,Search the trash,S9 · Field
+trash.listLabel,Páginas en la papelera,Pages in the trash,S9 · aria-label
+trash.wasIn,Estaba en {path},Was in {path},S9 · Row meta
+trash.deletesIn,"Se borra en {count, plural, one {# día} other {# días}}","Deleted in {count, plural, one {# day} other {# days}}",S9 · Row meta; bold at 4 days or fewer
+trash.restore,Restaurar,Restore,S9 · Row button
+trash.deleteForever,Eliminar para siempre,Delete forever,S9 · Row button
+trash.deleteForeverEllipsis,Eliminar para siempre…,Delete forever…,S9 · iPhone sheet row; opens the confirmation
+trash.restoreNote,"Al restaurar, la página vuelve a donde estaba. Si esa página ya no existe, vuelve al nivel superior de su espacio.","A restored page goes back where it was. If that page no longer exists, it goes to the top level of its space.",S9 · Note under the list (M23)
+trash.rowActions,Acciones de «{title}»,Actions for “{title}”,S9 · iPhone row ⋯ aria-label
+trash.sheetSubtitle,Estaba en {path} · la movió {name} {time},Was in {path} · moved by {name} {time},S9 · iPhone row sheet
+trash.restoreIn,Restaurar en {title},Restore to {title},S9 · iPhone row sheet
+trash.restoredToast,«{title}» volvió a {place},“{title}” is back in {place},S9 · Toast with Abrir
+trash.confirmDelete.title,¿Eliminar para siempre «{title}»?,Delete “{title}” forever?,S9 · Confirmation (M14)
+trash.confirmDelete.body,La movió a la papelera {name} {time}. Se borrará junto con sus archivos y no se podrá recuperar.,{name} moved it to the trash {time}. It will be deleted with its files and can’t be recovered.,S9 · Confirmation (M14)
+trash.confirmDelete.bodyYou,La moviste a la papelera {time}. Se borrará junto con sus archivos y no se podrá recuperar.,You moved it to the trash {time}. It will be deleted with its files and can’t be recovered.,S9 · Confirmation when you deleted it
+systemStates.empty.title,Esta página está vacía,This page is empty,S10 · Empty page
+systemStates.empty.hintSlash,"listas, tareas, tablas, imágenes y más","lists, to-dos, tables, images and more",S10 · After the / key
+systemStates.empty.hintLink,enlazar otra página,link another page,S10 · After the [[ key
+systemStates.empty.hintHeading,"título, al inicio de una línea","heading, at the start of a line",S10 · After the # key
+systemStates.loading.label,Cargando la página,Loading the page,S10 · aria-label of the skeleton
+systemStates.conflict.label,Tu versión de este bloque,Your version of this block,"S10 · aria-label of the box (M10, M24)"
+systemStates.conflict.message,"{name} cambió este bloque antes que tú. Tu versión quedó aquí, sin perder nada.","{name} changed this block before you did. Your version is kept here, nothing lost.",S10 · Box under the block
+systemStates.conflict.useMine,Usar mi versión,Use my version,S10 · Button
+systemStates.conflict.keepTheirs,Mantener la de {name},Keep {name}’s,S10 · Button
+systemStates.conflict.toastTitle,{name} cambió este bloque antes que tú,{name} changed this block before you did,S10 · Warning toast
+systemStates.conflict.toastBody,Tu versión quedó debajo del bloque «{block}».,Your version is under the “{block}” block.,S10 · Desktop toast
+systemStates.conflict.toastBodyShort,Tu versión quedó debajo.,Your version is under it.,S10 · iPhone toast
+systemStates.conflict.goToBlock,Ir al bloque,Go to block,S10 · Toast action
+systemStates.offline.title,Sin conexión con Nido,Can’t reach Nido,S10 · Banner (M9)
+systemStates.offline.body,Seguimos intentando guardar; no cierres esta página.,We’re still trying to save; don’t close this page.,S10 · Banner (M9)
+systemStates.offline.pending,"{count, plural, one {# cambio esperando para guardarse} other {# cambios esperando para guardarse}}","{count, plural, one {# change waiting to be saved} other {# changes waiting to be saved}}",S10 · Line under the text (N18)
+systemStates.leave.title,¿Salir sin guardar?,Leave without saving?,S10 · Confirmation inside Nido (M25)
+systemStates.leave.body,"{count, plural, one {Hay # cambio que todavía no llega a Nido. Si sales ahora, se pierde.} other {Hay # cambios que todavía no llegan a Nido. Si sales ahora, se pierden.}}","{count, plural, one {# change hasn’t reached Nido yet. If you leave now, it’s lost.} other {# changes haven’t reached Nido yet. If you leave now, they’re lost.}}",S10 · Confirmation
+systemStates.leave.confirm,"{count, plural, one {Salir y perderlo} other {Salir y perderlos}}","{count, plural, one {Leave and lose it} other {Leave and lose them}}",S10 · Destructive button
+systemStates.leave.stay,Quedarme en la página,Stay on the page,S10 · Primary button
+systemStates.saveError.title,No se pudo guardar,Couldn’t save,S10 · Error toast
+systemStates.saveError.body,Revisa tu conexión. Lo intentaremos otra vez.,Check your connection. We’ll try again.,S10 · Error toast
+systemStates.upload.failedTitle,No se pudo subir «{fileName}»,Couldn’t upload “{fileName}”,S10 · Error toast (M17)
+systemStates.upload.imageTooBig,Pesa {size} y el límite para imágenes es {limit}. Prueba con una foto más liviana.,It’s {size} and the limit for images is {limit}. Try a smaller photo.,S10 · {limit} = 30 MB (M17)
+systemStates.upload.fileTooBig,Pesa {size} y el límite para archivos es {limit}.,It’s {size} and the limit for files is {limit}.,S10 · {limit} = 95 MB (M17)
+systemStates.history.title,Historial de «{title}»,History of “{title}”,S10 · Desktop dialog title
+systemStates.history.sheetTitle,Historial,History,S10 · iPhone sheet title
+systemStates.history.description,Cada versión es una sesión de edición de una persona.,Each version is one person’s editing session.,"S10 · Dialog subtitle (M11, M28)"
+systemStates.history.versions,Versiones,Versions,S10 · Listbox aria-label
+systemStates.history.now,Ahora,Now,S10 · First row
+systemStates.history.current,Versión actual,Current version,S10 · First row description
+systemStates.history.versionMeta,"{name} · {count, plural, one {# bloque} other {# bloques}}","{name} · {count, plural, one {# block} other {# blocks}}",S10 · Row description
+systemStates.history.createdPage,{name} · Creó la página,{name} · Created the page,S10 · Oldest row
+systemStates.history.selected,"{when} · {name} cambió {count, plural, one {# bloque} other {# bloques}}","{when} · {name} changed {count, plural, one {# block} other {# blocks}}",S10 · Preview header
+systemStates.history.added,Agregado,Added,S10 · Legend
+systemStates.history.removed,Quitado,Removed,S10 · Legend
+systemStates.history.moreBlocks,"y {count, plural, one {# bloque más} other {# bloques más}}","and {count, plural, one {# more block} other {# more blocks}}",S10 · iPhone preview
+systemStates.history.restore,Restaurar esta versión,Restore this version,S10 · Primary button (M27)
+systemStates.history.restoreNote,"Restaurar crea un cambio nuevo, así que también se puede deshacer.","Restoring creates a new change, so it can be undone too.",S10 · Desktop and iPhone
+systemStates.history.restoredToast,Versión restaurada,Version restored,S10 · Success toast with Deshacer
+systemStates.live.updated,{name} actualizó la página,{name} updated the page,S10 · Quiet note (M12)
+systemStates.live.dismiss,Cerrar aviso,Dismiss,S10 · aria-label
+settings.title,Configuración,Settings,S11 · Page title and breadcrumb
+settings.profile,Perfil,Profile,S11 · Section
+settings.name,Nombre,Name,S11 · Field label
+settings.namePlaceholder,Tu nombre,Your name,S11 · Field placeholder
+settings.nameHint,"Así te ve {name} en las páginas, las tareas y el historial.","This is how {name} sees you in pages, tasks and history.",S11 · Field hint; {name} = the other person
+settings.nameError,Escribe tu nombre: es como te ve {name} en Nido.,Enter your name: it’s how {name} sees you in Nido.,S11 · Field error (M29)
+settings.colors,Colores,Colors,S11 · Row title
+settings.colorsHint,"Cada uno tiene el suyo en avatares, tareas y «Creada por». No se pueden cambiar.","Each of you has one, on avatars, tasks and “Created by”. They can’t be changed.",S11 · Row description (M19)
+settings.colorsMobile,"Los colores son fijos: {yourColor} para ti, {theirColor} para {name}.","Colors are fixed: {yourColor} for you, {theirColor} for {name}.",S11 · iPhone; colours from settings.personColor
+settings.colorsLabel,Colores de {you} y {name},Colors for {you} and {name},S11 · aria-label of the avatar pair
+settings.personColor.person1,azul,blue,"S11 · Lake blue, person 1"
+settings.personColor.person2,caléndula,marigold,"S11 · Marigold, person 2"
+settings.account,Cuenta,Account,S11 · Row title
+settings.accountHint,Entras con tu llave de acceso de Pocket ID.,You sign in with your Pocket ID passkey.,"S11 · Row description; «llave de acceso», as on sign-in"
+settings.preferences,Preferencias,Preferences,S11 · Section
+settings.language.title,Idioma,Language,S11 · Row title
+settings.language.hint,"Nido, sus fechas y sus avisos.","Nido, its dates and its notices.",S11 · Row description
+settings.language.es,Español,Español,S11 · Each language is written in its own language
+settings.language.en,English,English,S11 · Each language is written in its own language
+settings.theme.title,Tema,Theme,S11 · Row title
+settings.theme.hint,«Sistema» sigue el modo claro u oscuro de este dispositivo.,“System” follows this device’s light or dark mode.,S11 · Row description
+settings.theme.hintMobile,Sigue el modo claro u oscuro del iPhone,Follows the iPhone’s light or dark mode,"S11 · iPhone sheet, under Sistema"
+settings.theme.system,Sistema,System,S11 · Option; default (N9)
+settings.theme.light,Claro,Light,S11 · Option
+settings.theme.dark,Oscuro,Dark,S11 · Option
+settings.timeZone.title,Zona horaria,Time zone,S11 · Row title
+settings.timeZone.hint,"Para fechas, recordatorios y «hace 5 min».","For dates, reminders and “5 min ago”.",S11 · Row description
+settings.timeZone.picker,Elegir zona horaria,Choose a time zone,S11 · Popover aria-label
+settings.timeZone.search,Buscar ciudad o país,Search city or country,S11 · Field
+settings.timeZone.list,Zonas horarias,Time zones,S11 · Listbox aria-label
+settings.timeZone.onDevice,En este dispositivo,On this device,S11 · Group label
+settings.timeZone.all,Todas,All,S11 · Group label
+settings.timeZone.option,{city} · UTC{offset},{city} · UTC{offset},S11 · Button value; city and country names from Intl / CLDR (N22)
+settings.timeZone.optionDetail,{country} · UTC{offset},{country} · UTC{offset},S11 · Option description
+settings.weekStart.title,La semana empieza el,Week starts on,"S11 · Row title, desktop"
+settings.weekStart.titleShort,La semana empieza,Week starts,"S11 · Row title, iPhone"
+settings.weekStart.hint,En calendarios y selectores de fecha.,In calendars and date pickers.,S11 · Row description
+settings.weekStart.label,Primer día de la semana,First day of the week,S11 · aria-label
+settings.weekStart.monday,Lunes,Monday,S11 · Option; default (N9)
+settings.weekStart.sunday,Domingo,Sunday,S11 · Option
+settings.savedNote,Se guarda al momento y te sigue del computador al iPhone.,Saves right away and follows you from your computer to your iPhone.,"S11 · Desktop note (M29, N4)"
+settings.savedNoteMobile,Se guarda al momento y te sigue en todos tus dispositivos.,Saves right away and follows you on all your devices.,S11 · iPhone note
+settings.session,Sesión,Session,S11 · Section
+settings.sessionThisDevice,Sesión en este dispositivo,Session on this device,S11 · Row title
+settings.sessionHint,Dura 30 días y se renueva mientras usas Nido.,Lasts 30 days and renews while you use Nido.,S11 · Row description (M20)
+settings.signOut,Cerrar sesión en Nido,Sign out of Nido,S11 · Button (M20)
