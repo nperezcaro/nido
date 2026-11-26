@@ -8,6 +8,9 @@ const PORT = 4173;
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
+  // Two workers by default: four (one per CPU) starve WebKit on a 4-CPU / 6 GB machine and turn waits into flakes.
+  workers: Number(process.env.PW_WORKERS ?? 2),
+  expect: { timeout: 10_000 },
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["html", { open: "never" }], ["list"]] : [["list"]],

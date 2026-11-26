@@ -66,35 +66,38 @@ Design (claude.ai artifacts):
 | 2026-11-26 | Web: TanStack Router (code-based) + Query, Tailwind 4, shadcn-style Button/Avatar, lucide-react, i18next + ICU; `GET /api/me` contract (`Me` in contracts) drives the shell; signed out → `/sign-in`; Playwright mocks /api/me until N0-14. Language: user's locale when signed in, else localStorage choice, else browser (Spanish default). Theme follows the OS (user setting from /api/me). Controls for later phases are rendered dimmed/disabled. Sign-in button links to `/api/auth/login` (N0-14).                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 2026-11-26 | Acceptance deviations: Lighthouse ≥12 has no PWA category, so "installable" is Chrome's `Page.getInstallabilityErrors` → [] (the check Lighthouse used). The shell has no language switch until Settings (S11); the "every visible string changes" test uses S1's switch, and the shell is checked in both locales. Playwright set up now (`e2e/`, desktop-chromium + iphone-webkit); N0-16 adds it to CI.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 2026-11-26 | Web bundle 183 KB gzip (React, router, i18next-icu, zod); the size budget is set at the first Phase 1 build (qa-plan Q6). `pnpm check` now ~120 s on this machine.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| 2026-11-26 | Playwright locally: 2 workers by default (`PW_WORKERS`), expect timeout 10 s; 4 workers (one per CPU) starved WebKit. Full suite: 14/14 on desktop-chromium + iphone-webkit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 2026-11-26 | **Flaky (watch):** "switching language changes every visible string" on iphone-webkit failed 2 of 7 full runs (a `toBeVisible` timing out, ~25 s), never when run alone; the failing assertion wasn't captured. Per qa-plan: fix or quarantine within a week (by 2026-12-03); CI's retry + trace (N0-16) should show the step.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| 2026-11-26 | N0-16 plan for Playwright in CI without privilege escalation: run the e2e job inside the official image `mcr.microsoft.com/playwright:v<same version as @playwright/test>-noble`, pinned by digest (browsers and system libraries preinstalled, so no apt/sudo and no `--with-deps`), as a non-root user, `--ipc=host`; workflow `permissions: contents: read`, no secrets in the e2e job (API mocked / compose mock OIDC); Renovate groups `@playwright/test` with the image so versions can't drift, plus a check that they match.                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Phase 0
 
-| Story | Title                                | Status   | Notes                                                   |
-| ----- | ------------------------------------ | -------- | ------------------------------------------------------- |
-| N0-01 | Repository and toolchain             | done     | 2026-11-25; committed on `dev`                          |
-| N0-02 | CLAUDE.md and docs scaffold          | done     | 2026-11-25; `5f8b35b`                                   |
-| N0-03 | Dev stack (Docker Compose)           | done     | 2026-11-25; `22c2da2`                                   |
-| N0-04 | Unit test harness + ordering (TDD)   | done     | 2026-11-25; `f887460`                                   |
-| N0-05 | Integration harness (Testcontainers) | done     | 2026-11-26; `82833ee`                                   |
-| N0-06 | Migration 0001: the data model       | done     | 2026-11-26; `49de3f3`                                   |
-| N0-07 | Roles and connection model           | done     | 2026-11-26; `756f003`                                   |
-| N0-08 | Partition maintenance jobs           | done     | 2026-11-26; `fd6f92e`                                   |
-| N0-09 | Server skeleton and config           | done     | 2026-11-26; `e42b1bc`                                   |
-| N0-10 | Wide-event middleware and sink       | done     | 2026-11-26; `a8408a9`                                   |
-| N0-11 | Worker entrypoint (pg-boss)          | done     | 2026-11-26; `d0f46c1`                                   |
-| N0-12 | BlobStore port + Garage adapter      | done     | 2026-11-26                                              |
-| N0-13 | Web skeleton                         | done     | 2026-11-26; iphone-webkit run pending WebKit libs (P-7) |
-| N0-14 | Authentication with Pocket ID        | next     | needs P-2 for prod; mock OIDC locally                   |
-| N0-15 | Container image                      | todo     |                                                         |
-| N0-16 | CI pipeline                          | todo     |                                                         |
-| N0-17 | Smoke suite                          | todo     |                                                         |
-| N0-18 | Homelab manifests                    | todo     | homelab repo; needs P-2, P-4                            |
-| N0-19 | deploy-nido.sh                       | todo     |                                                         |
-| N0-20 | Backups + weekly restore test        | todo     |                                                         |
-| SP-1  | BlockNote adapter spike              | todo     | must finish before Phase 1                              |
-| SP-2  | Tiles spike                          | deferred | gate G-3: before Phase 3 (F6)                           |
-| SP-3  | Calendars spike                      | deferred | gate G-5: before Phase 5 (F6); needs P-5, P-6           |
-| SP-4  | iOS Web Push spike                   | deferred | gate G-2: before Phase 2 (F6)                           |
+| Story | Title                                | Status   | Notes                                         |
+| ----- | ------------------------------------ | -------- | --------------------------------------------- |
+| N0-01 | Repository and toolchain             | done     | 2026-11-25; committed on `dev`                |
+| N0-02 | CLAUDE.md and docs scaffold          | done     | 2026-11-25; `5f8b35b`                         |
+| N0-03 | Dev stack (Docker Compose)           | done     | 2026-11-25; `22c2da2`                         |
+| N0-04 | Unit test harness + ordering (TDD)   | done     | 2026-11-25; `f887460`                         |
+| N0-05 | Integration harness (Testcontainers) | done     | 2026-11-26; `82833ee`                         |
+| N0-06 | Migration 0001: the data model       | done     | 2026-11-26; `49de3f3`                         |
+| N0-07 | Roles and connection model           | done     | 2026-11-26; `756f003`                         |
+| N0-08 | Partition maintenance jobs           | done     | 2026-11-26; `fd6f92e`                         |
+| N0-09 | Server skeleton and config           | done     | 2026-11-26; `e42b1bc`                         |
+| N0-10 | Wide-event middleware and sink       | done     | 2026-11-26; `a8408a9`                         |
+| N0-11 | Worker entrypoint (pg-boss)          | done     | 2026-11-26; `d0f46c1`                         |
+| N0-12 | BlobStore port + Garage adapter      | done     | 2026-11-26                                    |
+| N0-13 | Web skeleton                         | done     | 2026-11-26; `6c19b74`; iphone-webkit green    |
+| N0-14 | Authentication with Pocket ID        | next     | needs P-2 for prod; mock OIDC locally         |
+| N0-15 | Container image                      | todo     |                                               |
+| N0-16 | CI pipeline                          | todo     |                                               |
+| N0-17 | Smoke suite                          | todo     |                                               |
+| N0-18 | Homelab manifests                    | todo     | homelab repo; needs P-2, P-4                  |
+| N0-19 | deploy-nido.sh                       | todo     |                                               |
+| N0-20 | Backups + weekly restore test        | todo     |                                               |
+| SP-1  | BlockNote adapter spike              | todo     | must finish before Phase 1                    |
+| SP-2  | Tiles spike                          | deferred | gate G-3: before Phase 3 (F6)                 |
+| SP-3  | Calendars spike                      | deferred | gate G-5: before Phase 5 (F6); needs P-5, P-6 |
+| SP-4  | iOS Web Push spike                   | deferred | gate G-2: before Phase 2 (F6)                 |
 
 ## Prerequisites (Nicolás)
 
@@ -131,3 +134,4 @@ Design (claude.ai artifacts):
 - 2026-11-26 — N0-08 done: function tests (nido_app creates owner-owned partitions; nido_readonly denied; planning suite still passes) and job tests through pg-boss with a fake clock (each run exactly one wide event; partitions created/dropped as of the clock; idempotent; default-partition alert as an error event), all red first. Worker registers the 4 schedules (UTC) at start. Dev DB migrated to 0003.
 - 2026-11-26 — N0-12 done: upload limits (domain, test-first), BlobStore port, in-memory fake and Garage adapter driven by one contract suite (red first): content round trip, dedupe per workspace, workspace isolation, exact-limit boundary, empty files, 31 MiB image and 96 MiB file rejected mid-stream without reading the rest, idempotent delete, ping; Garage-specific: no tmp objects left, ping fails with wrong credentials. /readyz uses the signed check (verified on the dev stack).
 - 2026-11-26 — F7 recorded (`914094c`). N0-13 done: i18n catalogs + checks, token generator, web skeleton (sign-in S1, empty shell S2 desktop + iPhone), PWA. Tests: 25 web unit/component tests; Playwright desktop-chromium 7/7 (switcher Home/Personal, signed-out redirect, language switch changes every visible string + persists, shell in both locales, light/dark tokens + Figtree, PWA installable). iPhone layout checked with Chromium's iPhone emulation (density touch, tabs) and screenshots; the official iphone-webkit project needs WebKit libs (P-7). Playwright found a real bug: desktop and iPhone switchers shared one radio name (fixed with useId + unit test).
+- 2026-11-26 — WebKit libs installed (P-7). Full e2e green on both projects after limiting workers; one intermittent WebKit flake logged (2/7 full runs).
