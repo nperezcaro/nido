@@ -1,6 +1,7 @@
 import type { Database, DB } from "@nido/db";
 import { sql, type Transaction } from "kysely";
 import type { Actor } from "./actor.ts";
+import { currentEvent } from "./telemetry/wide-event.ts";
 
 /** Everything a use case needs from its caller. */
 export interface UseCaseContext {
@@ -14,6 +15,10 @@ export interface UseCaseContext {
  * for that transaction only (SET LOCAL semantics), which the audit trigger records on every change.
  */
 export function withTx<T>(ctx: UseCaseContext, fn: (trx: Transaction<DB>) => Promise<T>): Promise<T> {
+  const evt = currentEvent();
+  evt?.set("user.id", ctx.actor.userId);
+  evt?.set("client", ctx.actor.client);
+  if (ctx.actor.clientName) evt?.set("client.name", ctx.actor.clientName);
   return ctx.db.transaction().execute(async (trx) => {
     await sql`select set_config('nido.actor_id', ${ctx.actor.userId}, true),
                      set_config('nido.request_id', ${ctx.requestId}, true),

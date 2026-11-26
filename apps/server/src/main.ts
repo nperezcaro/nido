@@ -1,12 +1,12 @@
 // nido-server entrypoint: validate config, connect, serve, and shut down gracefully on SIGTERM/SIGINT.
-import { createDatabase } from "@nido/app";
+import { createDatabase, createEventSink, postgresEventStore } from "@nido/app";
 import { garageCheck, postgresCheck } from "./checks.ts";
 import { ConfigError, loadConfig } from "./config.ts";
 import { createApp } from "./http/app.ts";
 import { createReadiness } from "./http/readiness.ts";
 import { startHttpServer } from "./lifecycle.ts";
 
-// Until wide events land (N0-10), lifecycle messages are single JSON lines.
+// Process lifecycle messages (boot, shutdown) are single JSON lines; requests get wide events.
 const log = (fields: Record<string, unknown>): void => {
   process.stdout.write(`${JSON.stringify({ ts: new Date().toISOString(), service: "nido-server", ...fields })}\n`);
 };
@@ -24,7 +24,9 @@ const db = createDatabase(config.databaseUrl, {
   onConnectionError: (error) => log({ kind: "db_pool_error", message: error.message }),
 });
 const readiness = createReadiness([postgresCheck(db), garageCheck(config.s3)]);
-const server = await startHttpServer(createApp({ version: config.version, readiness }), {
+// One JSON line per request on stdout, plus batched inserts into telemetry.wide_event.
+const sink = createEventSink({ store: postgresEventStore(db) });
+const server = await startHttpServer(createApp({ version: config.version, readiness, sink }), {
   port: config.port,
   graceMs: config.shutdownGraceMs,
 }).catch(async (error: unknown) => {
@@ -41,6 +43,7 @@ const stop = async (signal: string): Promise<void> => {
   log({ kind: "shutdown", signal, grace_ms: config.shutdownGraceMs });
   readiness.markShuttingDown();
   await server.close();
+  await sink.close(); // store the last events before the pool goes away
   await db.destroy();
   log({ kind: "stopped" });
   process.exit(0);

@@ -1,3 +1,4 @@
+import { createEventSink } from "@nido/app";
 import { describe, expect, it } from "vitest";
 import { createApp } from "./app.ts";
 import { createReadiness } from "./readiness.ts";
@@ -12,10 +13,12 @@ const down = (name: string, message = "connection refused") => ({
 const hanging = { name: "garage", check: () => new Promise<void>(() => {}) };
 
 const readyz = async (readiness: ReturnType<typeof createReadiness>) => {
-  const res = await createApp({ version: "test", readiness }).request("/readyz");
+  const res = await createApp({ version: "test", readiness, sink: quietSink }).request("/readyz");
   const body = (await res.json()) as { status: string; checks: Record<string, string> };
   return { status: res.status, body, cacheControl: res.headers.get("cache-control") };
 };
+
+const quietSink = createEventSink({ stdout: () => {} });
 
 describe("GET /readyz", () => {
   it("is 200 when every dependency answers", async () => {
@@ -53,7 +56,7 @@ describe("GET /readyz", () => {
   it("keeps /healthz at 200 while shutting down: the process is alive", async () => {
     const readiness = createReadiness([down("postgres")]);
     readiness.markShuttingDown();
-    const res = await createApp({ version: "test", readiness }).request("/healthz");
+    const res = await createApp({ version: "test", readiness, sink: quietSink }).request("/healthz");
     expect(res.status).toBe(200);
   });
 });

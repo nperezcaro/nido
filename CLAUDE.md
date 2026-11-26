@@ -78,7 +78,11 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
   id is idempotent.
 - Ports only where there is a real second implementation or a test seam (`BlobStore`, `Clock`, `IdGenerator`,
   `EventSink`, …). Repositories are plain modules over Kysely, tested against real Postgres.
-- Every request, job run and sync emits one **wide event**; add fields for anything new (`evt.set('page.id', id)`).
+- Every request, job run and sync emits one **wide event** (`packages/app/src/telemetry`). Add what you learn with
+  `currentEvent()?.set("page.id", id)` / `.inc("ops.count")` / `.time("render.ms")`; keys are lowercase and dotted.
+  `db.queries`/`db.ms` and `user.id`/`client` are added automatically (database wrapper, `withTx`). Never put
+  secrets, tokens or note content in events. New endpoints must add the ids they touch (`page.id`, `workspace.id`…).
+- Use cases get `requestId` from `currentEvent()?.requestId` in the route, so audit rows and events share it.
 - Ordered lists use `keyBetween(before, after)` from `@nido/domain` (fractional keys with jitter). Keys can tie in
   theory, so queries order by `(sort_key, id)`.
 - Schema changes are plain SQL migrations (dbmate) in `packages/db/migrations/`, numbered `0002_<what>.sql`,

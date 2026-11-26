@@ -15,6 +15,8 @@ export interface DatabaseOptions {
    * readiness reports the outage.
    */
   onConnectionError?: (error: Error) => void;
+  /** Called after every query (also failed ones) with its duration, for `db.ms` / `db.queries` on wide events. */
+  onQuery?: (durationMs: number) => void;
 }
 
 /**
@@ -33,5 +35,11 @@ export function createDatabase(connectionString: string, options: DatabaseOption
   // Checked-out clients (e.g. inside a transaction) emit "error" on themselves when the socket drops; without a
   // listener that is an unhandled error that kills the process. The pending query still rejects normally.
   pool.on("connect", (client) => client.on("error", onError));
-  return new Kysely<DB>({ dialect: new PostgresDialect({ pool }) });
+  const onQuery = options.onQuery;
+  return new Kysely<DB>({
+    dialect: new PostgresDialect({ pool }),
+    ...(onQuery ? { log: (event) => onQuery(event.queryDurationMillis) } : {}),
+  });
 }
+
+export { insertWideEvents, type WideEventRow } from "./telemetry.ts";

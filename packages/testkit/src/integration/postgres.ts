@@ -19,6 +19,21 @@ export async function adminQuery(adminUrl: string, sql: string): Promise<void> {
   }
 }
 
+/** Runs one query on a fresh connection and returns its rows (for fixtures and assertions in tests). */
+export async function queryRows<T = Record<string, unknown>>(
+  url: string,
+  sql: string,
+  params: unknown[] = [],
+): Promise<T[]> {
+  const client = new pg.Client({ connectionString: url });
+  await client.connect();
+  try {
+    return (await client.query(sql, params)).rows as T[];
+  } finally {
+    await client.end();
+  }
+}
+
 /** Local-only runtime login (packages/db/bootstrap/local-logins.sql). */
 export const LOCAL_APP_LOGIN = { user: "nido_app", password: "nido_app" };
 

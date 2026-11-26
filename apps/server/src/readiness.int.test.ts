@@ -1,6 +1,6 @@
 // Acceptance (N0-09): /readyz turns 503 when Postgres stops. The server reaches the shared test Postgres through a
 // TCP proxy; stopping the proxy cuts every connection, which is what the server sees when Postgres goes down.
-import { createDatabase, type Database } from "@nido/app";
+import { createDatabase, createEventSink, type Database } from "@nido/app";
 import type { IntegrationEnv } from "@nido/testkit/integration";
 import { useTestDatabase } from "@nido/testkit/integration";
 import { startTcpProxy, type TcpProxy } from "@nido/testkit/tooling";
@@ -8,6 +8,8 @@ import { afterAll, beforeAll, describe, expect, inject, it } from "vitest";
 import { garageCheck, postgresCheck } from "./checks.ts";
 import { createApp } from "./http/app.ts";
 import { createReadiness } from "./http/readiness.ts";
+
+const quietSink = createEventSink({ stdout: () => {} });
 
 describe("/readyz against real dependencies", () => {
   const testDb = useTestDatabase();
@@ -24,7 +26,7 @@ describe("/readyz against real dependencies", () => {
       [postgresCheck(db), garageCheck({ endpoint: garage.s3Url, bucket: garage.bucket })],
       { timeoutMs: 5_000 },
     );
-    app = createApp({ version: "test", readiness });
+    app = createApp({ version: "test", readiness, sink: quietSink });
   });
   afterAll(async () => {
     await db?.destroy();
