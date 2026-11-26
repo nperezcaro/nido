@@ -59,9 +59,17 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
                                                      └──▶ ports ◀── adapters (db repos, BlobStore, providers…)
 ```
 
-- **All business logic lives in `packages/app` use cases**: one function, one transaction (`withTx(actor, …)`),
-  Zod input and output schemas. Routes, jobs and MCP tools only parse input, build the `Actor`, call one use case
-  and map the result.
+- **All business logic lives in `packages/app` use cases**: `useCase(ctx: UseCaseContext, rawInput: unknown)`,
+  which parses the input with its Zod schema from `@nido/contracts` first, then does all its work inside one
+  `withTx(ctx, trx => …)` and returns output parsed by its Zod schema. `withTx` sets `nido.actor_id`,
+  `nido.request_id` and `nido.client` for that transaction only, so every audit row is attributed. Example:
+  `packages/app/src/workspaces/create-workspace.ts`.
+- Routes, jobs and MCP tools only parse transport details, build the `Actor`, call one use case and map the result
+  (`ConflictError` → 409 …). **`apps/*` import `@nido/app` only**, never `@nido/db`, `pg` or `kysely` (Biome
+  `noRestrictedImports` blocks it).
+- Two database roles: the **owner** runs migrations (`MIGRATION_DATABASE_URL`); the runtime connects as
+  **`nido_app`** (`DATABASE_URL`), which can't change the schema or write `audit.change`. Integration tests that
+  exercise use cases connect with `db.appUrl`, and use `db.url` (owner) only for fixtures and assertions.
 - **`packages/domain` is pure**: no I/O, no Node APIs, no database, no HTTP. It may import `@nido/contracts`.
 - `packages/contracts` holds Zod schemas shared by web and server; it imports no other workspace package.
 - No package imports `apps/*`. These rules are enforced by `packages/testkit/src/layering.test.ts`; when you

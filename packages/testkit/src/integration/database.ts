@@ -2,12 +2,14 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, inject } from "vitest";
 import type { IntegrationEnv } from "./env.ts";
-import { adminQuery, databaseUrl } from "./postgres.ts";
+import { adminQuery, appUrl, databaseUrl } from "./postgres.ts";
 
 export interface TestDatabase {
   name: string;
-  /** Superuser connection string for this database. */
+  /** Superuser (owner) connection string for this database: fixtures, assertions, DDL. */
   url: string;
+  /** Runtime connection string (`nido_app`), what the server uses. */
+  appUrl: string;
   drop(): Promise<void>;
 }
 
@@ -24,6 +26,7 @@ export async function createTestDatabase(env: IntegrationEnv, options: CreateOpt
   return {
     name,
     url: databaseUrl(adminUrl, name),
+    appUrl: appUrl(databaseUrl(adminUrl, name)),
     drop: () => adminQuery(adminUrl, `drop database if exists "${name}" with (force)`),
   };
 }
@@ -36,6 +39,7 @@ export function useTestDatabase(): TestDatabase {
   const handle: TestDatabase = {
     name: "",
     url: "",
+    appUrl: "",
     drop: async () => {},
   };
   beforeAll(async () => {

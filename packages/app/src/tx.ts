@@ -1,0 +1,23 @@
+import type { Database, DB } from "@nido/db";
+import { sql, type Transaction } from "kysely";
+import type { Actor } from "./actor.ts";
+
+/** Everything a use case needs from its caller. */
+export interface UseCaseContext {
+  db: Database;
+  actor: Actor;
+  requestId: string;
+}
+
+/**
+ * Runs `fn` in one transaction attributed to the actor: sets `nido.actor_id`, `nido.request_id` and `nido.client`
+ * for that transaction only (SET LOCAL semantics), which the audit trigger records on every change.
+ */
+export function withTx<T>(ctx: UseCaseContext, fn: (trx: Transaction<DB>) => Promise<T>): Promise<T> {
+  return ctx.db.transaction().execute(async (trx) => {
+    await sql`select set_config('nido.actor_id', ${ctx.actor.userId}, true),
+                     set_config('nido.request_id', ${ctx.requestId}, true),
+                     set_config('nido.client', ${ctx.actor.client}, true)`.execute(trx);
+    return fn(trx);
+  });
+}

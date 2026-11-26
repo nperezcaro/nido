@@ -26,7 +26,12 @@
       },
       "suspicious": {
         "noExplicitAny": "error",
-        "noConsole": { "level": "error", "options": { "allow": ["error", "warn"] } }
+        "noConsole": {
+          "level": "error",
+          "options": {
+            "allow": ["error", "warn"]
+          }
+        }
       },
       "correctness": {
         "noUnusedImports": "error",
@@ -48,5 +53,32 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "@nido/db": "Adapters in apps/* call use cases from @nido/app; database access stays in packages/app and packages/db (ADR-018).",
+                  "pg": "Adapters in apps/* call use cases from @nido/app; database access stays in packages/app and packages/db (ADR-018).",
+                  "kysely": "Adapters in apps/* call use cases from @nido/app; database access stays in packages/app and packages/db (ADR-018)."
+                },
+                "patterns": [
+                  {
+                    "group": ["@nido/db/**", "kysely/**", "pg/**"],
+                    "message": "Adapters in apps/* call use cases from @nido/app; database access stays in packages/app and packages/db (ADR-018)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

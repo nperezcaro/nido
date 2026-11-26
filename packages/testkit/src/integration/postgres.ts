@@ -19,7 +19,23 @@ export async function adminQuery(adminUrl: string, sql: string): Promise<void> {
   }
 }
 
-/** Creates the cluster roles the migrations grant to (packages/db/bootstrap/roles.sql). Idempotent. */
-export function createRoles(adminUrl: string): Promise<void> {
-  return adminQuery(adminUrl, readFileSync(`${REPO_ROOT}packages/db/bootstrap/roles.sql`, "utf8"));
+/** Local-only runtime login (packages/db/bootstrap/local-logins.sql). */
+export const LOCAL_APP_LOGIN = { user: "nido_app", password: "nido_app" };
+
+/**
+ * Creates the cluster roles the migrations grant to and enables their local logins
+ * (packages/db/bootstrap/roles.sql + local-logins.sql). Idempotent.
+ */
+export async function createRoles(adminUrl: string): Promise<void> {
+  for (const file of ["roles.sql", "local-logins.sql"]) {
+    await adminQuery(adminUrl, readFileSync(`${REPO_ROOT}packages/db/bootstrap/${file}`, "utf8"));
+  }
+}
+
+/** The same database, connected as the runtime role `nido_app`. */
+export function appUrl(url: string): string {
+  const target = new URL(url);
+  target.username = LOCAL_APP_LOGIN.user;
+  target.password = LOCAL_APP_LOGIN.password;
+  return target.toString();
 }

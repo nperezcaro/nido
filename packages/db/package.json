@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit -p .",
     "types": "node scripts/generate-types.ts",
     "types:verify": "node scripts/generate-types.ts --verify",
-    "migrate": "dbmate --env-file ../../.env --migrations-dir migrations --no-dump-schema up",
-    "rollback": "dbmate --env-file ../../.env --migrations-dir migrations --no-dump-schema rollback"
+    "migrate": "dbmate --env-file ../../.env --env MIGRATION_DATABASE_URL --migrations-dir migrations --no-dump-schema up",
+    "rollback": "dbmate --env-file ../../.env --env MIGRATION_DATABASE_URL --migrations-dir migrations --no-dump-schema rollback"
   },
   "dependencies": {
     "dbmate": "2.38.1",

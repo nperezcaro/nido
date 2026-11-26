@@ -20,6 +20,11 @@ source .env
 set +a
 bash docker/garage/init.sh
 
+# Roles the migrations grant to, plus local-only logins for the runtime roles (idempotent).
+cat packages/db/bootstrap/roles.sql packages/db/bootstrap/local-logins.sql |
+  docker compose -f docker/compose.yaml --env-file .env exec -T postgres psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+echo "setup: roles ready"
+
 pnpm db:migrate
 echo "setup: database migrated"
 
