@@ -3,6 +3,16 @@
 export type { DatabaseOptions } from "@nido/db";
 export type { Actor, Client } from "./actor.ts";
 export {
+  createApiToken,
+  type ResolvedToken,
+  resolveApiToken,
+  revokeApiToken,
+  type TokenClient,
+} from "./auth/api-tokens.ts";
+export { getMe, homeMemberNames } from "./auth/me.ts";
+export { createSession, endSession, resolveSession, SESSION_TTL_MS } from "./auth/sessions.ts";
+export { type IdentityClaims, type SignInResult, signIn } from "./auth/sign-in.ts";
+export {
   type BlobBody,
   type BlobObject,
   type BlobStore,
