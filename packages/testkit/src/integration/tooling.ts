@@ -2,3 +2,4 @@
 export { startGarage, startPostgres } from "./containers.ts";
 export { MIGRATIONS_DIR, migrate, migrationVersions, rollback } from "./dbmate.ts";
 export { adminQuery, appUrl, createRoles, databaseUrl, LOCAL_APP_LOGIN } from "./postgres.ts";
+export { startTcpProxy, type TcpProxy } from "./tcp-proxy.ts";

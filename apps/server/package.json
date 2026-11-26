@@ -14,6 +14,11 @@
   },
   "dependencies": {
     "@hono/node-server": "2.1.7",
+    "@nido/app": "workspace:*",
+    "@nido/contracts": "workspace:*",
     "hono": "4.13.18"
+  },
+  "devDependencies": {
+    "@nido/testkit": "workspace:*"
   }
 }

@@ -1,10 +1,49 @@
-// HTTP server entrypoint. Config validation (Zod env schema) arrives in N0-09.
-import { serve } from "@hono/node-server";
+// nido-server entrypoint: validate config, connect, serve, and shut down gracefully on SIGTERM/SIGINT.
+import { createDatabase } from "@nido/app";
+import { garageCheck, postgresCheck } from "./checks.ts";
+import { ConfigError, loadConfig } from "./config.ts";
 import { createApp } from "./http/app.ts";
+import { createReadiness } from "./http/readiness.ts";
+import { startHttpServer } from "./lifecycle.ts";
 
-const port = Number(process.env.SERVER_PORT ?? 3000);
-const app = createApp({ version: process.env.NIDO_VERSION ?? "dev" });
+// Until wide events land (N0-10), lifecycle messages are single JSON lines.
+const log = (fields: Record<string, unknown>): void => {
+  process.stdout.write(`${JSON.stringify({ ts: new Date().toISOString(), service: "nido-server", ...fields })}\n`);
+};
 
-serve({ fetch: app.fetch, port }, (info) => {
-  process.stdout.write(`${JSON.stringify({ kind: "boot", service: "nido-server", port: info.port })}\n`);
+let config: ReturnType<typeof loadConfig>;
+try {
+  config = loadConfig(process.env);
+} catch (error) {
+  if (!(error instanceof ConfigError)) throw error;
+  process.stderr.write(`${error.message}\n`);
+  process.exit(1);
+}
+
+const db = createDatabase(config.databaseUrl, {
+  onConnectionError: (error) => log({ kind: "db_pool_error", message: error.message }),
 });
+const readiness = createReadiness([postgresCheck(db), garageCheck(config.s3)]);
+const server = await startHttpServer(createApp({ version: config.version, readiness }), {
+  port: config.port,
+  graceMs: config.shutdownGraceMs,
+}).catch(async (error: unknown) => {
+  process.stderr.write(`nido-server can't listen on port ${config.port}: ${String(error)}\n`);
+  await db.destroy();
+  process.exit(1);
+});
+log({ kind: "boot", version: config.version, port: server.port });
+
+let stopping = false;
+const stop = async (signal: string): Promise<void> => {
+  if (stopping) return;
+  stopping = true;
+  log({ kind: "shutdown", signal, grace_ms: config.shutdownGraceMs });
+  readiness.markShuttingDown();
+  await server.close();
+  await db.destroy();
+  log({ kind: "stopped" });
+  process.exit(0);
+};
+process.on("SIGTERM", () => void stop("SIGTERM"));
+process.on("SIGINT", () => void stop("SIGINT"));

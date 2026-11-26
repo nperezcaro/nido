@@ -9,6 +9,12 @@ export type Database = Kysely<DB>;
 export interface DatabaseOptions {
   /** Pool size (default 10). */
   maxConnections?: number;
+  /**
+   * Called when a pooled connection fails outside a query (e.g. Postgres restarts), whether idle or checked out.
+   * Without a handler pg's "error" event would crash the process; the pool drops the broken connection and
+   * readiness reports the outage.
+   */
+  onConnectionError?: (error: Error) => void;
 }
 
 /**
@@ -21,5 +27,11 @@ export function createDatabase(connectionString: string, options: DatabaseOption
     max: options.maxConnections ?? 10,
     options: "-c search_path=app,public",
   });
+  const onError = options.onConnectionError ?? (() => {});
+  // Idle clients: the pool re-emits their errors here.
+  pool.on("error", onError);
+  // Checked-out clients (e.g. inside a transaction) emit "error" on themselves when the socket drops; without a
+  // listener that is an unhandled error that kills the process. The pending query still rejects normally.
+  pool.on("connect", (client) => client.on("error", onError));
   return new Kysely<DB>({ dialect: new PostgresDialect({ pool }) });
 }

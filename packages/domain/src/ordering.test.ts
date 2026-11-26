@@ -63,15 +63,18 @@ describe("ordering invariants", () => {
   it("keeps a strict order across 10 000 random inserts", () => {
     const random = seededRandom(20261125);
     const keys: string[] = [];
+    const misplaced: { before: string | null; key: string; after: string | null }[] = [];
     for (let i = 0; i < 10_000; i++) {
       const at = Math.floor(random() * (keys.length + 1));
       const before = keys[at - 1] ?? null;
       const after = keys[at] ?? null;
       const key = keyBetween(before, after, random);
-      if (before !== null) expect(key > before).toBe(true);
-      if (after !== null) expect(key < after).toBe(true);
+      // Plain comparisons in the loop (an expect per step is slow under coverage); one assertion at the end.
+      if ((before !== null && key <= before) || (after !== null && key >= after))
+        misplaced.push({ before, key, after });
       keys.splice(at, 0, key);
     }
+    expect(misplaced).toEqual([]);
     expect([...keys].sort(byteOrder)).toEqual(keys);
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys.every(isValidKey)).toBe(true);
@@ -81,12 +84,13 @@ describe("ordering invariants", () => {
     const clientA = seededRandom(1);
     const clientB = seededRandom(2);
     const shared = seededRandom(3);
+    const collisions: string[] = [];
     let before: string | null = null;
     let after: string | null = null;
     for (let i = 0; i < 10_000; i++) {
       const a = keyBetween(before, after, clientA);
       const b = keyBetween(before, after, clientB);
-      expect(a).not.toBe(b);
+      if (a === b) collisions.push(a);
       // Move to a new random pair of neighbours around the keys just created.
       const [lo, hi] = a < b ? [a, b] : [b, a];
       if (shared() < 0.5) after = hi;
@@ -96,6 +100,7 @@ describe("ordering invariants", () => {
         after = null;
       }
     }
+    expect(collisions).toEqual([]);
   });
 
   it("keeps keys short when appending, the most common edit", () => {
