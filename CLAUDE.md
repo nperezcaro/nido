@@ -68,6 +68,9 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
 - Routes, jobs and MCP tools only parse transport details, build the `Actor`, call one use case and map the result
   (`ConflictError` → 409 …). **`apps/*` import `@nido/app` only**, never `@nido/db`, `pg` or `kysely` (Biome
   `noRestrictedImports` blocks it).
+- Auth (ADR-008): routes read the `Actor` from `c.get("actor")` (session cookie or bearer token, one middleware) and
+  guard with `requireScope("…")`; browser sessions have every scope. Web mutations go through `apiFetch` (adds
+  `X-Nido`). `pnpm --filter @nido/server smoke-token` mints the smoke user's token.
 - Two database roles: the **owner** runs migrations (`MIGRATION_DATABASE_URL`); the runtime connects as
   **`nido_app`** (`DATABASE_URL`), which can't change the schema or write `audit.change`. Integration tests that
   exercise use cases connect with `db.appUrl`, and use `db.url` (owner) only for fixtures and assertions.

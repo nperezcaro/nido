@@ -11,6 +11,7 @@
   "devDependencies": {
     "@nido/contracts": "workspace:*",
     "@nido/i18n": "workspace:*",
+    "@nido/testkit": "workspace:*",
     "@playwright/test": "1.65.0"
   }
 }

@@ -6,6 +6,7 @@ import type { JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, buttonVariants } from "../../components/ui/button.tsx";
 import { cn } from "../../lib/cn.ts";
+import { type SignInError, SignInNotice } from "./sign-in-notice.tsx";
 
 export const SIGN_IN_URL = "/api/auth/login";
 
@@ -37,7 +38,13 @@ function Illustration(): JSX.Element {
 
 const continueLink = cn(buttonVariants({ size: "lg" }), "w-full [&_svg]:size-(--icon-md)");
 
-export function SignInPage({ onChangeLanguage }: { onChangeLanguage: (locale: Locale) => void }): JSX.Element {
+export function SignInPage({
+  onChangeLanguage,
+  error,
+}: {
+  onChangeLanguage: (locale: Locale) => void;
+  error?: SignInError | undefined;
+}): JSX.Element {
   const { t } = useTranslation();
   return (
     <div className="flex min-h-dvh">
@@ -64,6 +71,7 @@ export function SignInPage({ onChangeLanguage }: { onChangeLanguage: (locale: Lo
               <h1 className="text-page-title-mobile font-bold tracking-tight">{t("signIn.title")}</h1>
               <p className="text-body text-muted-foreground">{t("signIn.passkeyHint")}</p>
             </div>
+            {error && <SignInNotice error={error} />}
             <a href={SIGN_IN_URL} className={continueLink}>
               <KeyRound aria-hidden="true" />
               {t("signIn.continue")}
@@ -89,6 +97,7 @@ export function SignInPage({ onChangeLanguage }: { onChangeLanguage: (locale: Lo
           </div>
         </div>
         <div className="flex flex-col gap-4 pb-2">
+          {error && <SignInNotice error={error} />}
           <a href={SIGN_IN_URL} className={continueLink}>
             <KeyRound aria-hidden="true" />
             {t("signIn.continue")}

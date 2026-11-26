@@ -27,12 +27,15 @@ const rootRoute = createRootRouteWithContext<RouterContext>()({ component: Outle
 const signInRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/sign-in",
+  validateSearch: (search: Record<string, unknown>): { error?: "signin_failed" | "no_access" } =>
+    search.error === "signin_failed" || search.error === "no_access" ? { error: search.error } : {},
   beforeLoad: async ({ context }) => {
     if (await context.queryClient.ensureQueryData(meQuery)) throw redirect({ to: "/" });
   },
   component: function SignInRoute(): JSX.Element {
     const { changeLanguage } = signInRoute.useRouteContext();
-    return <SignInPage onChangeLanguage={changeLanguage} />;
+    const { error } = signInRoute.useSearch();
+    return <SignInPage onChangeLanguage={changeLanguage} error={error} />;
   },
 });
 

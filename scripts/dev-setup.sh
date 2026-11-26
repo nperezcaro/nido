@@ -7,6 +7,15 @@ cd "$(dirname "$0")/.."
 if [[ ! -f .env ]]; then
   cp .env.example .env
   echo "setup: created .env from .env.example"
+else
+  # New settings added to .env.example since .env was created: append them (existing values are left alone).
+  while IFS= read -r line; do
+    key="${line%%=*}"
+    if [[ "$line" =~ ^[A-Z0-9_]+= ]] && ! grep -q "^${key}=" .env; then
+      echo "$line" >> .env
+      echo "setup: added ${key} to .env"
+    fi
+  done < .env.example
 fi
 
 pnpm install

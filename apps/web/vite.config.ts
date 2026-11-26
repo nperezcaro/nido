@@ -44,6 +44,8 @@ export default defineConfig({
     strictPort: true,
     proxy: { "/api": serverUrl, "/healthz": serverUrl },
   },
+  // `vite preview` (Playwright) talks to a real server the same way.
+  preview: { proxy: { "/api": serverUrl, "/healthz": serverUrl } },
   build: { target: "es2023" },
   // jsdom renders take seconds when the integration containers run alongside; the default 5 s flakes.
   test: { testTimeout: 15_000 },
