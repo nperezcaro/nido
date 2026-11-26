@@ -1,2 +1,0 @@
-// React SPA + PWA
-export {};

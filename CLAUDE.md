@@ -16,17 +16,20 @@ Design: the "Nido — Design System" and "Nido — Round 1 screens" claude.ai ar
 
 Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageManager`.
 
-| Command                                   | What it does                                          |
-| ----------------------------------------- | ----------------------------------------------------- |
-| `pnpm install`                            | install deps and the git hooks                        |
-| `pnpm check`                              | lint + typecheck + all tests; must pass before "done" |
-| `pnpm lint` / `pnpm format`               | Biome check / Biome fix + format                      |
-| `pnpm typecheck`                          | `tsc --noEmit` in every package                       |
-| `pnpm test`                               | Vitest, all packages                                  |
-| `pnpm vitest run <path/to/file.test.ts>`  | one test file                                         |
-| `pnpm vitest run <file> -t "<test name>"` | one test by name (substring match)                    |
-| `pnpm vitest run --project @nido/<pkg>`   | one package's tests                                   |
-| `pnpm vitest <file>`                      | watch mode while doing TDD                            |
+| Command                                   | What it does                                                                                    |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `pnpm install`                            | install deps and the git hooks                                                                  |
+| `pnpm dev:setup`                          | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)  |
+| `pnpm dev`                                | stack + server (:3000) + web (:5173) with hot reload                                            |
+| `pnpm stack <compose args>`               | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres` |
+| `pnpm check`                              | lint + typecheck + all tests; must pass before "done"                                           |
+| `pnpm lint` / `pnpm format`               | Biome check / Biome fix + format                                                                |
+| `pnpm typecheck`                          | `tsc --noEmit` in every package                                                                 |
+| `pnpm test`                               | Vitest, all packages                                                                            |
+| `pnpm vitest run <path/to/file.test.ts>`  | one test file                                                                                   |
+| `pnpm vitest run <file> -t "<test name>"` | one test by name (substring match)                                                              |
+| `pnpm vitest run --project @nido/<pkg>`   | one package's tests                                                                             |
+| `pnpm vitest <file>`                      | watch mode while doing TDD                                                                      |
 
 Example: `pnpm vitest run packages/testkit/src/layering.test.ts -t "forbids any package"`.
 

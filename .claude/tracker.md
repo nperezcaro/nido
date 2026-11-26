@@ -29,15 +29,21 @@ Design (claude.ai artifacts):
 | 2026-11-25 | `CLAUDE.md` is also in the global gitignore; the repo un-ignores it. `.claude/settings.json` allows the pnpm check/test commands and denies `--no-verify` and force-push.                                                                                                                                             |
 | 2026-11-25 | Relative imports use `.ts` extensions (`allowImportingTsExtensions`), ready for Node 24 type stripping.                                                                                                                                                                                                               |
 | 2026-11-25 | First test: `packages/testkit/src/layering.test.ts` enforces the import rules of architecture.md §4 (domain pure, contracts standalone, app without HTTP/UI, nobody imports apps).                                                                                                                                    |
+| 2026-11-25 | F6 explained to Nicolás (recommendation: accept, with each deferred spike written as a gate before its phase). Still awaiting the decision.                                                                                                                                                                           |
+| 2026-11-25 | N0-03: the setup command is `pnpm dev:setup`, not `pnpm setup` (built-in pnpm command that edits the shell profile).                                                                                                                                                                                                  |
+| 2026-11-25 | Dev images pinned by digest, each the newest release ≥ 14 days old: postgres 18.6-trixie, garage v2.5.0, kozea/radicale 3.9.0 (official), navikt/mock-oauth2-server 6.1.5.                                                                                                                                            |
+| 2026-11-25 | Compose runs as `docker compose -f docker/compose.yaml --env-file .env` (`pnpm stack …`); with `--project-directory .` the bind mounts resolve against the repo root and break.                                                                                                                                       |
+| 2026-11-25 | Dev secrets in `.env.example` are deliberate low-entropy throwaways (hex of ASCII text) so they never look like real keys. Garage key is imported with a fixed id so `.env` is stable across resets.                                                                                                                  |
+| 2026-11-25 | Server runs on Node 24 type stripping (`node --watch src/main.ts`), no tsx/build step; `erasableSyntaxOnly` on. `/healthz` is the only route; Zod config and `/readyz` come in N0-09. The web health page is a placeholder until N0-13 (no web tests yet; jsdom + Testing Library come with N0-13).                   |
 
 ## Phase 0
 
 | Story | Title                                | Status | Notes                                       |
 | ----- | ------------------------------------ | ------ | ------------------------------------------- |
 | N0-01 | Repository and toolchain             | done   | 2026-11-25; committed on `dev`              |
-| N0-02 | CLAUDE.md and docs scaffold          | done   | 2026-11-25; not committed yet               |
-| N0-03 | Dev stack (Docker Compose)           | next   |                                             |
-| N0-04 | Unit test harness + ordering (TDD)   | todo   |                                             |
+| N0-02 | CLAUDE.md and docs scaffold          | done   | 2026-11-25; `5f8b35b`                       |
+| N0-03 | Dev stack (Docker Compose)           | done   | 2026-11-25; committed                       |
+| N0-04 | Unit test harness + ordering (TDD)   | next   |                                             |
 | N0-05 | Integration harness (Testcontainers) | todo   |                                             |
 | N0-06 | Migration 0001: the data model       | todo   |                                             |
 | N0-07 | Roles and connection model           | todo   |                                             |
@@ -82,3 +88,4 @@ Design (claude.ai artifacts):
 - 2026-11-25 — Read all planning docs and both design artifacts; installed Node 24 + pnpm. Started N0-01.
 - 2026-11-25 — N0-01 done: monorepo skeleton (apps/web, apps/server, 7 packages), Node pinned in `.nvmrc` + `engines` + `packageManager`, strict TS base, Biome, lefthook (biome, typecheck, gitleaks), Renovate, `.editorconfig`, exact versions. Verified: fresh copy `pnpm install && pnpm check` exits 0; a commit with a Biome error is blocked; a staged fake AWS key is blocked by gitleaks; no `^`/`~` in any package.json.
 - 2026-11-25 — N0-01 committed on `dev` (8b7be5e). N0-02 done: docs imported, ADRs split, CLAUDE.md, `.claude/settings.json`, layering test (red seen, then green). `pnpm check` exits 0; the single-test command from CLAUDE.md runs one test. Not committed yet. N0-01's commit message predates the Conventional Commits rule.
+- 2026-11-25 — N0-02 committed (`5f8b35b`). N0-03 done: compose stack (Postgres 18, Garage + init, Radicale, mock OIDC), `pnpm dev:setup`, `pnpm dev`, `.env.example`, Hono `/healthz` (test-first), Vite health page. Verified on a fresh copy: `pnpm dev:setup` 16 s, `pnpm dev` ready in ~4 s, page + proxied `/healthz` OK, S3 put/get with the dev key, Radicale 207/401, OIDC discovery, Postgres 18.6, server hot reload. Committed. From now on each story is committed when done (Nicolás, 2026-11-25).

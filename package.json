@@ -8,6 +8,9 @@
   },
   "scripts": {
     "prepare": "lefthook install",
+    "dev:setup": "bash scripts/dev-setup.sh",
+    "dev": "pnpm stack up -d --wait && pnpm --parallel --filter @nido/server --filter @nido/web dev",
+    "stack": "docker compose -f docker/compose.yaml --env-file .env",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "pnpm -r --parallel typecheck",

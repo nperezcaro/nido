@@ -5,9 +5,15 @@
   "description": "Hono HTTP API + SSE, worker and migrate entrypoints",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/http/app.ts"
   },
   "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node src/main.ts",
     "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.7",
+    "hono": "4.13.18"
   }
 }

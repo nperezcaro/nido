@@ -9,22 +9,47 @@ Product and design docs live in `docs/` (from N0-02).
 - **Node 24.22.3** (see `.nvmrc`). Any installer works as long as `node -v` prints exactly that version.
 - **pnpm** through corepack: `corepack enable pnpm`. The version comes from `packageManager` in `package.json`.
 - **gitleaks** 8.x on `PATH` (the pre-commit hook scans staged changes for secrets).
-- Docker (for the dev stack and integration tests, from N0-03).
+- Docker with Compose v2 (Docker Desktop's WSL integration or Docker Engine inside WSL).
 
 ## Getting started
 
+From a fresh clone:
+
 ```sh
-pnpm install   # also installs the git hooks (lefthook)
-pnpm check     # lint + typecheck + tests
+pnpm dev:setup   # creates .env, installs deps + git hooks, starts the dev stack, initialises Garage
+pnpm dev         # server (http://localhost:3000) + web (http://localhost:5173), both with hot reload
 ```
 
-| Command          | What it does                                    |
-| ---------------- | ----------------------------------------------- |
-| `pnpm lint`      | Biome lint + format check                       |
-| `pnpm format`    | Biome fix and format                            |
-| `pnpm typecheck` | `tsc --noEmit` in every package                 |
-| `pnpm test`      | Vitest, all packages                            |
-| `pnpm check`     | All of the above; what CI and the hooks rely on |
+Open http://localhost:5173: the page says **Server: ok**. `pnpm dev:setup` is safe to run again at any time.
+(It is not `pnpm setup`: that name is a built-in pnpm command that edits your shell profile.)
+
+### Dev stack
+
+`docker/compose.yaml` runs these services, all bound to `127.0.0.1`. Ports and dev credentials are in `.env`
+(copied from the commented `.env.example`).
+
+| Service   | Port       | What for                                                                        |
+| --------- | ---------- | ------------------------------------------------------------------------------- |
+| Postgres  | 5432       | the database (`nido` / `nido`)                                                  |
+| Garage    | 3900, 3903 | S3 blob store (bucket `nido-blobs`) and its admin API                           |
+| Radicale  | 5232       | CalDAV fake for calendar tests (users in `docker/radicale/users`)               |
+| Mock OIDC | 8080       | stands in for Pocket ID; issuer `http://localhost:8080/pocket-id`, any username |
+
+`pnpm stack <command>` runs `docker compose` for this stack: `pnpm stack ps`, `pnpm stack logs -f garage`,
+`pnpm stack down` (stop) or `pnpm stack down -v` (stop and delete all local data).
+
+## Commands
+
+| Command          | What it does                                            |
+| ---------------- | ------------------------------------------------------- |
+| `pnpm dev:setup` | first-time (and repeatable) local setup                 |
+| `pnpm dev`       | start the stack, the server and the web app             |
+| `pnpm stack …`   | `docker compose` for the dev stack                      |
+| `pnpm lint`      | Biome lint + format check                               |
+| `pnpm format`    | Biome fix and format                                    |
+| `pnpm typecheck` | `tsc --noEmit` in every package                         |
+| `pnpm test`      | Vitest, all packages                                    |
+| `pnpm check`     | lint + typecheck + tests; what CI and the hooks rely on |
 
 ## Layout
 
