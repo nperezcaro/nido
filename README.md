@@ -40,16 +40,17 @@ Open http://localhost:5173: the page says **Server: ok**. `pnpm dev:setup` is sa
 
 ## Commands
 
-| Command          | What it does                                            |
-| ---------------- | ------------------------------------------------------- |
-| `pnpm dev:setup` | first-time (and repeatable) local setup                 |
-| `pnpm dev`       | start the stack, the server and the web app             |
-| `pnpm stack …`   | `docker compose` for the dev stack                      |
-| `pnpm lint`      | Biome lint + format check                               |
-| `pnpm format`    | Biome fix and format                                    |
-| `pnpm typecheck` | `tsc --noEmit` in every package                         |
-| `pnpm test`      | Vitest, all packages                                    |
-| `pnpm check`     | lint + typecheck + tests; what CI and the hooks rely on |
+| Command              | What it does                                                    |
+| -------------------- | --------------------------------------------------------------- |
+| `pnpm dev:setup`     | first-time (and repeatable) local setup                         |
+| `pnpm dev`           | start the stack, the server and the web app                     |
+| `pnpm stack …`       | `docker compose` for the dev stack                              |
+| `pnpm lint`          | Biome lint + format check                                       |
+| `pnpm format`        | Biome fix and format                                            |
+| `pnpm typecheck`     | `tsc --noEmit` in every package                                 |
+| `pnpm test`          | Vitest, all packages                                            |
+| `pnpm test:coverage` | tests + coverage gates (domain ≥ 90%, rest ≥ 70%)               |
+| `pnpm check`         | lint + typecheck + tests with coverage gates; what CI relies on |
 
 ## Layout
 

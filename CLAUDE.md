@@ -22,10 +22,11 @@ Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageMan
 | `pnpm dev:setup`                          | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)  |
 | `pnpm dev`                                | stack + server (:3000) + web (:5173) with hot reload                                            |
 | `pnpm stack <compose args>`               | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres` |
-| `pnpm check`                              | lint + typecheck + all tests; must pass before "done"                                           |
+| `pnpm check`                              | lint + typecheck + all tests with coverage gates; must pass before "done"                       |
 | `pnpm lint` / `pnpm format`               | Biome check / Biome fix + format                                                                |
 | `pnpm typecheck`                          | `tsc --noEmit` in every package                                                                 |
 | `pnpm test`                               | Vitest, all packages                                                                            |
+| `pnpm test:coverage`                      | tests + coverage gates (domain ≥ 90% lines, rest ≥ 70%); report in `coverage/`                  |
 | `pnpm vitest run <path/to/file.test.ts>`  | one test file                                                                                   |
 | `pnpm vitest run <file> -t "<test name>"` | one test by name (substring match)                                                              |
 | `pnpm vitest run --project @nido/<pkg>`   | one package's tests                                                                             |
@@ -41,6 +42,8 @@ Example: `pnpm vitest run packages/testkit/src/layering.test.ts -t "forbids any 
 3. **Refactor** with the tests green, then run `pnpm check`.
 
 Tests live next to the code as `*.test.ts`. Domain logic gets property tests (fast-check) where an invariant exists.
+Randomised tests use `seededRandom(seed)` from `@nido/testkit` so a failure can be replayed; anything random in
+`packages/domain` takes a `Random` parameter instead of calling `Math.random` directly.
 Integration tests use real Postgres via Testcontainers; don't mock the database or repositories.
 
 ## Layering (architecture.md §4, ADR-018)
@@ -62,6 +65,8 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
 - Ports only where there is a real second implementation or a test seam (`BlobStore`, `Clock`, `IdGenerator`,
   `EventSink`, …). Repositories are plain modules over Kysely, tested against real Postgres.
 - Every request, job run and sync emits one **wide event**; add fields for anything new (`evt.set('page.id', id)`).
+- Ordered lists use `keyBetween(before, after)` from `@nido/domain` (fractional keys with jitter). Keys can tie in
+  theory, so queries order by `(sort_key, id)`.
 - Schema changes are plain SQL migrations (dbmate), expand/contract only, so the previous image can always run.
 
 ## Code conventions
