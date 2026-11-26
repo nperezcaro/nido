@@ -1,5 +1,6 @@
 // nido-server entrypoint: validate config, connect, serve, and shut down gracefully on SIGTERM/SIGINT.
-import { createDatabase, createEventSink, createS3BlobStore, postgresEventStore } from "@nido/app";
+import { createDatabase, createEventSink, createS3BlobStore, postgresEventStore, systemClock } from "@nido/app";
+import { createOidc } from "./auth/oidc.ts";
 import { blobStoreCheck, postgresCheck } from "./checks.ts";
 import { ConfigError, loadConfig } from "./config.ts";
 import { createApp } from "./http/app.ts";
@@ -27,7 +28,22 @@ const blobs = createS3BlobStore(config.s3);
 const readiness = createReadiness([postgresCheck(db), blobStoreCheck(blobs)]);
 // One JSON line per request on stdout, plus batched inserts into telemetry.wide_event.
 const sink = createEventSink({ store: postgresEventStore(db) });
-const server = await startHttpServer(createApp({ version: config.version, readiness, sink }), {
+const auth = config.auth;
+if (!auth) throw new Error("server config without sign-in settings");
+const app = createApp({
+  version: config.version,
+  readiness,
+  sink,
+  auth: {
+    db,
+    clock: systemClock,
+    oidc: createOidc(auth.oidc),
+    publicUrl: auth.publicUrl,
+    allowedEmails: auth.allowedEmails,
+    sessionSecret: auth.sessionSecret,
+  },
+});
+const server = await startHttpServer(app, {
   port: config.port,
   graceMs: config.shutdownGraceMs,
 }).catch(async (error: unknown) => {

@@ -10,7 +10,7 @@ const log = (fields: Record<string, unknown>): void => {
 
 let config: ReturnType<typeof loadConfig>;
 try {
-  config = loadConfig(process.env);
+  config = loadConfig(process.env, "worker");
 } catch (error) {
   if (!(error instanceof ConfigError)) throw error;
   process.stderr.write(`${error.message.replace("nido-server", "nido-worker")}\n`);

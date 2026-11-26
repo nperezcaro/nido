@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -44,4 +45,6 @@ export default defineConfig({
     proxy: { "/api": serverUrl, "/healthz": serverUrl },
   },
   build: { target: "es2023" },
+  // jsdom renders take seconds when the integration containers run alongside; the default 5 s flakes.
+  test: { testTimeout: 15_000 },
 });

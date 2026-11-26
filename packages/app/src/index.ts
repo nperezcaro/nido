@@ -12,6 +12,7 @@ export {
 export { getMe, homeMemberNames } from "./auth/me.ts";
 export { createSession, endSession, resolveSession, SESSION_TTL_MS } from "./auth/sessions.ts";
 export { type IdentityClaims, type SignInResult, signIn } from "./auth/sign-in.ts";
+export { createSmokeToken } from "./auth/smoke.ts";
 export {
   type BlobBody,
   type BlobObject,

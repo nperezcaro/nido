@@ -1,4 +1,4 @@
-import { ServerEnv } from "@nido/contracts";
+import { ServerEnv, WorkerEnv } from "@nido/contracts";
 
 export interface Config {
   version: string;
@@ -6,6 +6,15 @@ export interface Config {
   shutdownGraceMs: number;
   databaseUrl: string;
   s3: { endpoint: string; region: string; bucket: string; accessKeyId: string; secretAccessKey: string };
+  /** Only for the HTTP server (`loadConfig(env, "server")`). */
+  auth?: AuthConfig;
+}
+
+export interface AuthConfig {
+  publicUrl: string;
+  oidc: { issuer: string; clientId: string; clientSecret: string };
+  allowedEmails: string[];
+  sessionSecret: string;
 }
 
 /** The environment is unusable. `problems` names every variable that is missing or invalid (never its value). */
@@ -18,8 +27,8 @@ export class ConfigError extends Error {
   }
 }
 
-export function loadConfig(env: Record<string, string | undefined>): Config {
-  const parsed = ServerEnv.safeParse(env);
+export function loadConfig(env: Record<string, string | undefined>, kind: "server" | "worker" = "server"): Config {
+  const parsed = (kind === "server" ? ServerEnv : WorkerEnv).safeParse(env);
   if (!parsed.success) {
     throw new ConfigError(
       parsed.error.issues.map((issue) => {
@@ -30,7 +39,9 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     );
   }
   const e = parsed.data;
+  const auth = kind === "server" ? toAuth(e as ServerEnv) : undefined;
   return {
+    ...(auth ? { auth } : {}),
     version: e.NIDO_VERSION,
     port: e.SERVER_PORT,
     shutdownGraceMs: e.SHUTDOWN_GRACE_MS,
@@ -42,5 +53,16 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
       accessKeyId: e.S3_ACCESS_KEY_ID,
       secretAccessKey: e.S3_SECRET_ACCESS_KEY,
     },
+  };
+}
+
+function toAuth(e: ServerEnv): AuthConfig {
+  return {
+    publicUrl: e.PUBLIC_URL.replace(/\/$/, ""),
+    oidc: { issuer: e.OIDC_ISSUER, clientId: e.OIDC_CLIENT_ID, clientSecret: e.OIDC_CLIENT_SECRET },
+    allowedEmails: e.NIDO_ALLOWED_EMAILS.split(",")
+      .map((x) => x.trim().toLowerCase())
+      .filter(Boolean),
+    sessionSecret: e.SESSION_SECRET,
   };
 }

@@ -36,6 +36,7 @@ export default defineConfig({
         // Process entrypoints only wire things together; spawned-process tests and the smoke suite (N0-17) cover them.
         "apps/server/src/main.ts",
         "apps/server/src/worker.ts",
+        "apps/server/src/cli/**",
         "apps/web/src/main.tsx",
         // Runs in Vitest's main process, which coverage cannot see; every integration run exercises it.
         "packages/testkit/src/integration/global-setup.ts",

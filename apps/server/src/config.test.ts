@@ -8,6 +8,12 @@ const valid = {
   S3_BUCKET: "nido-blobs",
   S3_ACCESS_KEY_ID: "GKabc",
   S3_SECRET_ACCESS_KEY: "secret-s3-key",
+  PUBLIC_URL: "https://nido.example.com/",
+  OIDC_ISSUER: "https://id.example.com",
+  OIDC_CLIENT_ID: "nido",
+  OIDC_CLIENT_SECRET: "client-secret",
+  NIDO_ALLOWED_EMAILS: "Nicolas@Example.com, camila@example.com",
+  SESSION_SECRET: "a-session-secret-that-is-long-enough-123",
 };
 
 const errorOf = (env: Record<string, string | undefined>): ConfigError => {
@@ -22,7 +28,7 @@ const errorOf = (env: Record<string, string | undefined>): ConfigError => {
 
 describe("loadConfig", () => {
   it("reads a valid environment, with defaults for the optional values", () => {
-    expect(loadConfig(valid)).toEqual({
+    expect(loadConfig(valid)).toMatchObject({
       version: "dev",
       port: 3000,
       shutdownGraceMs: 10_000,
@@ -34,6 +40,15 @@ describe("loadConfig", () => {
         accessKeyId: "GKabc",
         secretAccessKey: "secret-s3-key",
       },
+    });
+  });
+
+  it("reads the sign-in settings for the server, normalising the URL and the allowlist", () => {
+    expect(loadConfig(valid).auth).toEqual({
+      publicUrl: "https://nido.example.com",
+      oidc: { issuer: "https://id.example.com", clientId: "nido", clientSecret: "client-secret" },
+      allowedEmails: ["nicolas@example.com", "camila@example.com"],
+      sessionSecret: valid.SESSION_SECRET,
     });
   });
 
@@ -53,6 +68,12 @@ describe("loadConfig", () => {
       "S3_BUCKET is missing",
       "S3_ACCESS_KEY_ID is missing",
       "S3_SECRET_ACCESS_KEY is missing",
+      "PUBLIC_URL is missing",
+      "OIDC_ISSUER is missing",
+      "OIDC_CLIENT_ID is missing",
+      "OIDC_CLIENT_SECRET is missing",
+      "NIDO_ALLOWED_EMAILS is missing",
+      "SESSION_SECRET is missing",
     ]);
     expect(error.message).toContain("DATABASE_URL is missing");
   });
@@ -66,5 +87,24 @@ describe("loadConfig", () => {
 
   it("treats empty strings as missing", () => {
     expect(errorOf({ ...valid, S3_BUCKET: "" }).problems).toEqual(["S3_BUCKET is missing"]);
+  });
+
+  it("doesn't need the sign-in settings for the worker", () => {
+    const {
+      PUBLIC_URL,
+      OIDC_ISSUER,
+      OIDC_CLIENT_ID,
+      OIDC_CLIENT_SECRET,
+      NIDO_ALLOWED_EMAILS,
+      SESSION_SECRET,
+      ...workerEnv
+    } = valid;
+    expect(loadConfig(workerEnv, "worker").auth).toBeUndefined();
+  });
+
+  it("rejects a short session secret", () => {
+    expect(errorOf({ ...valid, SESSION_SECRET: "short" }).problems).toEqual([
+      "SESSION_SECRET must be at least 32 characters",
+    ]);
   });
 });

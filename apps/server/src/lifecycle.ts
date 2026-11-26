@@ -2,7 +2,6 @@
 // period, then cut off whatever is left. Long-lived streams (SSE) listen to `shutdownSignal` and end themselves.
 import type { Server } from "node:http";
 import { serve } from "@hono/node-server";
-import type { Hono } from "hono";
 
 export interface HttpServer {
   port: number;
@@ -11,7 +10,10 @@ export interface HttpServer {
   close(): Promise<void>;
 }
 
-export function startHttpServer(app: Hono, options: { port: number; graceMs: number }): Promise<HttpServer> {
+export function startHttpServer(
+  app: { fetch: (request: Request) => Response | Promise<Response> },
+  options: { port: number; graceMs: number },
+): Promise<HttpServer> {
   const shutdown = new AbortController();
   return new Promise((resolve, reject) => {
     const server = serve({ fetch: app.fetch, port: options.port }, (info) => {
