@@ -5,9 +5,19 @@
   "description": "Test factories, Testcontainers setup, fake providers",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./integration": "./src/integration/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@testcontainers/postgresql": "12.2.1",
+    "dbmate": "2.38.1",
+    "pg": "8.23.1",
+    "testcontainers": "12.2.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
   }
 }

@@ -48,7 +48,8 @@ Open http://localhost:5173: the page says **Server: ok**. `pnpm dev:setup` is sa
 | `pnpm lint`          | Biome lint + format check                                       |
 | `pnpm format`        | Biome fix and format                                            |
 | `pnpm typecheck`     | `tsc --noEmit` in every package                                 |
-| `pnpm test`          | Vitest, all packages                                            |
+| `pnpm test`          | Vitest: unit + integration (integration needs Docker)           |
+| `pnpm test:unit`     | unit tests only, no Docker                                      |
 | `pnpm test:coverage` | tests + coverage gates (domain ≥ 90%, rest ≥ 70%)               |
 | `pnpm check`         | lint + typecheck + tests with coverage gates; what CI relies on |
 

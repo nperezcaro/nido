@@ -16,21 +16,21 @@ Design: the "Nido — Design System" and "Nido — Round 1 screens" claude.ai ar
 
 Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageManager`.
 
-| Command                                   | What it does                                                                                    |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `pnpm install`                            | install deps and the git hooks                                                                  |
-| `pnpm dev:setup`                          | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)  |
-| `pnpm dev`                                | stack + server (:3000) + web (:5173) with hot reload                                            |
-| `pnpm stack <compose args>`               | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres` |
-| `pnpm check`                              | lint + typecheck + all tests with coverage gates; must pass before "done"                       |
-| `pnpm lint` / `pnpm format`               | Biome check / Biome fix + format                                                                |
-| `pnpm typecheck`                          | `tsc --noEmit` in every package                                                                 |
-| `pnpm test`                               | Vitest, all packages                                                                            |
-| `pnpm test:coverage`                      | tests + coverage gates (domain ≥ 90% lines, rest ≥ 70%); report in `coverage/`                  |
-| `pnpm vitest run <path/to/file.test.ts>`  | one test file                                                                                   |
-| `pnpm vitest run <file> -t "<test name>"` | one test by name (substring match)                                                              |
-| `pnpm vitest run --project @nido/<pkg>`   | one package's tests                                                                             |
-| `pnpm vitest <file>`                      | watch mode while doing TDD                                                                      |
+| Command                                    | What it does                                                                                    |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `pnpm install`                             | install deps and the git hooks                                                                  |
+| `pnpm dev:setup`                           | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)  |
+| `pnpm dev`                                 | stack + server (:3000) + web (:5173) with hot reload                                            |
+| `pnpm stack <compose args>`                | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres` |
+| `pnpm check`                               | lint + typecheck + all tests with coverage gates; must pass before "done"                       |
+| `pnpm lint` / `pnpm format`                | Biome check / Biome fix + format                                                                |
+| `pnpm typecheck`                           | `tsc --noEmit` in every package                                                                 |
+| `pnpm test`                                | Vitest: unit + integration (needs Docker)                                                       |
+| `pnpm test:coverage`                       | tests + coverage gates (domain ≥ 90% lines, rest ≥ 70%); report in `coverage/`                  |
+| `pnpm vitest run <path/to/file.test.ts>`   | one test file                                                                                   |
+| `pnpm vitest run <file> -t "<test name>"`  | one test by name (substring match)                                                              |
+| `pnpm test:unit` / `pnpm test:integration` | only unit tests (no Docker) / only integration tests (Docker)                                   |
+| `pnpm vitest <file>`                       | watch mode while doing TDD                                                                      |
 
 Example: `pnpm vitest run packages/testkit/src/layering.test.ts -t "forbids any package"`.
 
@@ -45,6 +45,10 @@ Tests live next to the code as `*.test.ts`. Domain logic gets property tests (fa
 Randomised tests use `seededRandom(seed)` from `@nido/testkit` so a failure can be replayed; anything random in
 `packages/domain` takes a `Random` parameter instead of calling `Math.random` directly.
 Integration tests use real Postgres via Testcontainers; don't mock the database or repositories.
+Name them `*.int.test.ts`; the `integration` project starts Postgres 18 + Garage once per run (images from
+`docker/compose.yaml`), migrates a template database with dbmate, and `useTestDatabase()` from
+`@nido/testkit/integration` gives each test file its own clone (about 0.1 s). Garage details come from
+`inject("integration").garage`. Unit tests (`*.test.ts`) must not need Docker.
 
 ## Layering (architecture.md §4, ADR-018)
 
