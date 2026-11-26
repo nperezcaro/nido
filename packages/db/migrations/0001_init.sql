@@ -1,3 +1,4 @@
+-- migrate:up
 -- Nido data model v1 — Postgres 18
 -- Schemas: app (domain), audit (change history), telemetry (wide events)
 -- Conventions: uuidv7 PKs, timestamptz, text+CHECK instead of ENUM types,
@@ -655,3 +656,11 @@ grant select on all tables in schema app, telemetry, audit to nido_readonly;
 revoke select on app.session, app.api_token, app.calendar_account from nido_readonly;
 alter default privileges in schema app grant select, insert, update, delete on tables to nido_app;
 alter default privileges in schema app grant select on tables to nido_readonly;
+
+-- migrate:down
+-- Reverts 0001 completely (only meant for an empty or throwaway database).
+drop schema telemetry cascade;
+drop schema audit cascade;
+drop schema app cascade;
+drop extension if exists unaccent;
+drop extension if exists pg_trgm;

@@ -1,6 +1,6 @@
 # Nido — Data model v1
 
-_Status: v1 for Phase 0. Tested: the DDL (`data-model/001_schema.sql`) passes 66 assertions in `data-model/test_schema.sql`. They ran on Postgres 16 with a `uuidv7()` stand-in, because Postgres 18 couldn't be downloaded in the planning environment; Phase 0 CI runs the same suite on Postgres 18._
+_Status: v1 for Phase 0. Tested: the DDL (`packages/db/migrations/0001_init.sql`) passes 66 assertions in `packages/db/test/schema-assertions.sql`. They first ran on Postgres 16 with a `uuidv7()` stand-in during planning; since N0-06 they run on Postgres 18 in the integration suite (`packages/db/src/schema.int.test.ts`)._
 
 ## 1. Principles
 
@@ -243,5 +243,5 @@ Not done on purpose (revisit only with production numbers from wide events): dro
 ## Appendix: files
 
 - `data-model/perf_baseline.sql`: synthetic data + timings of the main queries (§10)
-- `data-model/001_schema.sql`: the full DDL (becomes migration `0001` in Phase 0)
-- `data-model/test_schema.sql`: the schema test suite (becomes the first integration test)
+- `packages/db/migrations/0001_init.sql`: the full DDL, migration `0001` (moved from `data-model/001_schema.sql` in N0-06)
+- `packages/db/test/schema-assertions.sql`: the schema test suite, run by `packages/db/src/schema.int.test.ts` (moved from `data-model/test_schema.sql` in N0-06)

@@ -40,6 +40,7 @@ export default defineConfig({
         "apps/web/src/health-page.tsx",
         // Runs in Vitest's main process, which coverage cannot see; every integration run exercises it.
         "packages/testkit/src/integration/global-setup.ts",
+        "packages/testkit/src/integration/containers.ts",
       ],
       reporter: ["text-summary", "text", "html"],
       thresholds: {

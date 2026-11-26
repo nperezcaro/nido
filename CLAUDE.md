@@ -4,7 +4,7 @@ Nido is our home's second brain (notes, chores, meal plans) for two people, self
 TypeScript pnpm monorepo: Postgres 18, Hono, React, BlockNote. Read the docs before changing behaviour:
 
 - `docs/prd.md` — what we build · `docs/architecture.md` — how the parts fit · `docs/adr/` — why (one file per decision)
-- `docs/data-model.md` + `docs/data-model/*.sql` — the schema and its tests · `docs/qa-plan.md` — test layers
+- `docs/data-model.md` — the schema; DDL in `packages/db/migrations/`, assertions in `packages/db/test/` · `docs/qa-plan.md` — test layers
 - `docs/backlog-phase-0.md`, `docs/backlog-phase-1.md` — stories with acceptance criteria
 - `docs/decision-log.md` — product and engineering decisions, open follow-ups
 - `docs/design/nido-strings-round1.csv` — EN/ES strings (source of truth for UI copy)
@@ -22,6 +22,8 @@ Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageMan
 | `pnpm dev:setup`                           | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)  |
 | `pnpm dev`                                 | stack + server (:3000) + web (:5173) with hot reload                                            |
 | `pnpm stack <compose args>`                | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres` |
+| `pnpm db:migrate`                          | `dbmate up` against the dev database (`DATABASE_URL` in `.env`)                                 |
+| `pnpm db:types`                            | regenerate `packages/db/src/schema.generated.ts` from the migrations (never edit it by hand)    |
 | `pnpm check`                               | lint + typecheck + all tests with coverage gates; must pass before "done"                       |
 | `pnpm lint` / `pnpm format`                | Biome check / Biome fix + format                                                                |
 | `pnpm typecheck`                           | `tsc --noEmit` in every package                                                                 |
@@ -71,7 +73,11 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
 - Every request, job run and sync emits one **wide event**; add fields for anything new (`evt.set('page.id', id)`).
 - Ordered lists use `keyBetween(before, after)` from `@nido/domain` (fractional keys with jitter). Keys can tie in
   theory, so queries order by `(sort_key, id)`.
-- Schema changes are plain SQL migrations (dbmate), expand/contract only, so the previous image can always run.
+- Schema changes are plain SQL migrations (dbmate) in `packages/db/migrations/`, numbered `0002_<what>.sql`,
+  `0003_…` (not dbmate's timestamps), each with `-- migrate:up` and `-- migrate:down`. Expand/contract only, so the
+  previous image can always run. Add schema assertions to `packages/db/test/schema-assertions.sql` (a new
+  `-- T<n> …` group) or a focused `*.int.test.ts`, then run `pnpm db:types` and commit the regenerated types.
+- Migrations grant to `nido_app` / `nido_readonly`; `packages/db/bootstrap/roles.sql` creates them locally.
 
 ## Code conventions
 

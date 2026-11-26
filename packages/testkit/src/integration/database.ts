@@ -1,8 +1,8 @@
 // A fresh database per test file, cloned from the migrated template (cheap: a file copy inside Postgres).
 import { randomUUID } from "node:crypto";
-import pg from "pg";
 import { afterAll, beforeAll, inject } from "vitest";
 import type { IntegrationEnv } from "./env.ts";
+import { adminQuery, databaseUrl } from "./postgres.ts";
 
 export interface TestDatabase {
   name: string;
@@ -11,26 +11,16 @@ export interface TestDatabase {
   drop(): Promise<void>;
 }
 
-export function databaseUrl(adminUrl: string, database: string): string {
-  const url = new URL(adminUrl);
-  url.pathname = `/${database}`;
-  return url.toString();
+export interface CreateOptions {
+  /** Start from an empty database instead of the migrated template (for migration tests). */
+  empty?: boolean;
 }
 
-export async function adminQuery(adminUrl: string, sql: string): Promise<void> {
-  const client = new pg.Client({ connectionString: adminUrl });
-  await client.connect();
-  try {
-    await client.query(sql);
-  } finally {
-    await client.end();
-  }
-}
-
-export async function createTestDatabase(env: IntegrationEnv): Promise<TestDatabase> {
+export async function createTestDatabase(env: IntegrationEnv, options: CreateOptions = {}): Promise<TestDatabase> {
   const { adminUrl, templateDatabase } = env.postgres;
   const name = `test_${randomUUID().replaceAll("-", "")}`;
-  await adminQuery(adminUrl, `create database "${name}" template "${templateDatabase}"`);
+  const template = options.empty ? "template0" : templateDatabase;
+  await adminQuery(adminUrl, `create database "${name}" template "${template}"`);
   return {
     name,
     url: databaseUrl(adminUrl, name),

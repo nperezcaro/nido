@@ -16,7 +16,7 @@ Product and design docs live in `docs/` (from N0-02).
 From a fresh clone:
 
 ```sh
-pnpm dev:setup   # creates .env, installs deps + git hooks, starts the dev stack, initialises Garage
+pnpm dev:setup   # creates .env, installs deps + git hooks, starts the dev stack, initialises Garage, migrates
 pnpm dev         # server (http://localhost:3000) + web (http://localhost:5173), both with hot reload
 ```
 
@@ -45,6 +45,8 @@ Open http://localhost:5173: the page says **Server: ok**. `pnpm dev:setup` is sa
 | `pnpm dev:setup`     | first-time (and repeatable) local setup                         |
 | `pnpm dev`           | start the stack, the server and the web app                     |
 | `pnpm stack …`       | `docker compose` for the dev stack                              |
+| `pnpm db:migrate`    | apply pending migrations to the dev database                    |
+| `pnpm db:types`      | regenerate Kysely types from the migrations (needs Docker)      |
 | `pnpm lint`          | Biome lint + format check                                       |
 | `pnpm format`        | Biome fix and format                                            |
 | `pnpm typecheck`     | `tsc --noEmit` in every package                                 |

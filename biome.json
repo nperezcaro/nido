@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!pnpm-lock.yaml", "!docs"]
+    "includes": ["**", "!pnpm-lock.yaml", "!docs", "!packages/db/src/schema.generated.ts"]
   },
   "formatter": {
     "enabled": true,

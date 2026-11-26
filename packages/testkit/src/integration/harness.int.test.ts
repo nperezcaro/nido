@@ -1,7 +1,7 @@
 import pg from "pg";
 import { describe, expect, inject, it } from "vitest";
 import { createTestDatabase, useTestDatabase } from "./database.ts";
-import { migrationVersions } from "./global-setup.ts";
+import { migrationVersions } from "./dbmate.ts";
 
 const query = async <T>(url: string, sql: string): Promise<T[]> => {
   const client = new pg.Client({ connectionString: url });

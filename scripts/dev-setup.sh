@@ -20,4 +20,7 @@ source .env
 set +a
 bash docker/garage/init.sh
 
+pnpm db:migrate
+echo "setup: database migrated"
+
 echo "setup: done. Next: pnpm dev, then open http://localhost:5173"

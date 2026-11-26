@@ -11,6 +11,8 @@
     "dev:setup": "bash scripts/dev-setup.sh",
     "dev": "pnpm stack up -d --wait && pnpm --parallel --filter @nido/server --filter @nido/web dev",
     "stack": "docker compose -f docker/compose.yaml --env-file .env",
+    "db:migrate": "pnpm --filter @nido/db migrate",
+    "db:types": "pnpm --filter @nido/db types",
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "pnpm -r --parallel typecheck",
