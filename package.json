@@ -9,7 +9,7 @@
   "scripts": {
     "prepare": "lefthook install",
     "dev:setup": "bash scripts/dev-setup.sh",
-    "dev": "pnpm stack up -d --wait && pnpm --parallel --filter @nido/server --filter @nido/web dev",
+    "dev": "pnpm stack up -d --wait && pnpm --parallel --filter @nido/server --filter @nido/web run \"/^dev(:worker)?$/\"",
     "stack": "docker compose -f docker/compose.yaml --env-file .env",
     "db:migrate": "pnpm --filter @nido/db migrate",
     "db:types": "pnpm --filter @nido/db types",

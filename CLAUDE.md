@@ -20,7 +20,7 @@ Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageMan
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | `pnpm install`                             | install deps and the git hooks                                                                  |
 | `pnpm dev:setup`                           | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)  |
-| `pnpm dev`                                 | stack + server (:3000) + web (:5173) with hot reload                                            |
+| `pnpm dev`                                 | stack + server (:3000) + worker + web (:5173) with hot reload                                   |
 | `pnpm stack <compose args>`                | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres` |
 | `pnpm db:migrate`                          | `dbmate up` against the dev database (`DATABASE_URL` in `.env`)                                 |
 | `pnpm db:types`                            | regenerate `packages/db/src/schema.generated.ts` from the migrations (never edit it by hand)    |
@@ -90,6 +90,13 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
   previous image can always run. Add schema assertions to `packages/db/test/schema-assertions.sql` (a new
   `-- T<n> …` group) or a focused `*.int.test.ts`, then run `pnpm db:types` and commit the regenerated types.
 - Migrations grant to `nido_app` / `nido_readonly`; `packages/db/bootstrap/roles.sql` creates them locally.
+- **Background jobs** (pg-boss, ADR-010): define with `defineJob({ name, data: zodSchema, run(ctx, data) })` in
+  `packages/app`, list it in `apps/server/src/jobs/index.ts`, send with `runner.send(job, data)`. A run is one wide
+  event (kind `job`, `request_id` = job id) and acts as `SYSTEM_ACTOR` (client `job`). Keep the logic in a use case.
+- pg-boss's schema is migration `0002_pgboss.sql`, **generated** (`pnpm --filter @nido/db pgboss:sql`). The worker
+  never migrates pg-boss. After a pg-boss upgrade, `pgboss:verify` fails: add a new migration from
+  `getMigrationPlans('pgboss', <old version>)`, never edit 0002. Don't enable `persistQueueStats`, partitioned
+  queues or `reindex`: they run DDL the runtime role can't.
 
 ## Code conventions
 

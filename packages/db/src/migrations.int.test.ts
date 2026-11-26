@@ -7,7 +7,7 @@ const schemasOf = async (url: string): Promise<string[]> => {
   await client.connect();
   try {
     const { rows } = await client.query<{ nspname: string }>(
-      "select nspname from pg_namespace where nspname in ('app', 'audit', 'telemetry') order by nspname",
+      "select nspname from pg_namespace where nspname in ('app', 'audit', 'pgboss', 'telemetry') order by nspname",
     );
     return rows.map((r) => r.nspname);
   } finally {
@@ -15,21 +15,21 @@ const schemasOf = async (url: string): Promise<string[]> => {
   }
 };
 
-describe("migration 0001", () => {
-  it("is the first migration", () => {
-    expect(migrationVersions()[0]).toBe("0001");
+describe("migrations", () => {
+  it("start with 0001 (data model) and 0002 (pg-boss)", () => {
+    expect(migrationVersions().slice(0, 2)).toEqual(["0001", "0002"]);
   });
 
-  it("applies, rolls back and re-applies on an empty database", async () => {
+  it("apply, roll back one by one and re-apply on an empty database", async () => {
     const db = await createTestDatabase(inject("integration"), { empty: true });
     try {
       expect(await schemasOf(db.url)).toEqual([]);
       await migrate(db.url);
-      expect(await schemasOf(db.url)).toEqual(["app", "audit", "telemetry"]);
-      await rollback(db.url);
+      expect(await schemasOf(db.url)).toEqual(["app", "audit", "pgboss", "telemetry"]);
+      for (let i = migrationVersions().length; i > 0; i--) await rollback(db.url);
       expect(await schemasOf(db.url)).toEqual([]);
       await migrate(db.url);
-      expect(await schemasOf(db.url)).toEqual(["app", "audit", "telemetry"]);
+      expect(await schemasOf(db.url)).toEqual(["app", "audit", "pgboss", "telemetry"]);
     } finally {
       await db.drop();
     }

@@ -5,6 +5,15 @@ export type { Actor, Client } from "./actor.ts";
 export { createDatabase, type Database } from "./database.ts";
 export { ConflictError } from "./errors.ts";
 export { pingDatabase } from "./health.ts";
+export {
+  createJobRunner,
+  defineJob,
+  type Job,
+  type JobContext,
+  type JobRunner,
+  type JobSpec,
+  SYSTEM_ACTOR,
+} from "./jobs/runner.ts";
 export { postgresEventStore } from "./telemetry/postgres-store.ts";
 export { createEventSink, type EventSink, type EventStore } from "./telemetry/sink.ts";
 export {

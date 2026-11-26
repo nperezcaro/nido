@@ -11,8 +11,8 @@ const packageDir = fileURLToPath(new URL("..", import.meta.url));
 const verify = process.argv.includes("--verify");
 
 // Partitions are created per day/month, so they would change the output over time; the parent tables are enough.
-// schema_migrations belongs to dbmate.
-const EXCLUDE = "{public.schema_migrations,audit.change_*,telemetry.wide_event_*}";
+// schema_migrations belongs to dbmate and pgboss.* to pg-boss; we never query them through Kysely.
+const EXCLUDE = "{public.schema_migrations,audit.change_*,telemetry.wide_event_*,pgboss.*}";
 
 const postgres = await startPostgres();
 try {

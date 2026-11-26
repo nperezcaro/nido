@@ -33,8 +33,9 @@ export default defineConfig({
       include: ["packages/*/src/**/*.{ts,tsx}", "apps/*/src/**/*.{ts,tsx}"],
       exclude: [
         "**/*.test.{ts,tsx}",
-        // Process entrypoints only wire things together; their behaviour is covered by the smoke suite (N0-17).
+        // Process entrypoints only wire things together; spawned-process tests and the smoke suite (N0-17) cover them.
         "apps/server/src/main.ts",
+        "apps/server/src/worker.ts",
         "apps/web/src/main.tsx",
         // Temporary dev page from N0-03; N0-13 replaces it with the tested web shell.
         "apps/web/src/health-page.tsx",

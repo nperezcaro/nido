@@ -17,7 +17,7 @@ From a fresh clone:
 
 ```sh
 pnpm dev:setup   # creates .env, installs deps + git hooks, starts the dev stack, initialises Garage, migrates
-pnpm dev         # server (http://localhost:3000) + web (http://localhost:5173), both with hot reload
+pnpm dev         # server (http://localhost:3000), worker and web (http://localhost:5173), all with hot reload
 ```
 
 Open http://localhost:5173: the page says **Server: ok**. `pnpm dev:setup` is safe to run again at any time.
@@ -43,7 +43,7 @@ Open http://localhost:5173: the page says **Server: ok**. `pnpm dev:setup` is sa
 | Command              | What it does                                                    |
 | -------------------- | --------------------------------------------------------------- |
 | `pnpm dev:setup`     | first-time (and repeatable) local setup                         |
-| `pnpm dev`           | start the stack, the server and the web app                     |
+| `pnpm dev`           | start the stack, the server, the worker and the web app         |
 | `pnpm stack …`       | `docker compose` for the dev stack                              |
 | `pnpm db:migrate`    | apply pending migrations to the dev database                    |
 | `pnpm db:types`      | regenerate Kysely types from the migrations (needs Docker)      |
