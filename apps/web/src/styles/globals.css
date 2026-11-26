@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* shadcn convention: dark tokens apply under .dark on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Self-hosted fonts (Latin subset: á é í ó ú ñ ü ¿ ¡ « »). */
+@font-face {
+  font-family: Figtree;
+  src: url("/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Figtree;
+  src: url("/fonts/figtree-latin-wght-italic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+  }
+  /* Touch density: every button becomes a 44pt target with 16px text (Design System › Button). */
+  [data-density="touch"] [data-ui="button"] {
+    min-height: var(--touch-target);
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over every component transition */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win over every component animation */
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@nido/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Playwright: story journeys (@e2e) and post-deploy smoke (@smoke)",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@nido/contracts": "workspace:*",
+    "@nido/i18n": "workspace:*",
+    "@playwright/test": "1.65.0"
+  }
+}

@@ -7,7 +7,14 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!pnpm-lock.yaml", "!docs", "!packages/db/src/schema.generated.ts"]
+    "includes": [
+      "**",
+      "!pnpm-lock.yaml",
+      "!docs",
+      "!packages/db/src/schema.generated.ts",
+      "!apps/web/src/styles/tokens.css",
+      "!apps/web/public"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -80,5 +87,10 @@
         }
       }
     }
-  ]
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }

@@ -1,0 +1,506 @@
+{
+  "common": {
+    "appName": "Nido",
+    "action": {
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "save": "Guardar",
+      "copy": "Copiar",
+      "undo": "Deshacer",
+      "restore": "Restaurar",
+      "retry": "Reintentar",
+      "open": "Abrir",
+      "remove": "Quitar",
+      "delete": "Eliminar",
+      "duplicate": "Duplicar",
+      "download": "Descargar",
+      "expand": "Expandir",
+      "collapse": "Contraer",
+      "backTo": "Volver a {title}"
+    },
+    "workspace": {
+      "home": "Hogar",
+      "personal": "Personal",
+      "topLevel": "{workspace} · nivel superior"
+    },
+    "you": "Tú",
+    "untitled": "Sin título",
+    "privatePage": "Página privada",
+    "pathSeparator": "{parent} › {child}",
+    "status": {
+      "saved": "Guardado",
+      "saving": "Guardando…",
+      "unsaved": "Sin guardar",
+      "loading": "Cargando…"
+    },
+    "time": {
+      "justNow": "ahora",
+      "minutesAgo": "hace {count} min",
+      "hoursAgo": "hace {count} h",
+      "yesterday": "ayer",
+      "daysAgo": "hace {count, plural, one {# día} other {# días}}",
+      "weeksAgo": "hace {count, plural, one {# semana} other {# semanas}}",
+      "todayAt": "Hoy, {time}",
+      "yesterdayAt": "Ayer, {time}",
+      "dateAt": "{date}, {time}"
+    },
+    "count": {
+      "subpages": "{count, plural, one {# subpágina} other {# subpáginas}}",
+      "blocks": "{count, plural, one {# bloque} other {# bloques}}",
+      "pages": "{count, plural, one {# página} other {# páginas}}",
+      "files": "{count, plural, one {# archivo} other {# archivos}}"
+    },
+    "color": {
+      "default": "Predeterminado",
+      "gray": "Gris",
+      "brown": "Marrón",
+      "red": "Rojo",
+      "orange": "Naranja",
+      "yellow": "Amarillo",
+      "green": "Verde",
+      "blue": "Azul",
+      "purple": "Morado",
+      "pink": "Rosa"
+    }
+  },
+  "signIn": {
+    "tagline": "Un hogar compartido para lo de casa.",
+    "description": "Notas, tareas y el plan de comidas de la semana, para los dos.",
+    "descriptionMobile": "Notas, tareas y el plan de comidas de la casa, para los dos.",
+    "switchLanguage": "English",
+    "title": "Entra a Nido",
+    "passkeyHint": "Usa la llave de acceso de tu dispositivo. Nido no guarda contraseñas.",
+    "passkeyHintFaceId": "Entrarás con Face ID usando tu llave de acceso. Nido no guarda contraseñas.",
+    "continue": "Continuar con Pocket ID",
+    "firstTime": "¿Primera vez en este dispositivo? Pocket ID te pedirá crear una llave de acceso o escanear un código con tu iPhone.",
+    "error": {
+      "title": "No se pudo iniciar sesión",
+      "body": "Se canceló la llave de acceso o tardó demasiado. Vuelve a intentarlo."
+    },
+    "noAccess": {
+      "title": "Esta cuenta no tiene acceso a Nido",
+      "body": "Entraste a Pocket ID como {email}. Nido es solo para {owner} y {partner}: cambia a tu propia cuenta.",
+      "switchAccount": "Cambiar de cuenta",
+      "signOut": "Cerrar sesión en Nido",
+      "help": "¿Es tu cuenta y debería entrar? Pide a {owner} que te agregue al grupo de Nido en Pocket ID."
+    }
+  },
+  "appShell": {
+    "sidebar": {
+      "label": "Barra lateral",
+      "newPage": "Nueva página",
+      "workspaceSwitch": "Espacio",
+      "sharedWith": "Compartido con {name}",
+      "membersLabel": "Miembros de {workspace}",
+      "personalOnlyYou": "Solo tú ves estas páginas",
+      "shortcuts": "Accesos",
+      "search": "Buscar",
+      "pages": "Páginas",
+      "newPageIn": "Nueva página en {workspace}",
+      "treeHome": "Páginas de Hogar",
+      "treePersonal": "Páginas personales",
+      "more": "Más",
+      "trash": "Papelera",
+      "settings": "Configuración",
+      "account": "Tu cuenta y configuración",
+      "expandPage": "Expandir «{title}»",
+      "collapsePage": "Contraer «{title}»",
+      "pageActions": "Acciones de «{title}»",
+      "addSubpage": "Agregar subpágina a «{title}»"
+    },
+    "tabs": {
+      "label": "Secciones",
+      "pages": "Páginas",
+      "search": "Buscar",
+      "new": "Nueva"
+    },
+    "page": {
+      "menu": "Menú de página",
+      "icon": "Icono de la página",
+      "private": "Privada",
+      "createdBy": "Creada por {name}",
+      "createdByYou": "Creada por ti",
+      "createdByAgo": "Creada por {name} · {time}",
+      "createdByYouAgo": "Creada por ti · {time}",
+      "createdByOn": "Creada por {name} el {date}",
+      "createdEdited": "Creada por {name} · editada {time}",
+      "editedBy": "Editada por {name} {time}",
+      "editedByYou": "Editada por ti {time}"
+    }
+  },
+  "editor": {
+    "placeholder": "Escribe algo o pulsa /",
+    "blockActions": "Acciones del bloque",
+    "addBlockBelow": "Insertar bloque debajo",
+    "dragHandle": "Arrastrar o abrir el menú del bloque",
+    "toggle": {
+      "expand": "Expandir «{title}»",
+      "collapse": "Contraer «{title}»"
+    },
+    "code": {
+      "language": "Lenguaje",
+      "languageCurrent": "Lenguaje: {language}",
+      "plainText": "Texto plano",
+      "copy": "Copiar"
+    },
+    "table": {
+      "scrollHint": "Desliza la tabla para ver más columnas."
+    },
+    "file": {
+      "download": "Descargar «{fileName}»",
+      "meta": "{type} · {size}"
+    }
+  },
+  "slashMenu": {
+    "label": "Insertar bloque",
+    "results": "Insertar bloque: {count, plural, one {# resultado} other {# resultados}} para «{query}»",
+    "noResults": "Sin resultados",
+    "noResultsLabel": "Insertar bloque: sin resultados",
+    "noResultsHint": "Prueba con «lista», «título» o «código». Esc para cerrar.",
+    "suggestions": "Sugerencias de bloques para «{query}»",
+    "search": "Buscar bloques…",
+    "searchLabel": "Buscar bloques",
+    "group": {
+      "basic": "Bloques básicos",
+      "lists": "Listas",
+      "media": "Multimedia"
+    },
+    "block": {
+      "paragraph": {
+        "name": "Texto",
+        "description": "Un párrafo normal"
+      },
+      "heading1": {
+        "name": "Título 1",
+        "description": "Encabezado grande de sección"
+      },
+      "heading2": {
+        "name": "Título 2",
+        "description": "Encabezado mediano"
+      },
+      "heading3": {
+        "name": "Título 3",
+        "description": "Encabezado pequeño"
+      },
+      "toggleHeading": {
+        "name": "Título desplegable",
+        "description": "Encabezado que oculta su contenido"
+      },
+      "quote": {
+        "name": "Cita",
+        "description": "Texto destacado de otra fuente"
+      },
+      "divider": {
+        "name": "Divisor",
+        "description": "Línea para separar secciones"
+      },
+      "bulletList": {
+        "name": "Lista con viñetas",
+        "description": "Una lista simple"
+      },
+      "numberedList": {
+        "name": "Lista numerada",
+        "description": "Pasos en orden"
+      },
+      "todoList": {
+        "name": "Lista de tareas",
+        "description": "Casillas para marcar"
+      },
+      "toggleList": {
+        "name": "Lista desplegable",
+        "description": "Oculta y muestra contenido"
+      },
+      "code": {
+        "name": "Código"
+      },
+      "table": {
+        "name": "Tabla"
+      },
+      "image": {
+        "name": "Imagen"
+      },
+      "file": {
+        "name": "Archivo"
+      }
+    }
+  },
+  "formatting": {
+    "toolbar": "Formato del texto",
+    "toolbarSelected": "Formato del texto seleccionado",
+    "blockType": "Tipo de bloque: {type}",
+    "bold": "Negrita",
+    "italic": "Cursiva",
+    "underline": "Subrayado",
+    "strike": "Tachado",
+    "code": "Código",
+    "linkToggle": "Enlace",
+    "color": "Color",
+    "colorMenu": "Color del texto y del fondo",
+    "textColor": "Color del texto",
+    "highlight": "Resaltado",
+    "noHighlight": "Sin resaltado",
+    "colorState": "Texto {color} · {highlight}",
+    "link": {
+      "panel": "Enlace",
+      "url": "Dirección del enlace",
+      "urlShort": "Dirección",
+      "text": "Texto del enlace",
+      "open": "Abrir enlace",
+      "edit": "Editar texto",
+      "copy": "Copiar enlace",
+      "remove": "Quitar enlace",
+      "actions": "Acciones del enlace",
+      "escHint": "volver al texto"
+    }
+  },
+  "mentions": {
+    "picker": {
+      "results": "Enlazar a una página: {count, plural, one {# resultado} other {# resultados}} para «{query}»",
+      "privatePath": "{path} · {name} no la verá",
+      "create": "Crear página «{title}»",
+      "createIn": "Subpágina de «{title}»"
+    },
+    "backlinks": {
+      "title": "Enlazada desde"
+    }
+  },
+  "search": {
+    "label": "Buscar páginas y texto",
+    "placeholder": "Busca páginas o texto en Hogar y Personal…",
+    "placeholderShort": "Páginas o texto, en Hogar y Personal",
+    "recentAndActions": "Recientes y acciones",
+    "recent": "Recientes",
+    "actions": "Acciones",
+    "action": {
+      "newPage": "Nueva página",
+      "settings": "Ir a Configuración"
+    },
+    "resultsFor": "Resultados para «{query}»",
+    "inContent": "En el contenido",
+    "resultCount": "{count, plural, one {# resultado} other {# resultados}} en Hogar y Personal",
+    "noResults": "Sin resultados para «{query}»",
+    "noResultsHint": "Revisa la ortografía o busca una palabra más corta.",
+    "createPage": "Crear página «{title}»"
+  },
+  "mobileToolbar": {
+    "label": "Herramientas de edición",
+    "outdent": "Reducir sangría",
+    "indent": "Aumentar sangría",
+    "insertBlock": "Insertar bloque",
+    "todo": "Convertir en lista de tareas",
+    "blockActions": "Acciones del bloque",
+    "undo": "Deshacer",
+    "hideKeyboard": "Ocultar teclado",
+    "blockSheet": {
+      "title": "Bloque",
+      "subtitle": "{type} · «{excerpt}»",
+      "change": "Cambiar",
+      "convert": "Convertir en…",
+      "color": "Color",
+      "move": "Mover",
+      "moveUp": "Mover arriba",
+      "moveDown": "Mover abajo",
+      "moveToPage": "Mover a otra página…",
+      "duplicate": "Duplicar",
+      "copyLink": "Copiar enlace al bloque",
+      "delete": "Eliminar bloque"
+    }
+  },
+  "pageMenu": {
+    "copyLink": "Copiar enlace",
+    "duplicate": "Duplicar",
+    "moveTo": "Mover a…",
+    "exportItem": "Exportar como Markdown…",
+    "history": "Historial de la página",
+    "moveToTrash": "Mover a la papelera",
+    "lastEdit": "Última edición: {name}, {time}",
+    "sheetTitle": "Página",
+    "group": {
+      "organize": "Organizar",
+      "more": "Más",
+      "delete": "Eliminar"
+    },
+    "trashedToast": "«{title}» está en la papelera",
+    "move": {
+      "title": "Mover «{title}» a…",
+      "description": "Elige dónde va a quedar.{count, plural, =0 {} one { Su subpágina se mueve con ella.} other { Sus # subpáginas se mueven con ella.}}",
+      "search": "Buscar una página",
+      "destinations": "Destinos",
+      "currentLocation": "Ubicación actual",
+      "currentLocationShort": "Aquí está",
+      "personalHint": "Si la mueves a Personal, {name} dejará de verla. Te lo preguntaremos antes.",
+      "submit": "Mover a «{title}»",
+      "submitHere": "Mover aquí",
+      "sheetLabel": "Mover página",
+      "sheetSubtitle": "«{title}»{count, plural, =0 {} one { y su subpágina} other { y sus # subpáginas}}"
+    },
+    "confirmToPersonal": {
+      "title": "¿Mover «{title}» a Personal?",
+      "body": "{name} dejará de verla{count, plural, =0 {} one {, junto con su subpágina} other {, junto con sus # subpáginas}}. Donde esté enlazada en Hogar, verá «Página privada».",
+      "submit": "Mover a Personal"
+    },
+    "confirmToHome": {
+      "title": "¿Compartir «{title}» con {name}?",
+      "body": "Podrá verla y editarla{count, plural, =0 {} one {, junto con su subpágina} other {, junto con sus # subpáginas}}. Si la enlazaste desde Hogar, {name} verá el título en lugar de «Página privada».",
+      "submit": "Mover a Hogar"
+    },
+    "export": {
+      "title": "Exportar como Markdown",
+      "description": "«{title}» en archivos que abre cualquier editor de texto.",
+      "includeSubpages": "Incluir subpáginas ({count})",
+      "includeSubpagesHint": "Cada subpágina va en su propia carpeta, con sus imágenes y archivos.",
+      "summary": "{pages, plural, one {# página} other {# páginas}} · {files, plural, one {# archivo} other {# archivos}} · unos {size}",
+      "contentsLabel": "Contenido del archivo",
+      "filesFolder": "archivos",
+      "noteMentions": "Las menciones a otras páginas quedan como [[Título]].",
+      "noteIds": "Cada archivo guarda su id de Nido al inicio, para poder importarlo después.",
+      "noteSingle": "Si no hay subpáginas ni archivos, descargas un solo .md.",
+      "submitZip": "Exportar .zip",
+      "submitMd": "Exportar .md",
+      "doneTitle": "Página exportada",
+      "doneBody": "{fileName} está en tus descargas."
+    }
+  },
+  "trash": {
+    "title": "Papelera",
+    "description": "Las páginas se borran para siempre 30 días después de llegar aquí. Cualquiera de los dos puede restaurar las de Hogar; las de Personal solo las ves tú.",
+    "descriptionShort": "Se borran para siempre 30 días después de llegar aquí.",
+    "search": "Buscar en la papelera",
+    "listLabel": "Páginas en la papelera",
+    "wasIn": "Estaba en {path}",
+    "deletesIn": "Se borra en {count, plural, one {# día} other {# días}}",
+    "restore": "Restaurar",
+    "deleteForever": "Eliminar para siempre",
+    "deleteForeverEllipsis": "Eliminar para siempre…",
+    "restoreNote": "Al restaurar, la página vuelve a donde estaba. Si esa página ya no existe, vuelve al nivel superior de su espacio.",
+    "rowActions": "Acciones de «{title}»",
+    "sheetSubtitle": "Estaba en {path} · la movió {name} {time}",
+    "restoreIn": "Restaurar en {title}",
+    "restoredToast": "«{title}» volvió a {place}",
+    "confirmDelete": {
+      "title": "¿Eliminar para siempre «{title}»?",
+      "body": "La movió a la papelera {name} {time}. Se borrará junto con sus archivos y no se podrá recuperar.",
+      "bodyYou": "La moviste a la papelera {time}. Se borrará junto con sus archivos y no se podrá recuperar."
+    }
+  },
+  "systemStates": {
+    "empty": {
+      "title": "Esta página está vacía",
+      "hintSlash": "listas, tareas, tablas, imágenes y más",
+      "hintLink": "enlazar otra página",
+      "hintHeading": "título, al inicio de una línea"
+    },
+    "loading": {
+      "label": "Cargando la página"
+    },
+    "conflict": {
+      "label": "Tu versión de este bloque",
+      "message": "{name} cambió este bloque antes que tú. Tu versión quedó aquí, sin perder nada.",
+      "useMine": "Usar mi versión",
+      "keepTheirs": "Mantener la de {name}",
+      "toastTitle": "{name} cambió este bloque antes que tú",
+      "toastBody": "Tu versión quedó debajo del bloque «{block}».",
+      "toastBodyShort": "Tu versión quedó debajo.",
+      "goToBlock": "Ir al bloque"
+    },
+    "offline": {
+      "title": "Sin conexión con Nido",
+      "body": "Seguimos intentando guardar; no cierres esta página.",
+      "pending": "{count, plural, one {# cambio esperando para guardarse} other {# cambios esperando para guardarse}}"
+    },
+    "leave": {
+      "title": "¿Salir sin guardar?",
+      "body": "{count, plural, one {Hay # cambio que todavía no llega a Nido. Si sales ahora, se pierde.} other {Hay # cambios que todavía no llegan a Nido. Si sales ahora, se pierden.}}",
+      "confirm": "{count, plural, one {Salir y perderlo} other {Salir y perderlos}}",
+      "stay": "Quedarme en la página"
+    },
+    "saveError": {
+      "title": "No se pudo guardar",
+      "body": "Revisa tu conexión. Lo intentaremos otra vez."
+    },
+    "upload": {
+      "failedTitle": "No se pudo subir «{fileName}»",
+      "imageTooBig": "Pesa {size} y el límite para imágenes es {limit}. Prueba con una foto más liviana.",
+      "fileTooBig": "Pesa {size} y el límite para archivos es {limit}."
+    },
+    "history": {
+      "title": "Historial de «{title}»",
+      "sheetTitle": "Historial",
+      "description": "Cada versión es una sesión de edición de una persona.",
+      "versions": "Versiones",
+      "now": "Ahora",
+      "current": "Versión actual",
+      "versionMeta": "{name} · {count, plural, one {# bloque} other {# bloques}}",
+      "createdPage": "{name} · Creó la página",
+      "selected": "{when} · {name} cambió {count, plural, one {# bloque} other {# bloques}}",
+      "added": "Agregado",
+      "removed": "Quitado",
+      "moreBlocks": "y {count, plural, one {# bloque más} other {# bloques más}}",
+      "restore": "Restaurar esta versión",
+      "restoreNote": "Restaurar crea un cambio nuevo, así que también se puede deshacer.",
+      "restoredToast": "Versión restaurada"
+    },
+    "live": {
+      "updated": "{name} actualizó la página",
+      "dismiss": "Cerrar aviso"
+    }
+  },
+  "settings": {
+    "title": "Configuración",
+    "profile": "Perfil",
+    "name": "Nombre",
+    "namePlaceholder": "Tu nombre",
+    "nameHint": "Así te ve {name} en las páginas, las tareas y el historial.",
+    "nameError": "Escribe tu nombre: es como te ve {name} en Nido.",
+    "colors": "Colores",
+    "colorsHint": "Cada uno tiene el suyo en avatares, tareas y «Creada por». No se pueden cambiar.",
+    "colorsMobile": "Los colores son fijos: {yourColor} para ti, {theirColor} para {name}.",
+    "colorsLabel": "Colores de {you} y {name}",
+    "personColor": {
+      "person1": "azul",
+      "person2": "caléndula"
+    },
+    "account": "Cuenta",
+    "accountHint": "Entras con tu llave de acceso de Pocket ID.",
+    "preferences": "Preferencias",
+    "language": {
+      "title": "Idioma",
+      "hint": "Nido, sus fechas y sus avisos.",
+      "es": "Español",
+      "en": "English"
+    },
+    "theme": {
+      "title": "Tema",
+      "hint": "«Sistema» sigue el modo claro u oscuro de este dispositivo.",
+      "hintMobile": "Sigue el modo claro u oscuro del iPhone",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "timeZone": {
+      "title": "Zona horaria",
+      "hint": "Para fechas, recordatorios y «hace 5 min».",
+      "picker": "Elegir zona horaria",
+      "search": "Buscar ciudad o país",
+      "list": "Zonas horarias",
+      "onDevice": "En este dispositivo",
+      "all": "Todas",
+      "option": "{city} · UTC{offset}",
+      "optionDetail": "{country} · UTC{offset}"
+    },
+    "weekStart": {
+      "title": "La semana empieza el",
+      "titleShort": "La semana empieza",
+      "hint": "En calendarios y selectores de fecha.",
+      "label": "Primer día de la semana",
+      "monday": "Lunes",
+      "sunday": "Domingo"
+    },
+    "savedNote": "Se guarda al momento y te sigue del computador al iPhone.",
+    "savedNoteMobile": "Se guarda al momento y te sigue en todos tus dispositivos.",
+    "session": "Sesión",
+    "sessionThisDevice": "Sesión en este dispositivo",
+    "sessionHint": "Dura 30 días y se renueva mientras usas Nido.",
+    "signOut": "Cerrar sesión en Nido"
+  }
+}

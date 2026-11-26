@@ -16,23 +16,24 @@ Design: the "Nido — Design System" and "Nido — Round 1 screens" claude.ai ar
 
 Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageManager`.
 
-| Command                                    | What it does                                                                                    |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `pnpm install`                             | install deps and the git hooks                                                                  |
-| `pnpm dev:setup`                           | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)  |
-| `pnpm dev`                                 | stack + server (:3000) + worker + web (:5173) with hot reload                                   |
-| `pnpm stack <compose args>`                | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres` |
-| `pnpm db:migrate`                          | `dbmate up` against the dev database (`DATABASE_URL` in `.env`)                                 |
-| `pnpm db:types`                            | regenerate `packages/db/src/schema.generated.ts` from the migrations (never edit it by hand)    |
-| `pnpm check`                               | lint + typecheck + all tests with coverage gates; must pass before "done"                       |
-| `pnpm lint` / `pnpm format`                | Biome check / Biome fix + format                                                                |
-| `pnpm typecheck`                           | `tsc --noEmit` in every package                                                                 |
-| `pnpm test`                                | Vitest: unit + integration (needs Docker)                                                       |
-| `pnpm test:coverage`                       | tests + coverage gates (domain ≥ 90% lines, rest ≥ 70%); report in `coverage/`                  |
-| `pnpm vitest run <path/to/file.test.ts>`   | one test file                                                                                   |
-| `pnpm vitest run <file> -t "<test name>"`  | one test by name (substring match)                                                              |
-| `pnpm test:unit` / `pnpm test:integration` | only unit tests (no Docker) / only integration tests (Docker)                                   |
-| `pnpm vitest <file>`                       | watch mode while doing TDD                                                                      |
+| Command                                    | What it does                                                                                                      |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `pnpm install`                             | install deps and the git hooks                                                                                    |
+| `pnpm dev:setup`                           | create `.env`, install, start the Docker dev stack, init Garage (never `pnpm setup`: built-in)                    |
+| `pnpm dev`                                 | stack + server (:3000) + worker + web (:5173) with hot reload                                                     |
+| `pnpm stack <compose args>`                | `docker compose` for `docker/compose.yaml`, e.g. `pnpm stack ps`, `pnpm stack logs -f postgres`                   |
+| `pnpm db:migrate`                          | `dbmate up` against the dev database (`DATABASE_URL` in `.env`)                                                   |
+| `pnpm db:types`                            | regenerate `packages/db/src/schema.generated.ts` from the migrations (never edit it by hand)                      |
+| `pnpm check`                               | lint + typecheck + all tests with coverage gates; must pass before "done"                                         |
+| `pnpm lint` / `pnpm format`                | Biome check / Biome fix + format                                                                                  |
+| `pnpm typecheck`                           | `tsc --noEmit` in every package                                                                                   |
+| `pnpm test`                                | Vitest: unit + integration (needs Docker)                                                                         |
+| `pnpm test:coverage`                       | tests + coverage gates (domain ≥ 90% lines, rest ≥ 70%); report in `coverage/`                                    |
+| `pnpm vitest run <path/to/file.test.ts>`   | one test file                                                                                                     |
+| `pnpm vitest run <file> -t "<test name>"`  | one test by name (substring match)                                                                                |
+| `pnpm test:unit` / `pnpm test:integration` | only unit tests (no Docker) / only integration tests (Docker)                                                     |
+| `pnpm e2e`                                 | Playwright against the built web app (`e2e/`); needs browsers (`pnpm --filter @nido/e2e exec playwright install`) |
+| `pnpm vitest <file>`                       | watch mode while doing TDD                                                                                        |
 
 Example: `pnpm vitest run packages/testkit/src/layering.test.ts -t "forbids any package"`.
 
@@ -102,6 +103,20 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
   never migrates pg-boss. After a pg-boss upgrade, `pgboss:verify` fails: add a new migration from
   `getMigrationPlans('pgboss', <old version>)`, never edit 0002. Don't enable `persistQueueStats`, partitioned
   queues or `reindex`: they run DDL the runtime role can't.
+
+## Web app (apps/web)
+
+- UI copy only through i18n keys from the string table: edit `docs/design/nido-strings-round1.csv`, then
+  `pnpm --filter @nido/i18n build:catalogs`. Tests fail if a catalog is out of date, a string breaks the house rules
+  (ICU, «», no names, …) or the code uses a key that doesn't exist.
+- Design tokens: `docs/design/tokens.json` (copy of the Design System's) → `pnpm --filter @nido/web build:tokens` →
+  `src/styles/tokens.css`. Use the Tailwind classes they create (`bg-card`, `text-muted-foreground`, `text-ui`,
+  `rounded-lg`, `shadow-md`); never hard-code colours or sizes. Dark mode is `.dark` on `<html>`; touch density is
+  `data-density="touch"` (style it with `in-data-[density=touch]:`).
+- Components follow the Design System READMEs (shadcn names and variants), icons are `lucide-react` at stroke 1.75.
+  Prefer native elements (radio inputs, fieldsets, lists, buttons) over ARIA roles.
+- Every story's acceptance criteria get a Playwright spec in `e2e/tests/` (tagged `@N0-13`…), locating by role and
+  catalog text (`t(locale, key)` from `e2e/support/app.ts`).
 
 ## Code conventions
 

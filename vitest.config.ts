@@ -37,8 +37,6 @@ export default defineConfig({
         "apps/server/src/main.ts",
         "apps/server/src/worker.ts",
         "apps/web/src/main.tsx",
-        // Temporary dev page from N0-03; N0-13 replaces it with the tested web shell.
-        "apps/web/src/health-page.tsx",
         // Runs in Vitest's main process, which coverage cannot see; every integration run exercises it.
         "packages/testkit/src/integration/global-setup.ts",
         "packages/testkit/src/integration/containers.ts",

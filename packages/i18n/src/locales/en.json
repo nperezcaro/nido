@@ -1,0 +1,506 @@
+{
+  "common": {
+    "appName": "Nido",
+    "action": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "save": "Save",
+      "copy": "Copy",
+      "undo": "Undo",
+      "restore": "Restore",
+      "retry": "Try again",
+      "open": "Open",
+      "remove": "Remove",
+      "delete": "Delete",
+      "duplicate": "Duplicate",
+      "download": "Download",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "backTo": "Back to {title}"
+    },
+    "workspace": {
+      "home": "Home",
+      "personal": "Personal",
+      "topLevel": "{workspace} · top level"
+    },
+    "you": "You",
+    "untitled": "Untitled",
+    "privatePage": "Private page",
+    "pathSeparator": "{parent} › {child}",
+    "status": {
+      "saved": "Saved",
+      "saving": "Saving…",
+      "unsaved": "Not saved",
+      "loading": "Loading…"
+    },
+    "time": {
+      "justNow": "just now",
+      "minutesAgo": "{count} min ago",
+      "hoursAgo": "{count} h ago",
+      "yesterday": "yesterday",
+      "daysAgo": "{count, plural, one {# day} other {# days}} ago",
+      "weeksAgo": "{count, plural, one {# week} other {# weeks}} ago",
+      "todayAt": "Today, {time}",
+      "yesterdayAt": "Yesterday, {time}",
+      "dateAt": "{date}, {time}"
+    },
+    "count": {
+      "subpages": "{count, plural, one {# subpage} other {# subpages}}",
+      "blocks": "{count, plural, one {# block} other {# blocks}}",
+      "pages": "{count, plural, one {# page} other {# pages}}",
+      "files": "{count, plural, one {# file} other {# files}}"
+    },
+    "color": {
+      "default": "Default",
+      "gray": "Gray",
+      "brown": "Brown",
+      "red": "Red",
+      "orange": "Orange",
+      "yellow": "Yellow",
+      "green": "Green",
+      "blue": "Blue",
+      "purple": "Purple",
+      "pink": "Pink"
+    }
+  },
+  "signIn": {
+    "tagline": "One shared place for everything at home.",
+    "description": "Notes, chores and the week’s meal plan, for the two of you.",
+    "descriptionMobile": "Notes, chores and the house’s meal plan, for the two of you.",
+    "switchLanguage": "Español",
+    "title": "Sign in to Nido",
+    "passkeyHint": "Use your device’s passkey. Nido doesn’t store passwords.",
+    "passkeyHintFaceId": "You’ll sign in with Face ID using your passkey. Nido doesn’t store passwords.",
+    "continue": "Continue with Pocket ID",
+    "firstTime": "First time on this device? Pocket ID will ask you to create a passkey or scan a code with your iPhone.",
+    "error": {
+      "title": "Couldn’t sign in",
+      "body": "The passkey was cancelled or took too long. Try again."
+    },
+    "noAccess": {
+      "title": "This account doesn’t have access to Nido",
+      "body": "You’re signed in to Pocket ID as {email}. Nido is only for {owner} and {partner}: switch to your own account.",
+      "switchAccount": "Switch account",
+      "signOut": "Sign out of Nido",
+      "help": "Is this your account and should it get in? Ask {owner} to add you to the Nido group in Pocket ID."
+    }
+  },
+  "appShell": {
+    "sidebar": {
+      "label": "Sidebar",
+      "newPage": "New page",
+      "workspaceSwitch": "Workspace",
+      "sharedWith": "Shared with {name}",
+      "membersLabel": "{workspace} members",
+      "personalOnlyYou": "Only you can see these pages",
+      "shortcuts": "Shortcuts",
+      "search": "Search",
+      "pages": "Pages",
+      "newPageIn": "New page in {workspace}",
+      "treeHome": "Home pages",
+      "treePersonal": "Personal pages",
+      "more": "More",
+      "trash": "Trash",
+      "settings": "Settings",
+      "account": "Your account and settings",
+      "expandPage": "Expand “{title}”",
+      "collapsePage": "Collapse “{title}”",
+      "pageActions": "Actions for “{title}”",
+      "addSubpage": "Add a subpage to “{title}”"
+    },
+    "tabs": {
+      "label": "Sections",
+      "pages": "Pages",
+      "search": "Search",
+      "new": "New"
+    },
+    "page": {
+      "menu": "Page menu",
+      "icon": "Page icon",
+      "private": "Private",
+      "createdBy": "Created by {name}",
+      "createdByYou": "Created by you",
+      "createdByAgo": "Created by {name} · {time}",
+      "createdByYouAgo": "Created by you · {time}",
+      "createdByOn": "Created by {name} on {date}",
+      "createdEdited": "Created by {name} · edited {time}",
+      "editedBy": "Edited by {name} {time}",
+      "editedByYou": "Edited by you {time}"
+    }
+  },
+  "editor": {
+    "placeholder": "Type something or press /",
+    "blockActions": "Block actions",
+    "addBlockBelow": "Add a block below",
+    "dragHandle": "Drag, or open the block menu",
+    "toggle": {
+      "expand": "Expand “{title}”",
+      "collapse": "Collapse “{title}”"
+    },
+    "code": {
+      "language": "Language",
+      "languageCurrent": "Language: {language}",
+      "plainText": "Plain text",
+      "copy": "Copy"
+    },
+    "table": {
+      "scrollHint": "Swipe the table to see more columns."
+    },
+    "file": {
+      "download": "Download “{fileName}”",
+      "meta": "{type} · {size}"
+    }
+  },
+  "slashMenu": {
+    "label": "Insert block",
+    "results": "Insert block: {count, plural, one {# result} other {# results}} for “{query}”",
+    "noResults": "No results",
+    "noResultsLabel": "Insert block: no results",
+    "noResultsHint": "Try “list”, “heading” or “code”. Esc to close.",
+    "suggestions": "Block suggestions for “{query}”",
+    "search": "Search blocks…",
+    "searchLabel": "Search blocks",
+    "group": {
+      "basic": "Basic blocks",
+      "lists": "Lists",
+      "media": "Media"
+    },
+    "block": {
+      "paragraph": {
+        "name": "Text",
+        "description": "A plain paragraph"
+      },
+      "heading1": {
+        "name": "Heading 1",
+        "description": "Large section heading"
+      },
+      "heading2": {
+        "name": "Heading 2",
+        "description": "Medium heading"
+      },
+      "heading3": {
+        "name": "Heading 3",
+        "description": "Small heading"
+      },
+      "toggleHeading": {
+        "name": "Toggle heading",
+        "description": "A heading that hides its content"
+      },
+      "quote": {
+        "name": "Quote",
+        "description": "Highlighted text from another source"
+      },
+      "divider": {
+        "name": "Divider",
+        "description": "A line between sections"
+      },
+      "bulletList": {
+        "name": "Bulleted list",
+        "description": "A simple list"
+      },
+      "numberedList": {
+        "name": "Numbered list",
+        "description": "Steps in order"
+      },
+      "todoList": {
+        "name": "To-do list",
+        "description": "Boxes to tick"
+      },
+      "toggleList": {
+        "name": "Toggle list",
+        "description": "Hides and shows content"
+      },
+      "code": {
+        "name": "Code"
+      },
+      "table": {
+        "name": "Table"
+      },
+      "image": {
+        "name": "Image"
+      },
+      "file": {
+        "name": "File"
+      }
+    }
+  },
+  "formatting": {
+    "toolbar": "Text formatting",
+    "toolbarSelected": "Formatting for the selected text",
+    "blockType": "Block type: {type}",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strikethrough",
+    "code": "Code",
+    "linkToggle": "Link",
+    "color": "Color",
+    "colorMenu": "Text and background color",
+    "textColor": "Text color",
+    "highlight": "Highlight",
+    "noHighlight": "No highlight",
+    "colorState": "{color} text · {highlight}",
+    "link": {
+      "panel": "Link",
+      "url": "Link address",
+      "urlShort": "Address",
+      "text": "Link text",
+      "open": "Open link",
+      "edit": "Edit text",
+      "copy": "Copy link",
+      "remove": "Remove link",
+      "actions": "Link actions",
+      "escHint": "back to the text"
+    }
+  },
+  "mentions": {
+    "picker": {
+      "results": "Link to a page: {count, plural, one {# result} other {# results}} for “{query}”",
+      "privatePath": "{path} · {name} won’t see it",
+      "create": "Create page “{title}”",
+      "createIn": "Subpage of “{title}”"
+    },
+    "backlinks": {
+      "title": "Linked from"
+    }
+  },
+  "search": {
+    "label": "Search pages and text",
+    "placeholder": "Search pages or text in Home and Personal…",
+    "placeholderShort": "Pages or text, in Home and Personal",
+    "recentAndActions": "Recent and actions",
+    "recent": "Recent",
+    "actions": "Actions",
+    "action": {
+      "newPage": "New page",
+      "settings": "Go to Settings"
+    },
+    "resultsFor": "Results for “{query}”",
+    "inContent": "In page content",
+    "resultCount": "{count, plural, one {# result} other {# results}} in Home and Personal",
+    "noResults": "No results for “{query}”",
+    "noResultsHint": "Check the spelling or try a shorter word.",
+    "createPage": "Create page “{title}”"
+  },
+  "mobileToolbar": {
+    "label": "Editing tools",
+    "outdent": "Decrease indent",
+    "indent": "Increase indent",
+    "insertBlock": "Insert block",
+    "todo": "Turn into a to-do list",
+    "blockActions": "Block actions",
+    "undo": "Undo",
+    "hideKeyboard": "Hide keyboard",
+    "blockSheet": {
+      "title": "Block",
+      "subtitle": "{type} · “{excerpt}”",
+      "change": "Change",
+      "convert": "Turn into…",
+      "color": "Color",
+      "move": "Move",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "moveToPage": "Move to another page…",
+      "duplicate": "Duplicate",
+      "copyLink": "Copy link to block",
+      "delete": "Delete block"
+    }
+  },
+  "pageMenu": {
+    "copyLink": "Copy link",
+    "duplicate": "Duplicate",
+    "moveTo": "Move to…",
+    "exportItem": "Export as Markdown…",
+    "history": "Page history",
+    "moveToTrash": "Move to trash",
+    "lastEdit": "Last edited by {name}, {time}",
+    "sheetTitle": "Page",
+    "group": {
+      "organize": "Organize",
+      "more": "More",
+      "delete": "Delete"
+    },
+    "trashedToast": "“{title}” is in the trash",
+    "move": {
+      "title": "Move “{title}” to…",
+      "description": "Choose where it goes.{count, plural, =0 {} one { Its subpage moves with it.} other { Its # subpages move with it.}}",
+      "search": "Search for a page",
+      "destinations": "Destinations",
+      "currentLocation": "Current location",
+      "currentLocationShort": "It’s here",
+      "personalHint": "If you move it to Personal, {name} won’t see it anymore. We’ll ask you first.",
+      "submit": "Move to “{title}”",
+      "submitHere": "Move here",
+      "sheetLabel": "Move page",
+      "sheetSubtitle": "“{title}”{count, plural, =0 {} one { and its subpage} other { and its # subpages}}"
+    },
+    "confirmToPersonal": {
+      "title": "Move “{title}” to Personal?",
+      "body": "{name} won’t see it anymore{count, plural, =0 {} one {, along with its subpage} other {, along with its # subpages}}. Where it’s linked in Home, {name} will see “Private page”.",
+      "submit": "Move to Personal"
+    },
+    "confirmToHome": {
+      "title": "Share “{title}” with {name}?",
+      "body": "{name} will be able to see and edit it{count, plural, =0 {} one {, along with its subpage} other {, along with its # subpages}}. Where you linked it from Home, {name} will see the title instead of “Private page”.",
+      "submit": "Move to Home"
+    },
+    "export": {
+      "title": "Export as Markdown",
+      "description": "“{title}” as files any text editor can open.",
+      "includeSubpages": "Include subpages ({count})",
+      "includeSubpagesHint": "Each subpage gets its own folder, with its images and files.",
+      "summary": "{pages, plural, one {# page} other {# pages}} · {files, plural, one {# file} other {# files}} · about {size}",
+      "contentsLabel": "Archive contents",
+      "filesFolder": "files",
+      "noteMentions": "Links to other pages become [[Title]].",
+      "noteIds": "Each file keeps its Nido id at the top, so it can be imported later.",
+      "noteSingle": "With no subpages or files, you get a single .md file.",
+      "submitZip": "Export .zip",
+      "submitMd": "Export .md",
+      "doneTitle": "Page exported",
+      "doneBody": "{fileName} is in your downloads."
+    }
+  },
+  "trash": {
+    "title": "Trash",
+    "description": "Pages are deleted for good 30 days after they arrive here. Either of you can restore Home pages; only you can see your Personal ones.",
+    "descriptionShort": "They’re deleted for good 30 days after they arrive here.",
+    "search": "Search the trash",
+    "listLabel": "Pages in the trash",
+    "wasIn": "Was in {path}",
+    "deletesIn": "Deleted in {count, plural, one {# day} other {# days}}",
+    "restore": "Restore",
+    "deleteForever": "Delete forever",
+    "deleteForeverEllipsis": "Delete forever…",
+    "restoreNote": "A restored page goes back where it was. If that page no longer exists, it goes to the top level of its space.",
+    "rowActions": "Actions for “{title}”",
+    "sheetSubtitle": "Was in {path} · moved by {name} {time}",
+    "restoreIn": "Restore to {title}",
+    "restoredToast": "“{title}” is back in {place}",
+    "confirmDelete": {
+      "title": "Delete “{title}” forever?",
+      "body": "{name} moved it to the trash {time}. It will be deleted with its files and can’t be recovered.",
+      "bodyYou": "You moved it to the trash {time}. It will be deleted with its files and can’t be recovered."
+    }
+  },
+  "systemStates": {
+    "empty": {
+      "title": "This page is empty",
+      "hintSlash": "lists, to-dos, tables, images and more",
+      "hintLink": "link another page",
+      "hintHeading": "heading, at the start of a line"
+    },
+    "loading": {
+      "label": "Loading the page"
+    },
+    "conflict": {
+      "label": "Your version of this block",
+      "message": "{name} changed this block before you did. Your version is kept here, nothing lost.",
+      "useMine": "Use my version",
+      "keepTheirs": "Keep {name}’s",
+      "toastTitle": "{name} changed this block before you did",
+      "toastBody": "Your version is under the “{block}” block.",
+      "toastBodyShort": "Your version is under it.",
+      "goToBlock": "Go to block"
+    },
+    "offline": {
+      "title": "Can’t reach Nido",
+      "body": "We’re still trying to save; don’t close this page.",
+      "pending": "{count, plural, one {# change waiting to be saved} other {# changes waiting to be saved}}"
+    },
+    "leave": {
+      "title": "Leave without saving?",
+      "body": "{count, plural, one {# change hasn’t reached Nido yet. If you leave now, it’s lost.} other {# changes haven’t reached Nido yet. If you leave now, they’re lost.}}",
+      "confirm": "{count, plural, one {Leave and lose it} other {Leave and lose them}}",
+      "stay": "Stay on the page"
+    },
+    "saveError": {
+      "title": "Couldn’t save",
+      "body": "Check your connection. We’ll try again."
+    },
+    "upload": {
+      "failedTitle": "Couldn’t upload “{fileName}”",
+      "imageTooBig": "It’s {size} and the limit for images is {limit}. Try a smaller photo.",
+      "fileTooBig": "It’s {size} and the limit for files is {limit}."
+    },
+    "history": {
+      "title": "History of “{title}”",
+      "sheetTitle": "History",
+      "description": "Each version is one person’s editing session.",
+      "versions": "Versions",
+      "now": "Now",
+      "current": "Current version",
+      "versionMeta": "{name} · {count, plural, one {# block} other {# blocks}}",
+      "createdPage": "{name} · Created the page",
+      "selected": "{when} · {name} changed {count, plural, one {# block} other {# blocks}}",
+      "added": "Added",
+      "removed": "Removed",
+      "moreBlocks": "and {count, plural, one {# more block} other {# more blocks}}",
+      "restore": "Restore this version",
+      "restoreNote": "Restoring creates a new change, so it can be undone too.",
+      "restoredToast": "Version restored"
+    },
+    "live": {
+      "updated": "{name} updated the page",
+      "dismiss": "Dismiss"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "name": "Name",
+    "namePlaceholder": "Your name",
+    "nameHint": "This is how {name} sees you in pages, tasks and history.",
+    "nameError": "Enter your name: it’s how {name} sees you in Nido.",
+    "colors": "Colors",
+    "colorsHint": "Each of you has one, on avatars, tasks and “Created by”. They can’t be changed.",
+    "colorsMobile": "Colors are fixed: {yourColor} for you, {theirColor} for {name}.",
+    "colorsLabel": "Colors for {you} and {name}",
+    "personColor": {
+      "person1": "blue",
+      "person2": "marigold"
+    },
+    "account": "Account",
+    "accountHint": "You sign in with your Pocket ID passkey.",
+    "preferences": "Preferences",
+    "language": {
+      "title": "Language",
+      "hint": "Nido, its dates and its notices.",
+      "es": "Español",
+      "en": "English"
+    },
+    "theme": {
+      "title": "Theme",
+      "hint": "“System” follows this device’s light or dark mode.",
+      "hintMobile": "Follows the iPhone’s light or dark mode",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "timeZone": {
+      "title": "Time zone",
+      "hint": "For dates, reminders and “5 min ago”.",
+      "picker": "Choose a time zone",
+      "search": "Search city or country",
+      "list": "Time zones",
+      "onDevice": "On this device",
+      "all": "All",
+      "option": "{city} · UTC{offset}",
+      "optionDetail": "{country} · UTC{offset}"
+    },
+    "weekStart": {
+      "title": "Week starts on",
+      "titleShort": "Week starts",
+      "hint": "In calendars and date pickers.",
+      "label": "First day of the week",
+      "monday": "Monday",
+      "sunday": "Sunday"
+    },
+    "savedNote": "Saves right away and follows you from your computer to your iPhone.",
+    "savedNoteMobile": "Saves right away and follows you on all your devices.",
+    "session": "Session",
+    "sessionThisDevice": "Session on this device",
+    "sessionHint": "Lasts 30 days and renews while you use Nido.",
+    "signOut": "Sign out of Nido"
+  }
+}

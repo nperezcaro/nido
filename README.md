@@ -10,6 +10,8 @@ Product and design docs live in `docs/` (from N0-02).
 - **pnpm** through corepack: `corepack enable pnpm`. The version comes from `packageManager` in `package.json`.
 - **gitleaks** 8.x on `PATH` (the pre-commit hook scans staged changes for secrets).
 - Docker with Compose v2 (Docker Desktop's WSL integration or Docker Engine inside WSL).
+- For `pnpm e2e`: Playwright's browsers (`pnpm --filter @nido/e2e exec playwright install chromium webkit`) and, once,
+  WebKit's system libraries (`sudo pnpm --filter @nido/e2e exec playwright install-deps webkit`).
 
 ## Getting started
 
@@ -52,6 +54,7 @@ Open http://localhost:5173: the page says **Server: ok**. `pnpm dev:setup` is sa
 | `pnpm typecheck`     | `tsc --noEmit` in every package                                 |
 | `pnpm test`          | Vitest: unit + integration (integration needs Docker)           |
 | `pnpm test:unit`     | unit tests only, no Docker                                      |
+| `pnpm e2e`           | Playwright acceptance tests against the built web app           |
 | `pnpm test:coverage` | tests + coverage gates (domain ≥ 90%, rest ≥ 70%)               |
 | `pnpm check`         | lint + typecheck + tests with coverage gates; what CI relies on |
 
