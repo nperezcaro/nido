@@ -1,6 +1,6 @@
 // nido-server entrypoint: validate config, connect, serve, and shut down gracefully on SIGTERM/SIGINT.
-import { createDatabase, createEventSink, postgresEventStore } from "@nido/app";
-import { garageCheck, postgresCheck } from "./checks.ts";
+import { createDatabase, createEventSink, createS3BlobStore, postgresEventStore } from "@nido/app";
+import { blobStoreCheck, postgresCheck } from "./checks.ts";
 import { ConfigError, loadConfig } from "./config.ts";
 import { createApp } from "./http/app.ts";
 import { createReadiness } from "./http/readiness.ts";
@@ -23,7 +23,8 @@ try {
 const db = createDatabase(config.databaseUrl, {
   onConnectionError: (error) => log({ kind: "db_pool_error", message: error.message }),
 });
-const readiness = createReadiness([postgresCheck(db), garageCheck(config.s3)]);
+const blobs = createS3BlobStore(config.s3);
+const readiness = createReadiness([postgresCheck(db), blobStoreCheck(blobs)]);
 // One JSON line per request on stdout, plus batched inserts into telemetry.wide_event.
 const sink = createEventSink({ store: postgresEventStore(db) });
 const server = await startHttpServer(createApp({ version: config.version, readiness, sink }), {

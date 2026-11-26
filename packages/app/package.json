@@ -11,8 +11,11 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1167.0",
+    "@aws-sdk/lib-storage": "3.1167.0",
     "@nido/contracts": "workspace:*",
     "@nido/db": "workspace:*",
+    "@nido/domain": "workspace:*",
     "kysely": "0.29.8",
     "pg-boss": "12.38.2",
     "zod": "4.6.7"

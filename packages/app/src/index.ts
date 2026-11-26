@@ -2,6 +2,17 @@
 // Adapters in apps/* import this package, never @nido/db, pg or kysely directly (Biome noRestrictedImports).
 export type { DatabaseOptions } from "@nido/db";
 export type { Actor, Client } from "./actor.ts";
+export {
+  type BlobBody,
+  type BlobObject,
+  type BlobStore,
+  BlobTooLargeError,
+  blobKey,
+  type PutOptions,
+  type StoredBlob,
+} from "./blobs/blob-store.ts";
+export { createMemoryBlobStore } from "./blobs/memory-blob-store.ts";
+export { createS3BlobStore, type S3BlobStoreConfig } from "./blobs/s3-blob-store.ts";
 export { type Clock, fixedClock, systemClock } from "./clock.ts";
 export { createDatabase, type Database } from "./database.ts";
 export { ConflictError } from "./errors.ts";

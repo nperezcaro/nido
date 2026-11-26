@@ -83,6 +83,9 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
   `db.queries`/`db.ms` and `user.id`/`client` are added automatically (database wrapper, `withTx`). Never put
   secrets, tokens or note content in events. New endpoints must add the ids they touch (`page.id`, `workspace.id`…).
 - Use cases get `requestId` from `currentEvent()?.requestId` in the route, so audit rows and events share it.
+- File bytes go through the `BlobStore` port (`@nido/app`): `put(stream, { workspaceId, contentType, maxBytes:
+  maxUploadBytes(mime) })` → content-addressed key `<workspaceId>/<sha256>`; never buffer uploads whole. Unit tests use
+  `createMemoryBlobStore()`; any new BlobStore must pass `blob-store.contract.ts`.
 - Time comes from a `Clock` (`ctx.clock.now()` in jobs; `fixedClock(...)` in tests), never `new Date()` in logic, and
   is passed to SQL explicitly instead of relying on `now()` when a test needs to control it.
 - Ordered lists use `keyBetween(before, after)` from `@nido/domain` (fractional keys with jitter). Keys can tie in
