@@ -39,6 +39,7 @@ Design (claude.ai artifacts):
 | 2026-11-25 | Coverage: `@vitest/coverage-v8`; `pnpm check` runs `test:coverage` so CI (N0-16) enforces the gates. Excluded: process entrypoints (`main.ts(x)`, covered by smoke tests) and the N0-03 placeholder health page (remove the exclusion in N0-13).                                                                                                                             |
 | 2026-11-26 | N0-05: Vitest projects are `unit` (`*.test.ts`, no Docker), `integration` (`*.int.test.ts`, Testcontainers global setup) and `apps/web`. Integration images are read from `docker/compose.yaml` so dev and tests share one pin. dbmate comes from its npm package (pinned static binary via `resolveBinary()`); driver is `pg` (node-postgres, what Kysely and pg-boss use). |
 | 2026-11-26 | Test Postgres runs with fsync/synchronous_commit/full_page_writes off on tmpfs. Garage test container is initialised through `container.exec` (the image has no shell). `migrate()` skips an empty migrations dir (dbmate refuses it) until N0-06. Denied build scripts for cpu-features, ssh2, protobufjs (optional testcontainers deps).                                   |
+| 2026-11-26 | gitleaks exceptions go in `.gitleaks.toml` as exact values (hex + decoded text, since gitleaks decodes hex), never `gitleaks:allow` or path allowlists. Verified: a different secret on the same line or another line is still caught.                                                                                                                                       |
 
 ## Phase 0
 
@@ -48,7 +49,7 @@ Design (claude.ai artifacts):
 | N0-02 | CLAUDE.md and docs scaffold          | done   | 2026-11-25; `5f8b35b`                       |
 | N0-03 | Dev stack (Docker Compose)           | done   | 2026-11-25; `22c2da2`                       |
 | N0-04 | Unit test harness + ordering (TDD)   | done   | 2026-11-25; `f887460`                       |
-| N0-05 | Integration harness (Testcontainers) | done   | 2026-11-26                                  |
+| N0-05 | Integration harness (Testcontainers) | done   | 2026-11-26; `82833ee`                       |
 | N0-06 | Migration 0001: the data model       | next   |                                             |
 | N0-07 | Roles and connection model           | todo   |                                             |
 | N0-08 | Partition maintenance jobs           | todo   |                                             |

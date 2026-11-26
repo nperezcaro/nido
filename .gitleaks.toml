@@ -1,0 +1,9 @@
+# gitleaks config: the default rules, plus an allowlist of exact throwaway values (never patterns or paths), so a
+# real secret is still caught even on the same line or in the same file.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test Garage secret in packages/testkit; gitleaks decodes hex, so list both the hex and its decoded text"
+regexTarget = "secret"
+regexes = ['''^nido-test-garage-secret-key-0001$''', '''^6e69646f2d746573742d6761726167652d7365637265742d6b65792d30303031$''']

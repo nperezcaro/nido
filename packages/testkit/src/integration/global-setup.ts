@@ -17,14 +17,14 @@ const TEMPLATE_DATABASE = "nido_template";
 export const MIGRATIONS_DIR = `${REPO_ROOT}packages/db/migrations`;
 
 // Throwaway values for the test Garage (same formats as .env.example). The secret is the hex of
-// "nido-test-garage-secret-key-0001", hence the gitleaks:allow marker on that line.
+// "nido-test-garage-secret-key-0001"; .gitleaks.toml allows exactly this value and nothing else.
 const GARAGE = {
   rpcSecret: "6e69646f2d746573742d6761726167652d7270632d7365637265742d30303031",
   adminToken: "nido-test-admin-token",
   region: "garage",
   bucket: "nido-test",
   accessKeyId: "GK6e69646f2d746573742d6b6579",
-  secretAccessKey: "6e69646f2d746573742d6761726167652d7365637265742d6b65792d30303031", // gitleaks:allow
+  secretAccessKey: "6e69646f2d746573742d6761726167652d7365637265742d6b65792d30303031",
 };
 
 export default async function setup(project: TestProject): Promise<() => Promise<void>> {

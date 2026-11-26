@@ -91,7 +91,9 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
 - Conventional Commits: `feat(app): …`, `fix(db): …`, `test(domain): …`, `chore: …`, `docs(adr): …`. Mention the
   story id in the body (e.g. `N0-02`).
 - The pre-commit hook runs Biome, typecheck and gitleaks. Never bypass it (`--no-verify`); fix the cause.
-- Never commit secrets, `.env*` files or `.claude/settings.local.json`.
+- Never commit secrets, `.env*` files or `.claude/settings.local.json`. If gitleaks flags a deliberate throwaway test
+  value, add that exact value to `.gitleaks.toml` (both hex and decoded text: gitleaks decodes hex). Never use
+  `gitleaks:allow` or path allowlists: they would also hide a real secret.
 - A hard-to-reverse decision gets a new ADR in `docs/adr/` (next number); accepted ADRs are superseded, not edited.
 
 ## Definition of Done
