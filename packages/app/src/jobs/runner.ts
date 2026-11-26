@@ -5,6 +5,7 @@
 import { PgBoss } from "pg-boss";
 import type { z } from "zod";
 import type { Actor } from "../actor.ts";
+import { type Clock, systemClock } from "../clock.ts";
 import type { Database } from "../database.ts";
 import type { EventSink } from "../telemetry/sink.ts";
 import { runWithEvent, WideEvent } from "../telemetry/wide-event.ts";
@@ -15,6 +16,7 @@ export const SYSTEM_ACTOR: Actor = { userId: "", client: "job", scopes: [] };
 
 export interface JobContext extends UseCaseContext {
   jobId: string;
+  clock: Clock;
   /** Aborted when pg-boss expires the job or the worker stops past its grace period. */
   signal: AbortSignal;
 }
@@ -64,6 +66,9 @@ export interface JobRunnerOptions {
   jobs: readonly Job<unknown>[];
   /** false = only send jobs (the HTTP server); true = also work them and register schedules (the worker). */
   work?: boolean;
+  /** Register each job's cron schedule (default: same as `work`). Tests that send jobs by hand turn it off. */
+  registerSchedules?: boolean;
+  clock?: Clock;
   service?: string;
   pollingIntervalSeconds?: number;
 }
@@ -71,6 +76,8 @@ export interface JobRunnerOptions {
 export function createJobRunner(options: JobRunnerOptions): JobRunner {
   const service = options.service ?? "nido-worker";
   const work = options.work ?? true;
+  const registerSchedules = options.registerSchedules ?? work;
+  const clock = options.clock ?? systemClock;
   const boss = new PgBoss({
     connectionString: options.connectionString,
     schema: "pgboss",
@@ -81,7 +88,7 @@ export function createJobRunner(options: JobRunnerOptions): JobRunner {
     persistQueueStats: false,
     reindex: false,
     // Schedules are registered and fired only by the worker.
-    schedule: work,
+    schedule: registerSchedules,
     supervise: work,
   });
   boss.on("error", (error) => {
@@ -102,7 +109,7 @@ export function createJobRunner(options: JobRunnerOptions): JobRunner {
     try {
       await runWithEvent(evt, () =>
         job.execute(
-          { db: options.db, actor: SYSTEM_ACTOR, requestId: raw.id, jobId: raw.id, signal: raw.signal },
+          { db: options.db, actor: SYSTEM_ACTOR, requestId: raw.id, jobId: raw.id, clock, signal: raw.signal },
           raw.data,
         ),
       );
@@ -130,7 +137,9 @@ export function createJobRunner(options: JobRunnerOptions): JobRunner {
             for (const raw of batch) await runOne(job, raw);
           },
         );
-        if (job.spec.schedule) await boss.schedule(job.name, job.spec.schedule, {}, { tz: "UTC" });
+        if (registerSchedules && job.spec.schedule) {
+          await boss.schedule(job.name, job.spec.schedule, {}, { tz: "UTC" });
+        }
       }
     },
 

@@ -2,6 +2,7 @@
 // Adapters in apps/* import this package, never @nido/db, pg or kysely directly (Biome noRestrictedImports).
 export type { DatabaseOptions } from "@nido/db";
 export type { Actor, Client } from "./actor.ts";
+export { type Clock, fixedClock, systemClock } from "./clock.ts";
 export { createDatabase, type Database } from "./database.ts";
 export { ConflictError } from "./errors.ts";
 export { pingDatabase } from "./health.ts";
@@ -14,6 +15,7 @@ export {
   type JobSpec,
   SYSTEM_ACTOR,
 } from "./jobs/runner.ts";
+export { AuditDefaultPartitionNotEmpty, maintenanceJobs } from "./maintenance/partitions.ts";
 export { postgresEventStore } from "./telemetry/postgres-store.ts";
 export { createEventSink, type EventSink, type EventStore } from "./telemetry/sink.ts";
 export {

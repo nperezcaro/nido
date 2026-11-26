@@ -2,6 +2,7 @@
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createTestDatabase, useTestDatabase } from "@nido/testkit/integration";
+import { queryRows } from "@nido/testkit/tooling";
 import { describe, expect, inject, it } from "vitest";
 
 const worker = fileURLToPath(new URL("./worker.ts", import.meta.url));
@@ -46,13 +47,23 @@ describe("worker command", () => {
     }
   }, 20_000);
 
-  it("starts on a migrated database and stops cleanly on SIGTERM", async () => {
+  it("starts on a migrated database, registers the maintenance schedules, and stops cleanly on SIGTERM", async () => {
     const run = startWorker(migrated.appUrl);
     const started = Date.now();
     while (!run.output().stdout.includes('"kind":"boot"') && Date.now() - started < 15_000) {
       await new Promise((r) => setTimeout(r, 50));
     }
     expect(run.output().stdout).toContain('"kind":"boot"');
+    const schedules = await queryRows<{ name: string; cron: string; timezone: string }>(
+      migrated.url,
+      "select name, cron, timezone from pgboss.schedule order by name",
+    );
+    expect(schedules).toEqual([
+      { name: "maintenance.audit-default-check", cron: "30 3 * * *", timezone: "UTC" },
+      { name: "maintenance.audit-partitions", cron: "10 3 * * *", timezone: "UTC" },
+      { name: "maintenance.telemetry-partitions", cron: "5 * * * *", timezone: "UTC" },
+      { name: "maintenance.telemetry-retention", cron: "20 3 * * *", timezone: "UTC" },
+    ]);
     run.child.kill("SIGTERM");
     expect(await run.exited).toBe(0);
     expect(run.output().stdout).toContain('"kind":"stopped"');
