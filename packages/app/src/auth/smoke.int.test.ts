@@ -4,6 +4,7 @@ import { fixedClock } from "../clock.ts";
 import { createDatabase, type Database } from "../database.ts";
 import { resolveApiToken } from "./api-tokens.ts";
 import { getMe } from "./me.ts";
+import { signIn } from "./sign-in.ts";
 import { createSmokeToken } from "./smoke.ts";
 
 describe("createSmokeToken", () => {
@@ -14,8 +15,18 @@ describe("createSmokeToken", () => {
   });
   afterAll(() => db?.destroy());
 
-  it("creates (once) a smoke user with only its own Personal workspace, and a smoke-client token for /api/me", async () => {
+  it("creates (once) a smoke user with only its own Personal workspace, even with Hogar in place", async () => {
     const clock = fixedClock("2031-01-01T00:00:00Z");
+    const member = {
+      sub: "sub-nico",
+      email: "nicolas@example.com",
+      emailVerified: true,
+      name: "Nicolás",
+      locale: "es" as const,
+    };
+    expect(await signIn({ db, allowedEmails: [member.email], requestId: "req-smoke" }, member)).toMatchObject({
+      kind: "ok",
+    });
     const first = await createSmokeToken(db, clock);
     const second = await createSmokeToken(db, clock);
     const a = await resolveApiToken(db, clock, first);

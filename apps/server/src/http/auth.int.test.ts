@@ -7,6 +7,7 @@ import { GenericContainer, type StartedTestContainer, Wait } from "testcontainer
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createOidc } from "../auth/oidc.ts";
 import { createApp } from "./app.ts";
+import type { AuthDeps } from "./auth-routes.ts";
 import { createReadiness } from "./readiness.ts";
 
 const PUBLIC_URL = "http://nido.test";
@@ -20,6 +21,7 @@ describe("sign-in, sessions and tokens", () => {
   let db: Database;
   let now = new Date("2031-01-01T00:00:00Z");
   let app: ReturnType<typeof createApp>;
+  let authDeps: AuthDeps;
 
   const cookiesFrom = (res: Response) =>
     res.headers
@@ -28,7 +30,11 @@ describe("sign-in, sessions and tokens", () => {
       .filter((c) => !c.endsWith("="));
 
   /** Login through the mock's form; returns the callback response. */
-  async function login(username: string, claims: object): Promise<Response> {
+  async function login(
+    username: string,
+    claims: object,
+    tamper: (search: URLSearchParams) => void = () => {},
+  ): Promise<Response> {
     const start = await app.request("/api/auth/login");
     const signInCookie = cookiesFrom(start).join("; ");
     const authorize = start.headers.get("location") ?? "";
@@ -39,6 +45,7 @@ describe("sign-in, sessions and tokens", () => {
     });
     const callback = new URL(form.headers.get("location") ?? "");
     expect(callback.origin + callback.pathname).toBe(`${PUBLIC_URL}/api/auth/callback`);
+    tamper(callback.searchParams);
     return app.request(`${callback.pathname}${callback.search}`, {
       headers: { cookie: signInCookie, "accept-language": "es-CO,es;q=0.9" },
     });
@@ -51,22 +58,23 @@ describe("sign-in, sessions and tokens", () => {
       .withWaitStrategy(Wait.forHttp("/pocket-id/.well-known/openid-configuration", 8080))
       .start();
     db = createDatabase(testDb.appUrl);
+    authDeps = {
+      db,
+      clock: { now: () => now },
+      oidc: createOidc({
+        issuer: `http://${oidc.getHost()}:${oidc.getMappedPort(8080)}/pocket-id`,
+        clientId: "nido",
+        clientSecret: "nido-secret",
+      }),
+      publicUrl: PUBLIC_URL,
+      allowedEmails: [NICO.email, CAMI.email],
+      sessionSecret: SECRET,
+    };
     app = createApp({
       version: "test",
       readiness: createReadiness([]),
       sink: createEventSink({ stdout: () => {} }),
-      auth: {
-        db,
-        clock: { now: () => now },
-        oidc: createOidc({
-          issuer: `http://${oidc.getHost()}:${oidc.getMappedPort(8080)}/pocket-id`,
-          clientId: "nido",
-          clientSecret: "nido-secret",
-        }),
-        publicUrl: PUBLIC_URL,
-        allowedEmails: [NICO.email, CAMI.email],
-        sessionSecret: SECRET,
-      },
+      auth: authDeps,
     });
   }, 60_000);
   afterAll(async () => {
@@ -81,9 +89,40 @@ describe("sign-in, sessions and tokens", () => {
     const me = await app.request("/api/me", { headers: { cookie: sessionOf(res) } });
     expect(me.status).toBe(200);
     expect(await me.json()).toMatchObject({ user: { displayName: "Nicolás", locale: "es" } });
+    const cookie = res.headers.getSetCookie().find((c) => c.startsWith("nido_session=")) ?? "";
+    expect(cookie).toMatch(/; HttpOnly/);
+    expect(cookie).toMatch(/; SameSite=Lax/);
+    expect(cookie).toMatch(/; Path=\//);
+    expect(cookie).toMatch(/; Max-Age=2592000/);
+  });
+
+  it("refuses a callback whose state doesn't match the sign-in, or that has no sign-in cookie", async () => {
+    const forged = await login("sub-nico", NICO, (search) => search.set("state", "forged-state"));
+    expect(forged.headers.get("location")).toBe("/sign-in?error=signin_failed");
+    expect(sessionOf(forged)).toBe("");
+    const start = await app.request("/api/auth/login");
+    const noCookie = await app.request(
+      `/api/auth/callback?code=x&state=${new URL(start.headers.get("location") ?? "").searchParams.get("state")}`,
+    );
+    expect(noCookie.headers.get("location")).toBe("/sign-in?error=signin_failed");
+  });
+
+  it("on https uses __Host- cookies marked Secure", async () => {
+    const httpsApp = createApp({
+      version: "test",
+      readiness: createReadiness([]),
+      sink: createEventSink({ stdout: () => {} }),
+      auth: { ...authDeps, publicUrl: "https://nido.example" },
+    });
+    const start = await httpsApp.request("/api/auth/login");
+    const cookie = start.headers.getSetCookie().find((c) => c.startsWith("__Host-nido_signin=")) ?? "";
+    expect(cookie).toMatch(/; Secure/);
+    expect(cookie).toMatch(/; HttpOnly/);
+    expect(cookie).toMatch(/; Path=\//);
   });
 
   it("puts the second user in the same Home", async () => {
+    await login("sub-nico", NICO); // the first user (again, if an earlier test signed in already)
     const res = await login("sub-cami", CAMI);
     const me = (await (await app.request("/api/me", { headers: { cookie: sessionOf(res) } })).json()) as {
       workspaces: { kind: string; members: { displayName: string }[] }[];
@@ -95,6 +134,8 @@ describe("sign-in, sessions and tokens", () => {
   });
 
   it("turns away an email that isn't allowlisted, with what the no-access screen needs", async () => {
+    await login("sub-nico", NICO); // the screen names both household members
+    await login("sub-cami", CAMI);
     const res = await login("sub-x", { email: "stranger@example.com", email_verified: true, name: "X" });
     expect(res.headers.get("location")).toBe("/sign-in?error=no_access");
     expect(sessionOf(res)).toBe("");
@@ -104,6 +145,7 @@ describe("sign-in, sessions and tokens", () => {
   });
 
   it("serves GET /api/me to a bearer token with the scope; 403 without it; 401 when revoked or expired", async () => {
+    await login("sub-nico", NICO);
     const [user] = await queryRows<{ id: string }>(
       testDb.url,
       "select id from app.user_account where oidc_subject = 'sub-nico'",
