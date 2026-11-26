@@ -18,7 +18,7 @@ Design (claude.ai artifacts):
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 2026-11-25 | Repo lives at `~/code/personal/nido` (N0-01 acceptance said `~/code/nido`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 2026-11-25 | Node 24.22.3 from the official tarball in `~/.local/opt/node24`, linked into `~/.local/bin`; pnpm via corepack.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 2026-11-25 | F6 proposed: keep only SP-1 in Phase 0; SP-4 before Phase 2, SP-2 before Phase 3, SP-3 before Phase 5. **Awaiting Nicolás.**                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 2026-11-25 | F6 proposed: keep only SP-1 in Phase 0; SP-4 before Phase 2, SP-2 before Phase 3, SP-3 before Phase 5. Accepted 2026-11-26 (see below).                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 2026-11-25 | Toolchain pins (all ≥ 14 days old via pnpm `minimumReleaseAge`): pnpm 12.23.0, TypeScript 7.0.2 (native compiler), Biome 2.6.6, Vitest 5.1.0, lefthook 2.2.2, @types/node 24.19.2.                                                                                                                                                                                                                                                                                                                                                                 |
 | 2026-11-25 | `e2e/` workspace package is created in N0-16, not N0-01. gitleaks is a system binary (8.30.1), not an npm dependency.                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 2026-11-25 | Biome formats Markdown outside `docs/` (tables get padded); `docs/` is excluded (see below).                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -50,32 +50,32 @@ Design (claude.ai artifacts):
 
 ## Phase 0
 
-| Story | Title                                | Status                                            | Notes                                       |
-| ----- | ------------------------------------ | ------------------------------------------------- | ------------------------------------------- |
-| N0-01 | Repository and toolchain             | done                                              | 2026-11-25; committed on `dev`              |
-| N0-02 | CLAUDE.md and docs scaffold          | done                                              | 2026-11-25; `5f8b35b`                       |
-| N0-03 | Dev stack (Docker Compose)           | done                                              | 2026-11-25; `22c2da2`                       |
-| N0-04 | Unit test harness + ordering (TDD)   | done                                              | 2026-11-25; `f887460`                       |
-| N0-05 | Integration harness (Testcontainers) | done                                              | 2026-11-26; `82833ee`                       |
-| N0-06 | Migration 0001: the data model       | done                                              | 2026-11-26; `49de3f3`                       |
-| N0-07 | Roles and connection model           | done                                              | 2026-11-26                                  |
-| N0-08 | Partition maintenance jobs           | next (after N0-09–N0-11 per the dependency graph) |                                             |
-| N0-09 | Server skeleton and config           | todo                                              |                                             |
-| N0-10 | Wide-event middleware and sink       | todo                                              |                                             |
-| N0-11 | Worker entrypoint (pg-boss)          | todo                                              |                                             |
-| N0-12 | BlobStore port + Garage adapter      | todo                                              |                                             |
-| N0-13 | Web skeleton                         | todo                                              | needs strings CSV (have it) + Design System |
-| N0-14 | Authentication with Pocket ID        | todo                                              | needs P-2 for prod; mock OIDC locally       |
-| N0-15 | Container image                      | todo                                              |                                             |
-| N0-16 | CI pipeline                          | todo                                              |                                             |
-| N0-17 | Smoke suite                          | todo                                              |                                             |
-| N0-18 | Homelab manifests                    | todo                                              | homelab repo; needs P-2, P-4                |
-| N0-19 | deploy-nido.sh                       | todo                                              |                                             |
-| N0-20 | Backups + weekly restore test        | todo                                              |                                             |
-| SP-1  | BlockNote adapter spike              | todo                                              | must finish before Phase 1                  |
-| SP-2  | Tiles spike                          | todo                                              | deferred if F6 accepted                     |
-| SP-3  | Calendars spike                      | todo                                              | deferred if F6 accepted; needs P-5, P-6     |
-| SP-4  | iOS Web Push spike                   | todo                                              | deferred if F6 accepted                     |
+| Story | Title                                | Status   | Notes                                         |
+| ----- | ------------------------------------ | -------- | --------------------------------------------- |
+| N0-01 | Repository and toolchain             | done     | 2026-11-25; committed on `dev`                |
+| N0-02 | CLAUDE.md and docs scaffold          | done     | 2026-11-25; `5f8b35b`                         |
+| N0-03 | Dev stack (Docker Compose)           | done     | 2026-11-25; `22c2da2`                         |
+| N0-04 | Unit test harness + ordering (TDD)   | done     | 2026-11-25; `f887460`                         |
+| N0-05 | Integration harness (Testcontainers) | done     | 2026-11-26; `82833ee`                         |
+| N0-06 | Migration 0001: the data model       | done     | 2026-11-26; `49de3f3`                         |
+| N0-07 | Roles and connection model           | done     | 2026-11-26; `756f003`                         |
+| N0-08 | Partition maintenance jobs           | todo     | after N0-11 (needs the worker)                |
+| N0-09 | Server skeleton and config           | doing    |                                               |
+| N0-10 | Wide-event middleware and sink       | todo     |                                               |
+| N0-11 | Worker entrypoint (pg-boss)          | todo     |                                               |
+| N0-12 | BlobStore port + Garage adapter      | todo     |                                               |
+| N0-13 | Web skeleton                         | todo     | needs strings CSV (have it) + Design System   |
+| N0-14 | Authentication with Pocket ID        | todo     | needs P-2 for prod; mock OIDC locally         |
+| N0-15 | Container image                      | todo     |                                               |
+| N0-16 | CI pipeline                          | todo     |                                               |
+| N0-17 | Smoke suite                          | todo     |                                               |
+| N0-18 | Homelab manifests                    | todo     | homelab repo; needs P-2, P-4                  |
+| N0-19 | deploy-nido.sh                       | todo     |                                               |
+| N0-20 | Backups + weekly restore test        | todo     |                                               |
+| SP-1  | BlockNote adapter spike              | todo     | must finish before Phase 1                    |
+| SP-2  | Tiles spike                          | deferred | gate G-3: before Phase 3 (F6)                 |
+| SP-3  | Calendars spike                      | deferred | gate G-5: before Phase 5 (F6); needs P-5, P-6 |
+| SP-4  | iOS Web Push spike                   | deferred | gate G-2: before Phase 2 (F6)                 |
 
 ## Prerequisites (Nicolás)
 
@@ -85,15 +85,14 @@ Design (claude.ai artifacts):
 | P-2 | Pocket ID OIDC client             | todo                                          |
 | P-3 | Camila's Pocket ID user + passkey | todo                                          |
 | P-4 | GHCR pull PAT for the cluster     | todo                                          |
-| P-5 | iCloud app-specific password      | todo (SP-3)                                   |
-| P-6 | Google Cloud OAuth client         | todo (SP-3)                                   |
+| P-5 | iCloud app-specific password      | deferred to gate G-5 (F6)                     |
+| P-6 | Google Cloud OAuth client         | deferred to gate G-5 (F6)                     |
 
 ## Open follow-ups
 
 - F2 Pocket ID `end_session_endpoint` / group restriction → N0-14
 - F3 upload limits confirmation
 - F5 small screen fixes (optional)
-- F6 slimmer Phase 0 (see decisions)
 
 ## Log
 

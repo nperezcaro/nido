@@ -1,12 +1,12 @@
 # Nido — Phase 0 backlog: Foundations
 
-**Goal:** A walking skeleton in production. Both of us sign in at `https://nido.perez-hc.com` with Pocket ID and see our workspaces. Every commit is linted, tested and deployable; backups are proven by a real restore; the editor, tiles, calendar and push risks are settled by spikes.
+**Goal:** A walking skeleton in production. Both of us sign in at `https://nido.perez-hc.com` with Pocket ID and see our workspaces. Every commit is linted, tested and deployable; backups are proven by a real restore; the editor risk is settled by spike SP-1 (the tiles, calendar and push spikes run as gates before their phases; F6).
 
 **Exit criteria (all must hold):**
 1. Both users sign in (passkey via Pocket ID) and see Home + Personal in an empty shell, on desktop and on iPhone (installed PWA).
 2. CI green on `main`; image published by digest; `deploy-nido.sh` deploys and the smoke Job passes.
 3. Nightly Postgres + blob backups land in `recv:nido` and R2; the weekly restore test passed **3 runs in a row**, and a deliberately broken dump makes it fail and alert.
-4. Spikes SP-1…SP-4 done, with their ADR updates merged.
+4. Spike SP-1 done, with its ADR update merged. (SP-2, SP-3 and SP-4 moved to phase gates by F6, 2026-11-26; see Spikes.)
 
 Sizes: **S** ≈ one focused session · **M** ≈ 2–3 · **L** ≈ 4+. We'll calibrate after the first five stories rather than promise dates now.
 
@@ -145,6 +145,15 @@ Pre-deploy backup Job → bump digest → `apply.sh` → wait for the migrate Jo
 | SP-4 | **iOS Web Push** | 1 session | Install the PWA from a `cloudflared` quick tunnel, subscribe, receive a scheduled push while the app is closed; check behaviour after iPhone restarts → confirm reminders design |
 
 Spikes can run in parallel with Milestones B–C. **SP-1 must finish before Phase 1 starts.**
+
+**Phase gates (F6, decided 2026-11-26).** Only SP-1 belongs to Phase 0. Each other spike is a gate: the phase can't
+start until its spike is done and the ADR update is merged.
+
+| Gate | Spike | Before | Prerequisites that move with it |
+|---|---|---|---|
+| G-2 | SP-4 iOS Web Push | Phase 2 (Chores) | none |
+| G-3 | SP-2 Tiles | Phase 3 (Meal planning) | none |
+| G-5 | SP-3 Calendars | Phase 5 (Calendar) | P-5 (iCloud app-specific password), P-6 (Google OAuth client) |
 
 ## Suggested order
 
