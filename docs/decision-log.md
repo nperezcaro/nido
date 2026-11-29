@@ -91,7 +91,7 @@ _Last updated: 2026-11-09 (round 9: plan review, automated QA plan, data model r
 | # | Item | Owner | Status |
 |---|---|---|---|
 | F1 | Offline banner copy in the Design System: M9 wording | Nicolás, in Claude Design | **Done** |
-| F2 | Check Pocket ID: `end_session_endpoint` in its discovery document, and whether a client can be restricted to a group | N0-14 | Group restriction: yes (ADR-008 addendum). `end_session_endpoint`: confirm on the homelab instance (Nido adapts at runtime) |
+| F2 | Check Pocket ID: `end_session_endpoint` in its discovery document, and whether a client can be restricted to a group | N0-14 | Group restriction: yes (ADR-008 addendum). `end_session_endpoint`: **yes**, the homelab instance advertises it (checked 2026-11-29), so the no-access screen offers «Cambiar de cuenta», which ends the Pocket ID session too. Nido still reads it at runtime. **Closed.** |
 | F3 | Confirm the upload limits (30 MB images, 95 MB files, 20 GB alert) | Nicolás | Open |
 | F4 | String table delivered as CSV (key, es, en, note), with `{name}` variables and ICU plurals | Nicolás, in Claude Design | **Done** (364 strings, 0 issues) |
 | F5 | Small screen fixes: S3 shows an H4 (headings are 1–3 only); S1's no-access state names both of us (naming only the owner reveals less); `signIn.description` and `signIn.descriptionMobile` could be one string | Nicolás, in Claude Design (optional, before N1-01) | Open |

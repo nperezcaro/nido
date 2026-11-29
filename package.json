@@ -21,7 +21,9 @@
     "test:integration": "vitest run --project integration",
     "test:coverage": "vitest run --coverage",
     "check": "pnpm lint && pnpm typecheck && pnpm test:coverage",
-    "e2e": "pnpm --filter @nido/e2e test"
+    "e2e": "pnpm --filter @nido/e2e test",
+    "image:build": "docker build -f docker/Dockerfile --build-arg NIDO_VERSION=test -t nido:local .",
+    "test:image": "vitest run --config apps/server/image/vitest.config.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.6",

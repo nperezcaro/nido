@@ -91,8 +91,8 @@ Design (claude.ai artifacts):
 | N0-12 | BlobStore port + Garage adapter      | done     | 2026-11-26                                    |
 | N0-13 | Web skeleton                         | done     | 2026-11-26; `6c19b74`; iphone-webkit green    |
 | N0-14 | Authentication with Pocket ID        | done     | 2026-11-26; `dbbbe13` `cb450f1` `490e5b3`     |
-| N0-15 | Container image                      | next     |                                               |
-| N0-16 | CI pipeline                          | todo     |                                               |
+| N0-15 | Container image                      | done     | 2026-11-29; 320 MB; `pnpm test:image`         |
+| N0-16 | CI pipeline                          | next     |                                               |
 | N0-17 | Smoke suite                          | todo     |                                               |
 | N0-18 | Homelab manifests                    | todo     | homelab repo; needs P-2, P-4                  |
 | N0-19 | deploy-nido.sh                       | todo     |                                               |
@@ -116,7 +116,7 @@ Design (claude.ai artifacts):
 
 ## Open follow-ups
 
-- F2 Pocket ID `end_session_endpoint` / group restriction → N0-14
+- ~~F2 Pocket ID `end_session_endpoint` / group restriction → N0-14~~ closed 2026-11-29: both supported
 - F3 upload limits confirmation
 - F5 small screen fixes (optional)
 - F7 HTTP `QUERY` method for search/agenda: smoke-test it through Cloudflare + Tunnel after N0-18/N0-19, decide when designing search (Phase 1)
@@ -142,3 +142,4 @@ Design (claude.ai artifacts):
 - 2026-11-26 — N0-14 part B: server env (WorkerEnv/ServerEnv split), sealed cookies, openid-client flow (lazy discovery), auth middleware (cookie|bearer → Actor), requireScope, CSRF, routes login/callback/denied/logout/me, smoke-token CLI. Integration tests drive the real code+PKCE flow against a mock-oauth2-server container: login → /api/me, second user same Home, non-allowlisted → no-access info, bearer scope 403 / revoked+unknown+expired 401, 30-day inactivity 401, CSRF (cross-origin and missing X-Nido 403). Web unit timeout 15 s (load flake). `pnpm check` 248 tests.
 - 2026-11-26 — N0-14 done: web no-access/error states, real-stack Playwright (login → name, second user same Home, non-allowlisted → no-access), ADR-008 addendum. e2e 17 passed / 5 skipped by design.
 - 2026-11-26 — N0-14 mutation check (B's server tests were written after the code, against the TDD rule): 16 deliberate bugs, each run against the test meant to catch it, in isolation. First pass: 3 undetected (state check skipped, session cookie without HttpOnly, smoke user joining an existing Hogar) → new tests: forged state / missing sign-in cookie → signin_failed; cookie attributes (HttpOnly, SameSite=Lax, Path, Max-Age; https → `__Host-` + Secure); smoke isolation with Hogar in place. Also found 3 tests that only passed because earlier tests had signed users in (a test run alone crashed rather than asserting) → each now sets up its own users. Final: 16/16 caught by the intended assertion. `pnpm check` 251 tests.
+- 2026-11-29 — N0-15: `docker/Dockerfile` (node 24.22.3-bookworm-slim by digest; stages pnpm → web build → prod deps → runtime), entrypoint `nido server|worker|migrate` (exec, PID 1 gets SIGTERM; migrate = pinned dbmate binary with --wait), user 1000:1000, files root-owned and read-only to the app. Server now serves the web build (`WEB_DIST_DIR`; /assets immutable 1 y, rest no-cache, app routes → index.html, missing files 404, /api stays JSON) and refuses to start if it lacks index.html. Found: `--filter @nido/server...` pulled testkit's Testcontainers into the image (`--filter-prod` fixes it: deps 133 → 52 MB); dbmate's npm copy was a 33 MB duplicate. Size measured inside the container (`du -sx /` = 320 MB): `docker image inspect` Size differs on the containerd store. Acceptance in `apps/server/image/image.test.ts` (`pnpm image:build && pnpm test:image`, 7 tests, each runs alone); mutation-checked (root user, no WEB_DIST_DIR, no exec). For N0-16: CI runs `test:image` after the build.

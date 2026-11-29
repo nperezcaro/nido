@@ -34,6 +34,7 @@ Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageMan
 | `pnpm test:unit` / `pnpm test:integration` | only unit tests (no Docker) / only integration tests (Docker)                                                     |
 | `pnpm e2e`                                 | Playwright against the built web app (`e2e/`); needs browsers (`pnpm --filter @nido/e2e exec playwright install`) |
 | `pnpm vitest <file>`                       | watch mode while doing TDD                                                                                        |
+| `pnpm image:build` / `pnpm test:image`     | build the container image `nido:local` (`docker/Dockerfile`) / run its acceptance checks (`apps/server/image/`)   |
 
 Example: `pnpm vitest run packages/testkit/src/layering.test.ts -t "forbids any package"`.
 

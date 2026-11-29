@@ -7,7 +7,7 @@
   "rangeStrategy": "pin",
   "packageRules": [
     {
-      "description": "Node is pinned in three places; move them together",
+      "description": "Node is pinned in .nvmrc, package.json engines and docker/Dockerfile; move them together",
       "matchDepNames": ["node"],
       "groupName": "node",
       "allowedVersions": "<25"
