@@ -1,4 +1,6 @@
 // nido-server entrypoint: validate config, connect, serve, and shut down gracefully on SIGTERM/SIGINT.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { createDatabase, createEventSink, createS3BlobStore, postgresEventStore, systemClock } from "@nido/app";
 import { createOidc } from "./auth/oidc.ts";
 import { blobStoreCheck, postgresCheck } from "./checks.ts";
@@ -18,6 +20,12 @@ try {
 } catch (error) {
   if (!(error instanceof ConfigError)) throw error;
   process.stderr.write(`${error.message}\n`);
+  process.exit(1);
+}
+
+// A misbuilt image would otherwise answer every page with 404.
+if (config.webDir && !existsSync(join(config.webDir, "index.html"))) {
+  process.stderr.write(`nido-server can't start: WEB_DIST_DIR (${config.webDir}) has no index.html\n`);
   process.exit(1);
 }
 
@@ -42,6 +50,7 @@ const app = createApp({
     allowedEmails: auth.allowedEmails,
     sessionSecret: auth.sessionSecret,
   },
+  ...(config.webDir ? { web: { dir: config.webDir } } : {}),
 });
 const server = await startHttpServer(app, {
   port: config.port,

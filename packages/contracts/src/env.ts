@@ -32,5 +32,7 @@ export const ServerEnv = WorkerEnv.extend({
   NIDO_ALLOWED_EMAILS: env(z.string()),
   /** Encrypts the short-lived sign-in cookies; at least 32 characters. */
   SESSION_SECRET: env(z.string().min(32, "must be at least 32 characters")),
+  /** The built web app (apps/web/dist) to serve; set in the image. Unset in dev, where Vite serves it. */
+  WEB_DIST_DIR: env(z.string().optional()),
 });
 export type ServerEnv = z.infer<typeof ServerEnv>;

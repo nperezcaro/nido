@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import type { AppEnv } from "../auth/middleware.ts";
 import { type AuthDeps, authRoutes } from "./auth-routes.ts";
 import type { Readiness } from "./readiness.ts";
+import { webApp } from "./static.ts";
 import { handleErrors, wideEvents } from "./wide-events.ts";
 
 export interface AppOptions {
@@ -13,6 +14,8 @@ export interface AppOptions {
   sink: EventSink;
   /** Sign-in, sessions and /api/me (absent in tests that only need health endpoints). */
   auth?: AuthDeps;
+  /** The built web app to serve (the image sets WEB_DIST_DIR); absent in dev, where Vite serves it. */
+  web?: { dir: string };
 }
 
 export function createApp(options: AppOptions): Hono<AppEnv> {
@@ -34,6 +37,7 @@ export function createApp(options: AppOptions): Hono<AppEnv> {
   });
 
   if (options.auth) app.route("/", authRoutes(options.auth));
+  if (options.web) app.use("*", webApp(options.web.dir));
 
   app.notFound((c) => c.json({ error: "not_found" }, 404));
 

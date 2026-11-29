@@ -8,6 +8,8 @@ export interface Config {
   s3: { endpoint: string; region: string; bucket: string; accessKeyId: string; secretAccessKey: string };
   /** Only for the HTTP server (`loadConfig(env, "server")`). */
   auth?: AuthConfig;
+  /** The built web app to serve (server only; set in the image). */
+  webDir?: string;
 }
 
 export interface AuthConfig {
@@ -39,9 +41,11 @@ export function loadConfig(env: Record<string, string | undefined>, kind: "serve
     );
   }
   const e = parsed.data;
-  const auth = kind === "server" ? toAuth(e as ServerEnv) : undefined;
+  const server = kind === "server" ? (e as ServerEnv) : undefined;
+  const auth = server ? toAuth(server) : undefined;
   return {
     ...(auth ? { auth } : {}),
+    ...(server?.WEB_DIST_DIR ? { webDir: server.WEB_DIST_DIR } : {}),
     version: e.NIDO_VERSION,
     port: e.SERVER_PORT,
     shutdownGraceMs: e.SHUTDOWN_GRACE_MS,

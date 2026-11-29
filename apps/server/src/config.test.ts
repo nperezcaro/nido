@@ -102,6 +102,12 @@ describe("loadConfig", () => {
     expect(loadConfig(workerEnv, "worker").auth).toBeUndefined();
   });
 
+  it("serves the built web app from WEB_DIST_DIR when it is set (the image), not otherwise (dev: Vite)", () => {
+    expect(loadConfig({ ...valid, WEB_DIST_DIR: "/app/apps/web/dist" }).webDir).toBe("/app/apps/web/dist");
+    expect(loadConfig(valid)).not.toHaveProperty("webDir");
+    expect(loadConfig({ ...valid, WEB_DIST_DIR: "" })).not.toHaveProperty("webDir");
+  });
+
   it("rejects a short session secret", () => {
     expect(errorOf({ ...valid, SESSION_SECRET: "short" }).problems).toEqual([
       "SESSION_SECRET must be at least 32 characters",
