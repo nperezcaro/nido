@@ -1,13 +1,18 @@
-// Playwright (docs/qa-plan.md §1). Runs against the production build of the web app (`vite preview`), so the service
-// worker and manifest are the real ones. The API is mocked per test until auth exists (N0-14); from then on journeys
-// run against the compose stack.
+// Playwright (docs/qa-plan.md §1). Runs against the production build of the web app (`vite preview`) and the real
+// server on the compose stack, so the service worker, manifest and sign-in are the real ones.
+// Browsers: locally the ones `playwright install` put on this machine; with PW_WS_ENDPOINT (pnpm e2e:image, CI) the
+// pinned Playwright image's, reached over a WebSocket. Their requests to localhost come back to this machine
+// (exposeNetwork), and only there are screenshots compared, so baselines don't depend on the host's fonts.
 import { defineConfig, devices } from "@playwright/test";
 import { E2E } from "./support/stack.ts";
 
 const PORT = E2E.webPort;
+const remote = process.env.PW_WS_ENDPOINT;
 
 export default defineConfig({
   testDir: "./tests",
+  // Screenshots are only taken in the pinned image (Linux), so the path has no platform suffix.
+  snapshotPathTemplate: "{testDir}/__screenshots__/{testFileName}/{arg}-{projectName}{ext}",
   globalSetup: "./global-setup.ts",
   fullyParallel: true,
   // Two workers by default: four (one per CPU) starve WebKit on a 4-CPU / 6 GB machine and turn waits into flakes.
@@ -21,10 +26,22 @@ export default defineConfig({
     locale: "es-CO",
     trace: "on-first-retry",
     video: "retain-on-failure",
+    ...(remote ? { connectOptions: { wsEndpoint: remote, exposeNetwork: "<loopback>" } } : {}),
   },
   projects: [
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "iphone-webkit", use: { ...devices["iPhone 15"] } },
+    // Signs in once as each person and saves the sessions (tests/auth.setup.ts).
+    { name: "setup", testMatch: /\.setup\.ts$/ },
+    {
+      name: "desktop-chromium",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
+      dependencies: ["setup"],
+    },
+    { name: "iphone-webkit", use: { ...devices["iPhone 15"] }, dependencies: ["setup"] },
+    {
+      name: "desktop-webkit",
+      use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } },
+      dependencies: ["setup"],
+    },
   ],
   webServer: [
     {

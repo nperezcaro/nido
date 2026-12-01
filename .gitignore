@@ -15,3 +15,5 @@ blob-report/
 !.claude/
 !CLAUDE.md
 .claude/settings.local.json
+# Playwright saved sessions (e2e/tests/auth.setup.ts)
+e2e/.auth/

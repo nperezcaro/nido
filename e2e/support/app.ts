@@ -1,4 +1,5 @@
-// Test helpers: mock GET /api/me, look up strings in the catalogs, and read what is actually visible.
+// Test helpers: sign in through the mock Pocket ID, mock GET /api/me, look up strings in the catalogs, and read what is
+// actually visible.
 import type { Me } from "@nido/contracts";
 import { type Locale, resources } from "@nido/i18n";
 import type { Page } from "@playwright/test";
@@ -56,4 +57,16 @@ export async function visibleTexts(page: Page): Promise<string[]> {
     }
     return [...out].sort();
   });
+}
+
+/** Signs in through the compose mock OIDC server's login form (it accepts any subject and claims). */
+export async function signInAs(page: Page, username: string, claims: Record<string, unknown>): Promise<void> {
+  await page.goto("/sign-in");
+  await page
+    .getByRole("link", { name: t("es", "signIn.continue") })
+    .locator("visible=true")
+    .click();
+  await page.locator('input[name="username"]').fill(username);
+  await page.locator('textarea[name="claims"]').fill(JSON.stringify(claims));
+  await page.getByRole("button", { name: "Sign-in" }).click();
 }

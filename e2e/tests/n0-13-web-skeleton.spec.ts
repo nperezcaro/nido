@@ -1,6 +1,7 @@
 // N0-13 acceptance: web skeleton (desktop-chromium + iphone-webkit).
-import { expect, test } from "@playwright/test";
+
 import { HOME, me, mockMe, PERSONAL, t, visibleTexts } from "../support/app.ts";
+import { expect, test } from "../support/fixtures.ts";
 
 // Strings that are the same in both languages by design: the product name, people's names, the host, shortcuts.
 const NEUTRAL = new Set(["Nido", "Nicolás", "Camila", "Personal", "Ctrl K", "N", "C"]); // N, C: avatar initials

@@ -58,6 +58,33 @@ services:
     ports:
       - "127.0.0.1:${OIDC_PORT:-8080}:8080"
 
+  # e2e browsers (qa-plan §1, N0-16): the pinned Playwright image runs only the browsers, as its non-root `pwuser`; the
+  # tests, server and web app run on the host and connect with PW_WS_ENDPOINT (the browsers reach the host's
+  # localhost through Playwright's exposeNetwork). It runs the Playwright that e2e/ installed, so client and server are
+  # the same version (a unit test checks the image tag matches). Start it with `pnpm e2e:image` or
+  # `pnpm stack --profile browsers up -d --wait playwright`.
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.65.0-noble@sha256:9beb546099e11f52d62e505537914870e01a67e0e6b00ae41da4775324e73dbe
+    profiles: [browsers]
+    init: true
+    ipc: host
+    user: pwuser
+    working_dir: /repo/e2e
+    command: ["node", "node_modules/@playwright/test/cli.js", "run-server", "--port", "3333", "--host", "0.0.0.0"]
+    volumes:
+      - ..:/repo:ro
+    ports:
+      - "127.0.0.1:${PLAYWRIGHT_PORT:-3333}:3333"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('net').connect(3333, '127.0.0.1').on('connect', () => process.exit(0)).on('error', () => process.exit(1))"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
 volumes:
   postgres:
   garage:

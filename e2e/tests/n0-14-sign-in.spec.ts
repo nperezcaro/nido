@@ -1,24 +1,12 @@
 // N0-14 acceptance on the real stack: Pocket ID is the compose mock OIDC server; the database is nido_e2e.
-import { expect, type Page, test } from "@playwright/test";
-import { t } from "../support/app.ts";
+import { signInAs, t } from "../support/app.ts";
+import { expect, test } from "../support/fixtures.ts";
 
 test.describe.configure({ mode: "serial" });
 
 /** One project only: the users and the order they sign up in are shared state in nido_e2e. */
 function desktopOnly(): void {
   test.skip(test.info().project.name !== "desktop-chromium", "runs once, on desktop-chromium");
-}
-
-async function signInAs(page: Page, username: string, claims: Record<string, unknown>): Promise<void> {
-  await page.goto("/sign-in");
-  await page
-    .getByRole("link", { name: t("es", "signIn.continue") })
-    .locator("visible=true")
-    .click();
-  // The mock OIDC server's login form.
-  await page.locator('input[name="username"]').fill(username);
-  await page.locator('textarea[name="claims"]').fill(JSON.stringify(claims));
-  await page.getByRole("button", { name: "Sign-in" }).click();
 }
 
 test.describe("@N0-14 sign-in with Pocket ID", () => {

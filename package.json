@@ -22,6 +22,7 @@
     "test:coverage": "vitest run --coverage",
     "check": "pnpm lint && pnpm typecheck && pnpm test:coverage",
     "e2e": "pnpm --filter @nido/e2e test",
+    "e2e:image": "pnpm stack --profile browsers up -d --wait playwright && PW_WS_ENDPOINT=ws://127.0.0.1:${PLAYWRIGHT_PORT:-3333}/ pnpm --filter @nido/e2e test",
     "image:build": "docker build -f docker/Dockerfile --build-arg NIDO_VERSION=test -t nido:local .",
     "test:image": "vitest run --config apps/server/image/vitest.config.ts"
   },

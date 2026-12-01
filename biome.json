@@ -16,6 +16,7 @@
       "!apps/web/public"
     ]
   },
+  "plugins": ["./biome/no-wait-for-timeout.grit"],
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
