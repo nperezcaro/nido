@@ -33,6 +33,7 @@ Run from the repo root. Node 24.22.3 and pnpm come from `.nvmrc` and `packageMan
 | `pnpm vitest run <file> -t "<test name>"`  | one test by name (substring match)                                                                                |
 | `pnpm test:unit` / `pnpm test:integration` | only unit tests (no Docker) / only integration tests (Docker)                                                     |
 | `pnpm e2e`                                 | Playwright against the built web app (`e2e/`); needs browsers (`pnpm --filter @nido/e2e exec playwright install`) |
+| `pnpm e2e:image`                           | the same with the browsers of the pinned Playwright image (as CI); the only mode that compares screenshots        |
 | `pnpm vitest <file>`                       | watch mode while doing TDD                                                                                        |
 | `pnpm image:build` / `pnpm test:image`     | build the container image `nido:local` (`docker/Dockerfile`) / run its acceptance checks (`apps/server/image/`)   |
 
@@ -121,6 +122,11 @@ apps/server routes · jobs · (Phase 8) MCP ──▶ packages/app (use cases) �
   Prefer native elements (radio inputs, fieldsets, lists, buttons) over ARIA roles.
 - Every story's acceptance criteria get a Playwright spec in `e2e/tests/` (tagged `@N0-13`…), locating by role and
   catalog text (`t(locale, key)` from `e2e/support/app.ts`).
+- Specs import `test`/`expect` from `e2e/support/fixtures.ts`: `a11y()` runs axe (WCAG 2.2 AA); signed-in specs use
+  `test.use({ storageState: AUTH.nicolas })` (sessions saved by `tests/auth.setup.ts`). Screenshots
+  (`toHaveScreenshot`) run only in the pinned image (`inBrowserImage`); update baselines with
+  `pnpm e2e:image --update-snapshots` and look at them before committing. No `waitForTimeout` (Biome plugin).
+- CI: `.github/workflows/ci.yml`. Actions are pinned by commit SHA (look up a release ≥ 14 days old).
 
 ## Code conventions
 
