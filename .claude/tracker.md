@@ -75,32 +75,32 @@ Design (claude.ai artifacts):
 
 ## Phase 0
 
-| Story | Title                                | Status   | Notes                                                    |
-| ----- | ------------------------------------ | -------- | -------------------------------------------------------- |
-| N0-01 | Repository and toolchain             | done     | 2026-11-25; committed on `dev`                           |
-| N0-02 | CLAUDE.md and docs scaffold          | done     | 2026-11-25; `5f8b35b`                                    |
-| N0-03 | Dev stack (Docker Compose)           | done     | 2026-11-25; `22c2da2`                                    |
-| N0-04 | Unit test harness + ordering (TDD)   | done     | 2026-11-25; `f887460`                                    |
-| N0-05 | Integration harness (Testcontainers) | done     | 2026-11-26; `82833ee`                                    |
-| N0-06 | Migration 0001: the data model       | done     | 2026-11-26; `49de3f3`                                    |
-| N0-07 | Roles and connection model           | done     | 2026-11-26; `756f003`                                    |
-| N0-08 | Partition maintenance jobs           | done     | 2026-11-26; `fd6f92e`                                    |
-| N0-09 | Server skeleton and config           | done     | 2026-11-26; `e42b1bc`                                    |
-| N0-10 | Wide-event middleware and sink       | done     | 2026-11-26; `a8408a9`                                    |
-| N0-11 | Worker entrypoint (pg-boss)          | done     | 2026-11-26; `d0f46c1`                                    |
-| N0-12 | BlobStore port + Garage adapter      | done     | 2026-11-26                                               |
-| N0-13 | Web skeleton                         | done     | 2026-11-26; `6c19b74`; iphone-webkit green               |
-| N0-14 | Authentication with Pocket ID        | done     | 2026-11-26; `dbbbe13` `cb450f1` `490e5b3`                |
-| N0-15 | Container image                      | done     | 2026-11-29; 320 MB; `pnpm test:image`                    |
-| N0-16 | CI pipeline                          | doing    | built + verified locally; needs push + branch protection |
-| N0-17 | Smoke suite                          | todo     |                                                          |
-| N0-18 | Homelab manifests                    | todo     | homelab repo; needs P-2, P-4                             |
-| N0-19 | deploy-nido.sh                       | todo     |                                                          |
-| N0-20 | Backups + weekly restore test        | todo     |                                                          |
-| SP-1  | BlockNote adapter spike              | todo     | must finish before Phase 1                               |
-| SP-2  | Tiles spike                          | deferred | gate G-3: before Phase 3 (F6)                            |
-| SP-3  | Calendars spike                      | deferred | gate G-5: before Phase 5 (F6); needs P-5, P-6            |
-| SP-4  | iOS Web Push spike                   | deferred | gate G-2: before Phase 2 (F6)                            |
+| Story | Title                                | Status   | Notes                                         |
+| ----- | ------------------------------------ | -------- | --------------------------------------------- |
+| N0-01 | Repository and toolchain             | done     | 2026-11-25; committed on `dev`                |
+| N0-02 | CLAUDE.md and docs scaffold          | done     | 2026-11-25; `5f8b35b`                         |
+| N0-03 | Dev stack (Docker Compose)           | done     | 2026-11-25; `22c2da2`                         |
+| N0-04 | Unit test harness + ordering (TDD)   | done     | 2026-11-25; `f887460`                         |
+| N0-05 | Integration harness (Testcontainers) | done     | 2026-11-26; `82833ee`                         |
+| N0-06 | Migration 0001: the data model       | done     | 2026-11-26; `49de3f3`                         |
+| N0-07 | Roles and connection model           | done     | 2026-11-26; `756f003`                         |
+| N0-08 | Partition maintenance jobs           | done     | 2026-11-26; `fd6f92e`                         |
+| N0-09 | Server skeleton and config           | done     | 2026-11-26; `e42b1bc`                         |
+| N0-10 | Wide-event middleware and sink       | done     | 2026-11-26; `a8408a9`                         |
+| N0-11 | Worker entrypoint (pg-boss)          | done     | 2026-11-26; `d0f46c1`                         |
+| N0-12 | BlobStore port + Garage adapter      | done     | 2026-11-26                                    |
+| N0-13 | Web skeleton                         | done     | 2026-11-26; `6c19b74`; iphone-webkit green    |
+| N0-14 | Authentication with Pocket ID        | done     | 2026-11-26; `dbbbe13` `cb450f1` `490e5b3`     |
+| N0-15 | Container image                      | done     | 2026-11-29; 320 MB; `pnpm test:image`         |
+| N0-16 | CI pipeline                          | done     | first CI run 2 min 13 s; main protected       |
+| N0-17 | Smoke suite                          | todo     |                                               |
+| N0-18 | Homelab manifests                    | todo     | homelab repo; needs P-2, P-4                  |
+| N0-19 | deploy-nido.sh                       | todo     |                                               |
+| N0-20 | Backups + weekly restore test        | todo     |                                               |
+| SP-1  | BlockNote adapter spike              | todo     | must finish before Phase 1                    |
+| SP-2  | Tiles spike                          | deferred | gate G-3: before Phase 3 (F6)                 |
+| SP-3  | Calendars spike                      | deferred | gate G-5: before Phase 5 (F6); needs P-5, P-6 |
+| SP-4  | iOS Web Push spike                   | deferred | gate G-2: before Phase 2 (F6)                 |
 
 ## Prerequisites (Nicolás)
 
@@ -144,3 +144,4 @@ Design (claude.ai artifacts):
 - 2026-11-26 — N0-14 mutation check (B's server tests were written after the code, against the TDD rule): 16 deliberate bugs, each run against the test meant to catch it, in isolation. First pass: 3 undetected (state check skipped, session cookie without HttpOnly, smoke user joining an existing Hogar) → new tests: forged state / missing sign-in cookie → signin_failed; cookie attributes (HttpOnly, SameSite=Lax, Path, Max-Age; https → `__Host-` + Secure); smoke isolation with Hogar in place. Also found 3 tests that only passed because earlier tests had signed users in (a test run alone crashed rather than asserting) → each now sets up its own users. Final: 16/16 caught by the intended assertion. `pnpm check` 251 tests.
 - 2026-11-29 — N0-15: `docker/Dockerfile` (node 24.22.3-bookworm-slim by digest; stages pnpm → web build → prod deps → runtime), entrypoint `nido server|worker|migrate` (exec, PID 1 gets SIGTERM; migrate = pinned dbmate binary with --wait), user 1000:1000, files root-owned and read-only to the app. Server now serves the web build (`WEB_DIST_DIR`; /assets immutable 1 y, rest no-cache, app routes → index.html, missing files 404, /api stays JSON) and refuses to start if it lacks index.html. Found: `--filter @nido/server...` pulled testkit's Testcontainers into the image (`--filter-prod` fixes it: deps 133 → 52 MB); dbmate's npm copy was a 33 MB duplicate. Size measured inside the container (`du -sx /` = 320 MB): `docker image inspect` Size differs on the containerd store. Acceptance in `apps/server/image/image.test.ts` (`pnpm image:build && pnpm test:image`, 7 tests, each runs alone); mutation-checked (root user, no WEB_DIST_DIR, no exec). For N0-16: CI runs `test:image` after the build.
 - 2026-12-01 — N0-16 (local part): `.github/workflows/ci.yml` (verify: Biome → typecheck → unit → types:verify → pgboss:verify → all tests + coverage; e2e; image build + `test:image`; publish on main → `ghcr.io/<owner>/nido:sha-<short>` + digest in the summary; actions pinned by SHA, releases ≥ 14 days; only publish has `packages: write`; actionlint clean). Playwright: browsers run in the pinned image as `pwuser` via `run-server` (compose service `playwright`, profile `browsers`), tests/server/web on the host (Node 24) with `connectOptions.exposeNetwork: <loopback>`: the recorded plan ran the whole job in the image, but its Node isn't ours; same guarantees (no sudo, pinned digest, non-root, no secrets). Unit test checks image tag = @playwright/test; Renovate groups them. Added `desktop-webkit`, setup project with storageState (Nicolás then Camila), `a11y` fixture (axe 4.14, WCAG 2.2 AA; probe with an unlabelled button fails it), sign-in a11y light+dark on 3 projects, 4 screenshot baselines (desktop-chromium + iphone-webkit × light/dark, stable ×3), Biome GritQL plugin bans waitForTimeout (probe flagged). Trace: a failing probe in CI mode leaves trace.zip on retry and `show-trace` serves it. CI-mode e2e locally 1.5 min (37 passed, 12 skipped by design). WebKit language flake: not reproduced in the image (4 full runs + 20 isolated on both WebKit projects); not quarantined; CI retries + trace will catch a recurrence.
+- 2026-12-07 — N0-16 done. Repo made public (branch protection isn't enforced on private repos on GitHub Free); before that, all 26 commits were rewritten to the GitHub no-reply email (repo-local `user.email` set to it; hostname left in the docs, decided). PR #1 (dev → main, stays open until the MVP): first CI run 2 min 13 s wall (verify 68 s: 262 tests + coverage; e2e 84 s: 37 passed, 12 skipped, no flaky; image 2 min 13 s: 7 checks). `main` protection: required checks "Lint, types and tests", "Playwright", "Container image" (GitHub Actions app), PR required (0 approvals), enforced for admins, no force-push or deletion. Probe PR #2 with a failing unit test: verify failed, mergeStateStatus BLOCKED (PR #1: CLEAN); closed and branch deleted. WebKit language flake: no recurrence in CI.
