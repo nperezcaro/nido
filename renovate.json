@@ -1,0 +1,37 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":pinAllExceptPeerDependencies",
+    "docker:pinDigests",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "America/Bogota",
+  "schedule": ["* * * * 6"],
+  "minimumReleaseAge": "14 days",
+  "rangeStrategy": "pin",
+  "packageRules": [
+    {
+      "description": "Node is pinned in .nvmrc, package.json engines and docker/Dockerfile; move them together",
+      "matchDepNames": ["node"],
+      "groupName": "node",
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "Bump @types/node with the Node major we run",
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "Dev tooling in one weekly PR",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev tooling"
+    },
+    {
+      "description": "Playwright client and its browser image (docker/compose.yaml) move together; a unit test checks they match",
+      "matchDepNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "playwright"
+    }
+  ]
+}

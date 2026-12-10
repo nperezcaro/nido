@@ -1,0 +1,25 @@
+# Node from .nvmrc, pnpm from package.json's packageManager (corepack), the pnpm store cached by lockfile, then a frozen
+# install (pnpm checks the lockfile against the 14-day release-age policy).
+name: Setup Node and pnpm
+description: Node, pnpm and the workspace's dependencies
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: .nvmrc
+    - name: Enable pnpm
+      shell: bash
+      env:
+        COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+      run: |
+        corepack enable
+        echo "PNPM_STORE=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+    - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+      with:
+        path: ${{ env.PNPM_STORE }}
+        key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-${{ runner.os }}-
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

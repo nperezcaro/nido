@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+  - packages/*
+  - e2e
+
+# Exact versions only (no ^ or ~).
+saveExact: true
+savePrefix: ""
+engineStrict: true
+# Supply-chain guard: never install a version published less than 14 days ago.
+minimumReleaseAge: 20160
+# Dependency build scripts are opt-in. lefthook's postinstall only installs hooks; the root "prepare" script does that.
+allowBuilds:
+  lefthook: false
+  # Optional native/ssh helpers pulled in by testcontainers (docker-modem); not needed for a local Docker socket.
+  cpu-features: false
+  ssh2: false
+  protobufjs: false

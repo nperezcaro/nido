@@ -1,0 +1,16 @@
+{
+  "name": "@nido/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Zod schemas shared by web and server: API DTOs, block props, ops, wide events, env",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,13 @@
+# Git hooks (ADR-001). Installed by `pnpm install` through the root "prepare" script.
+# gitleaks is a system binary: see README "Prerequisites".
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      glob: "*.{js,ts,tsx,mjs,cjs,json,jsonc,css}"
+      run: pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+    - name: typecheck
+      glob: "*.{ts,tsx}"
+      run: pnpm typecheck
+    - name: gitleaks
+      run: gitleaks git --pre-commit --staged --redact --no-banner

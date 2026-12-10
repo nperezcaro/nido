@@ -1,0 +1,6 @@
+// qa-plan §1: no fixed sleeps in tests. Wait for something observable instead (expect(…).toBeVisible(), a response…).
+language js
+
+`$target.waitForTimeout($ms)` where {
+  register_diagnostic(span=$target, message="Don't sleep in tests: wait for something observable (an expect, a response, a URL) instead of waitForTimeout.", severity="error")
+}

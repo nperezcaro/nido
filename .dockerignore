@@ -1,0 +1,17 @@
+# Build context for docker/Dockerfile: sources and manifests only. Never secrets, local state or build output.
+**/node_modules
+**/dist
+**/coverage
+**/*.tsbuildinfo
+.env
+.env.*
+.git
+.claude
+.github
+biome
+docs
+e2e
+**/playwright-report
+**/test-results
+**/blob-report
+.DS_Store

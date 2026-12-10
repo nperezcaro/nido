@@ -1,0 +1,16 @@
+{
+  "name": "@nido/domain",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pure domain logic (no I/O): block trees, ordering, recurrence, markdown, permissions",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@nido/testkit": "workspace:*"
+  }
+}

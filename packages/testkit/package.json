@@ -1,0 +1,24 @@
+{
+  "name": "@nido/testkit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test factories, Testcontainers setup, fake providers",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./integration": "./src/integration/index.ts",
+    "./tooling": "./src/integration/tooling.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@testcontainers/postgresql": "12.2.1",
+    "dbmate": "2.38.1",
+    "pg": "8.23.1",
+    "testcontainers": "12.2.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1"
+  }
+}

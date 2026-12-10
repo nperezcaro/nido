@@ -1,0 +1,37 @@
+{
+  "name": "nido",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": "24.22.3"
+  },
+  "scripts": {
+    "prepare": "lefthook install",
+    "dev:setup": "bash scripts/dev-setup.sh",
+    "dev": "pnpm stack up -d --wait && pnpm --parallel --filter @nido/server --filter @nido/web run \"/^dev(:worker)?$/\"",
+    "stack": "docker compose -f docker/compose.yaml --env-file .env",
+    "db:migrate": "pnpm --filter @nido/db migrate",
+    "db:types": "pnpm --filter @nido/db types",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm lint && pnpm typecheck && pnpm test:coverage",
+    "e2e": "pnpm --filter @nido/e2e test",
+    "e2e:image": "pnpm stack --profile browsers up -d --wait playwright && PW_WS_ENDPOINT=ws://127.0.0.1:${PLAYWRIGHT_PORT:-3333}/ pnpm --filter @nido/e2e test",
+    "image:build": "docker build -f docker/Dockerfile --build-arg NIDO_VERSION=test -t nido:local .",
+    "test:image": "vitest run --config apps/server/image/vitest.config.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.6",
+    "@types/node": "24.19.2",
+    "@vitest/coverage-v8": "5.1.0",
+    "lefthook": "2.2.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}

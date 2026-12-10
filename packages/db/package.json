@@ -1,0 +1,30 @@
+{
+  "name": "@nido/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SQL migrations (dbmate), Kysely types and repositories",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "types": "node scripts/generate-types.ts",
+    "types:verify": "node scripts/generate-types.ts --verify",
+    "migrate": "dbmate --env-file ../../.env --env MIGRATION_DATABASE_URL --migrations-dir migrations --no-dump-schema up",
+    "rollback": "dbmate --env-file ../../.env --env MIGRATION_DATABASE_URL --migrations-dir migrations --no-dump-schema rollback",
+    "pgboss:sql": "node scripts/generate-pgboss-migration.ts",
+    "pgboss:verify": "node scripts/generate-pgboss-migration.ts --verify"
+  },
+  "dependencies": {
+    "dbmate": "2.38.1",
+    "kysely": "0.29.8",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@nido/testkit": "workspace:*",
+    "@types/pg": "8.23.1",
+    "kysely-codegen": "0.20.0",
+    "pg-boss": "12.38.2"
+  }
+}

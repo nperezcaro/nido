@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm check)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm format)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm test)",
+      "Bash(pnpm vitest:*)",
+      "Bash(pnpm install)"
+    ],
+    "deny": ["Bash(git commit --no-verify:*)", "Bash(git push --force:*)"]
+  }
+}
